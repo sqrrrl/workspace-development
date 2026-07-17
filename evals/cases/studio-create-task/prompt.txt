@@ -1,0 +1,10 @@
+Build a Google Workspace Studio step called "Create Task" that creates a task in our external task tracker (assume a REST API at https://tasks.example.com/api).
+
+Requirements:
+- The user configures the step with: a project (they should be able to search our projects by name rather than paste an ID), a task title, a due date, and a toggle for whether to notify the team.
+- The title should be able to accept a value from an earlier step in the flow.
+- Validate that the title is non-empty when the user saves the configuration.
+- When the flow runs, create the task and output the created task's ID so later steps can use it.
+- Handle the case where our API is down, and the case where the title is empty.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR.

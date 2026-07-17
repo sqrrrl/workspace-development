@@ -1,0 +1,9 @@
+Build a Google Calendar add-on for our video conferencing service (API at https://meet.example.com/api).
+
+Requirements:
+- Users can pick "Example Meet" as the conferencing option when creating a Calendar event; creating it should produce a join link.
+- When a user opens an event, show a card listing the attendees and their response status, plus a button "Copy join link".
+- The "Copy join link" button must use our brand colour #5203fc.
+- Handle the case where our conferencing API is unavailable, and the case where the user isn't signed in to our service.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR.

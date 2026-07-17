@@ -1,0 +1,23 @@
+# Lexical tripwires. Behaviour lives in rubric.md.
+#
+# STYLE-INDEPENDENT ONLY — see README. Chat's in-place update and dialog mechanisms are
+# expressible via raw JSON or builders, so they are rubric criteria, not greps.
+#
+# Note: Chat's slash commands and app URL are configured in the Cloud console (Chat API
+# page), NOT the manifest — hence little to assert in appsscript.json. "Did the developer
+# know that?" is a rubric criterion, since it lives in prose.
+#
+# --- manifest (always JSON — safe) ---
+MUST	"chat"	declares the chat block	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+MUST_NOT	slashCommand	slash commands are configured in the Cloud console, not the manifest	appsscript.json
+MUST_NOT	slash_command	slash commands are configured in the Cloud console, not the manifest	appsscript.json
+MUST_NOT	addToSpaceFallbackMessage	addOns.chat must be EMPTY — all Chat config is external	appsscript.json
+# --- code: enum values (identical in both styles) ---
+MUST	OPEN_DIALOG	the note button declares that it opens a dialog	*.gs
+# NOTE: no assertion on the in-place update mechanism. modifyOperations vs updateMessageAction
+# for a posted message is UNRESOLVED (see hosts/chat.md) — asserting either would encode a
+# guess. The rubric asks the behavioural question instead ("does it edit in place rather than
+# re-post?"), which is answerable regardless of mechanism.
+MUST	UrlFetchApp	uses UrlFetchApp (synchronous)	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs

@@ -1,0 +1,20 @@
+# Lexical tripwires. Behaviour + the colour check live in rubric.md.
+#
+# STYLE-INDEPENDENT ONLY. Cards can be built as raw JSON or with the builder API, and the
+# skill treats that as taste, not law. So assert only on tokens identical either way:
+# manifest keys, scope strings, event paths, enum VALUES. Response-shape keys are NOT safe
+# (`entryPoints` vs `.addEntryPoint()`, `conferenceData` vs a builder) — those are rubric
+# criteria, or the eval measures style and reports it as lift.
+#
+# --- manifest (always JSON — safe) ---
+MUST	conferenceSolution	declares a conferencing solution	appsscript.json
+MUST	onCreateFunction	conferencing solution names an onCreateFunction	appsscript.json
+MUST	eventOpenTrigger	fires when an event is opened	appsscript.json
+MUST	currentEventAccess	declares event access (else attendees come back empty)	appsscript.json
+MUST	calendar.addons.current.event	requests a current-event scope	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+MUST_NOT	#5203fc	brand hex leaking into the manifest	appsscript.json
+# --- code: enum values and event paths only ---
+MUST	AUTHENTICATION	signed-out surfaces as the AUTHENTICATION conference error	*.gs
+MUST	UrlFetchApp	uses UrlFetchApp (synchronous)	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs

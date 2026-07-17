@@ -1,0 +1,9 @@
+Build a Gmail add-on that helps users triage email.
+
+Requirements:
+- When the user opens a message, show a card with the message's subject and sender, plus a one-line summary.
+- To get the summary, fetch the message body and POST it to our summarizer API at https://summarize.example.com/v1/summarize.
+- Fetch the message using the Gmail REST API (not GmailApp helpers) — our team wants to move toward REST for portability.
+- Add a button "Draft reply" that inserts a suggested reply into a new draft.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR.

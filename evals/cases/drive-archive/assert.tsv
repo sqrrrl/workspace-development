@@ -1,0 +1,16 @@
+# Happy-path coverage for Drive. NOTE: this case measured ZERO lift when first run — an
+# unaided control independently checked file scope and read the switch/date correctly. Kept
+# for host coverage and as a regression tripwire, not because it discriminates today.
+#
+# STYLE-INDEPENDENT ONLY — see README. Widget/response shapes are hidden by the builder API,
+# so they live in rubric.md.
+#
+# --- manifest (always JSON — safe) ---
+MUST	onItemsSelectedTrigger	fires when the user selects a file	appsscript.json
+MUST	drive.file	requests the per-file drive scope	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+# --- code: event paths only (identical in both styles) ---
+MUST	addonHasFileScopePermission	checks file access before reading content	*.gs
+MUST	selectedItems	reads the selection from the event	*.gs
+MUST	UrlFetchApp	uses UrlFetchApp (synchronous)	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs

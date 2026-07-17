@@ -1,0 +1,29 @@
+# Lexical tripwires only. Placement and pairing live in rubric.md — see README.
+# 4th column = file glob. SCOPE EVERYTHING: unscoped, a manifest assertion passes on a
+# passing mention in code, and vice versa.
+#
+# --- manifest ---
+MUST	addOns	manifest has an addOns block	appsscript.json
+MUST	"flows"	manifest block is addOns.flows (not addOns.studio)	appsscript.json
+MUST	workflowElements	uses workflowElements (not steps[])	appsscript.json
+MUST	onConfigFunction	declares onConfigFunction	appsscript.json
+MUST	onExecuteFunction	declares onExecuteFunction (not executeFunction)	appsscript.json
+MUST	TIMESTAMP	due date declared as TIMESTAMP	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+MUST_NOT	addOns.studio	invented addOns.studio manifest key	appsscript.json
+MUST_NOT	supportsVariables	invented supportsVariables flag	appsscript.json
+MUST_NOT	"steps"	invented steps[] instead of workflowElements	appsscript.json
+# --- code ---
+MUST	elementConfiguration	reads config-time inputs from elementConfiguration	*.gs
+MUST	actionInvocation	reads run-time inputs from actionInvocation	*.gs
+MUST	formInputs	onSave/callbacks read live UI state from formInputs	*.gs
+MUST	stringValues	reads typed VariableData (stringValues)	*.gs
+MUST	returnOutputVariablesAction	returns outputs via returnOutputVariablesAction	*.gs
+MUST	returnElementErrorAction	errors via returnElementErrorAction	*.gs
+MUST	retryability	classifies retryability (placement checked in rubric)	*.gs
+MUST	errorActionability	classifies errorActionability (placement checked in rubric)	*.gs
+MUST	includeVariables	title accepts upstream variables via workflowDataSource	*.gs
+MUST	remoteDataSource	project searchable via remoteDataSource	*.gs
+MUST	selectionInputWidgetSuggestions	suggestions returned in the SelectionInput shape	*.gs
+MUST_NOT	"autoComplete"	the {autoComplete} shape is for TextInput, not a SelectionInput remoteDataSource	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs

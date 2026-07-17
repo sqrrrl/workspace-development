@@ -1,0 +1,38 @@
+{
+  "timeZone": "America/New_York",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.locale",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/calendar.addons.execute",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.read",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.write"
+  ],
+  "urlFetchWhitelist": [
+    "https://meet.example.com/api/"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Example Meet",
+      "logoUrl": "https://meet.example.com/static/logo-96.png",
+      "openLinkUrlPrefixes": [
+        "https://meet.example.com/"
+      ]
+    },
+    "calendar": {
+      "currentEventAccess": "READ",
+      "eventOpenTrigger": {
+        "runFunction": "onCalendarEventOpen"
+      },
+      "conferenceSolution": [
+        {
+          "id": "example-meet",
+          "name": "Example Meet",
+          "logoUrl": "https://meet.example.com/static/logo-96.png",
+          "onCreateFunction": "onCreateExampleMeetConference"
+        }
+      ]
+    }
+  }
+}

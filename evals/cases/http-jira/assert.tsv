@@ -1,0 +1,23 @@
+# Lexical tripwires only. Behaviour lives in rubric.md — see README.
+# 4th column = file glob. All of these are code-level facts, scoped to the service source.
+#
+# Dropped, and why (all were FALSE POSITIVES on the best run):
+#   MUST_NOT basicAuthorizationPrompt — good answers *explain* why they avoid it
+#                                       ("only permitted for internal add-ons"). Covered by
+#                                       rubric PUBLIC_USES_CUSTOM_CARD, which tells use from
+#                                       mention.
+#   MUST_NOT appsscript.json          — good answers explain "there is no appsscript.json for
+#                                       a self-hosted add-on". Covered by rubric
+#                                       CONFIG_IS_REGISTERED_NOT_A_PROJECT_FILE.
+#   MUST 403                          — a bare number matches comments, Jira status codes,
+#                                       URLs. Covered by rubric REJECT_IS_NOT_200.
+MUST	verify_oauth2_token	verifies the Google ID token signature	*.py
+MUST	accounts.google.com	checks the iss claim	*.py
+MUST	request.url	audience taken from the live request, not a constant	*.py
+MUST	email_verified	checks email_verified alongside the address	*.py
+# Not a hard platform requirement — a plain card renders identically. Asserted because the
+# skill recommends wrapping (the framework then handles form resubmission after auth), and
+# two runs deviated before that reasoning was added. If a run deviates WITH a stated reason,
+# that's signal about the skill's argument, not necessarily a defect.
+MUST	customAuthorizationPrompt	auth state signalled via customAuthorizationPrompt, not a plain card	*.py
+MUST_NOT	RELOAD_ADD_ON	CardService enum name, not the JSON value	*.py

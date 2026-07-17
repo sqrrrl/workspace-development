@@ -1,0 +1,53 @@
+{
+  "timeZone": "America/New_York",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.locale",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/workspace.linkpreview",
+    "https://www.googleapis.com/auth/drive.file"
+  ],
+  "urlFetchWhitelist": [
+    "https://tickets.example.com/"
+  ],
+  "dependencies": {
+    "enabledAdvancedServices": [
+      {
+        "userSymbol": "Docs",
+        "serviceId": "docs",
+        "version": "v1"
+      }
+    ]
+  },
+  "addOns": {
+    "common": {
+      "name": "Ticket Tools",
+      "logoUrl": "https://tickets.example.com/static/addon-logo-128.png",
+      "layoutProperties": {
+        "primaryColor": "#1f6feb"
+      }
+    },
+    "docs": {
+      "homepageTrigger": {
+        "runFunction": "onDocsHomepage"
+      },
+      "onFileScopeGrantedTrigger": {
+        "runFunction": "onFileScopeGranted"
+      },
+      "linkPreviewTriggers": [
+        {
+          "runFunction": "onTicketLinkPreview",
+          "labelText": "Ticket",
+          "logoUrl": "https://tickets.example.com/static/addon-logo-128.png",
+          "patterns": [
+            {
+              "hostPattern": "tickets.example.com",
+              "pathPrefix": "browse"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

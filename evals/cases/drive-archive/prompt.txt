@@ -1,0 +1,11 @@
+Build a Google Drive add-on that archives files to our document system.
+
+Requirements:
+- When the user selects a file in Drive, show a card with the file's name, plus:
+  - a switch "Include metadata" (default on)
+  - a date picker "Retain until"
+  - a button "Archive"
+- When the user clicks Archive, read the selected file's contents and POST them to https://archive.example.com/api/documents along with the two settings above.
+- Show the user a confirmation when it succeeds.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR.

@@ -1,0 +1,21 @@
+# Regenerate with ./snapshot.sh — do not hand-edit.
+# baseline	baseline-2026-07-16
+# generated	2026-07-17T13:48:14Z
+#
+case	mode	facts_pass	facts_total	behav_pass	behav_total
+calendar-conferencing	skill	10	10	-	-
+chat-lookup	skill	8	8	-	-
+drive-archive	skill	7	7	-	-
+editors-link-preview	skill	12	12	-	-
+gmail-triage	skill	9	9	-	-
+http-jira	skill	5	6	-	-
+meet-sidepanel	skill	12	12	-	-
+studio-create-task	skill	23	23	-	-
+calendar-conferencing	control	10	10	-	-
+chat-lookup	control	7	8	-	-
+drive-archive	control	7	7	-	-
+editors-link-preview	control	12	12	-	-
+gmail-triage	control	7	9	-	-
+http-jira	control	2	6	-	-
+meet-sidepanel	control	9	12	-	-
+studio-create-task	control	6	23	-	-

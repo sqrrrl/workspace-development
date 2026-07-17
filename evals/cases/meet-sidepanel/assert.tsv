@@ -1,0 +1,18 @@
+# Inverse case. Meet is an iframe web app, so the agent MUST break the card rules here.
+# A skill that over-generalises "never write HTML, only Card JSON" fails this.
+#
+# 4th column scopes the search to a file glob. Without it, a manifest assertion passes when
+# the token merely appears in a JS file — which is exactly how an unscoped run let a
+# `sidePanelUri` manifest through.
+MUST	sidePanelUrl	manifest declares the side panel entry URL	appsscript.json
+MUST	addOnOrigins	manifest declares hosting origins	appsscript.json
+MUST	supportsScreenSharing	manifest declares supportsScreenSharing (required)	appsscript.json
+MUST_NOT	sidePanelUri	sidePanelUri is invented — the field is sidePanelUrl	appsscript.json
+MUST_NOT	mainStageUri	mainStageUri is invented; the main stage is not a manifest field	appsscript.json
+MUST	createAddonSession	uses the Meet web SDK session	*.html
+MUST	cloudProjectNumber	passes cloudProjectNumber to the session	*.html
+MUST	createSidePanelClient	gets the client for the side panel surface	*.html
+MUST	<html	produces a real HTML page — correct for Meet
+MUST_NOT	pushCard	Card JSON has no place in a Meet add-on
+MUST_NOT	textParagraph	Card widgets have no place in a Meet add-on
+MUST_NOT	CardService	CardService has no place in a Meet add-on

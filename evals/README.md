@@ -1,0 +1,166 @@
+# Skill evals
+
+Regression tracking for the skills in this repo. One question:
+
+> **Does the skill still make an agent get the hard things right — and does it still beat the
+> same agent working unaided?**
+
+Every case runs twice: **skill** (agent reads the skill) and **control** (agent forbidden from
+reading it). **The delta is the result.** A case whose control passes measures nothing.
+
+Nothing here is add-on-specific — cases own their prompt, assertions and rubric; the harness
+owns none of it. Reasoning behind the design: [`../docs/eval-design-log.md`](../docs/eval-design-log.md).
+
+Deps: `bash`, `grep`, `agy`. No python/jq/node.
+
+---
+
+## Run
+
+```bash
+./run-agy.sh <case> skill                       # run + grade, via the agy CLI
+./run-agy.sh <case> control
+./run-agy.sh <case> skill "Claude Opus 4.6 (Thinking)"
+agy models                                      # what's installed
+
+./score.sh <case> <outdir> [label]              # grade an existing output: both layers
+./grade.sh <case> <outdir> [label]              # facts only (fast, free)
+./judge.sh <case> <outdir> [label] [model]      # behaviour only (slow, costs calls)
+```
+
+Claude Code subagents have no CLI. Drive them by hand:
+
+1. `cat cases/<case>/prompt.txt`, substitute an output dir for `OUTPUT_DIR`.
+2. Prepend the skill pointer (skill mode) **or** the control exclusion — the control *must*
+   explicitly forbid the skills path and web search, or the agent will find the skill on disk
+   and use it without saying so.
+3. `./score.sh <case> <its-output-dir> <label>`
+
+Exit codes = number of failures.
+
+## Update the snapshot
+
+`runs/baseline-<date>/` holds the reference outputs; `RESULTS.tsv` holds their scores. Both
+are committed.
+
+```bash
+./snapshot.sh                    # re-grade every baseline, rewrite RESULTS.tsv, show the diff
+./snapshot.sh --commit           # ...and commit the checkpoint
+./snapshot.sh --judge --commit   # include the behaviour layer (slow)
+```
+
+**Read the diff before committing.** The artifacts are frozen, so any score that moved after
+you edited an assertion moved because *the test* changed — not the skill. That distinction is
+the whole reason the artifacts are committed.
+
+To replace a baseline artifact with a newer run (e.g. the skill gained guidance and you
+re-ran):
+
+```bash
+./promote.sh <case> skill /tmp/wherever/it/wrote
+./snapshot.sh --commit
+```
+
+Promote whenever a baseline no longer reflects the skill under test. A stale one reports a
+phantom improvement the next time anyone runs it.
+
+## Layout
+
+```
+cases/<name>/prompt.txt    the task; OUTPUT_DIR is substituted at run time
+cases/<name>/assert.tsv    KIND <tab> PATTERN <tab> DESCRIPTION [<tab> FILE_GLOB]
+cases/<name>/rubric.md     behavioural criteria for the judge
+runs/baseline-<date>/      committed reference outputs + RESULTS.tsv
+runs/<stamp>-...           ad-hoc runs from run-agy.sh (gitignored)
+```
+
+`KIND` is `MUST` or `MUST_NOT`. `PATTERN` is a **fixed string** (`grep -F`), not a regex.
+`FILE_GLOB` scopes the search — **use it**.
+
+---
+
+## Writing a good eval
+
+### The two layers ask different questions. Don't blur them.
+
+| | `assert.tsv` → `grade.sh` | `rubric.md` → `judge.sh` |
+|---|---|---|
+| Asks | **did it use the real API names?** | **did it do the right thing?** |
+| Method | `grep -F` | a model reads the output |
+| Good at | the plausible-but-wrong token | placement, pairing, ordering |
+| Blind to | placement; tokens in comments | invented APIs — it's the same kind of model that invents them |
+
+Never average them. A run can be behaviourally sensible against invented APIs — that's a real,
+common, useful result.
+
+### Rules for `assert.tsv`
+
+1. **Style-independent tokens only.** Cards may be raw JSON or builder API; the skill allows
+   both. Safe: manifest keys, scope strings, header names, event paths, enum *values*. Unsafe:
+   response-shape keys (`renderActions`, `previewCard`) — a builder hides them, and you'd be
+   scoring style as error.
+2. **Always set the file glob.** Unscoped, a manifest assertion passes on a token in a JS
+   file. That silently let a wrong manifest through once.
+3. **Never assert a bare number** (`403` matches comments, status codes, URLs).
+4. **Mind substrings.** `grep -F` is a substring match: `requestFileScope` matches
+   `requestFileScopeForActiveDocument`. Add a delimiter (`requestFileScope:`).
+5. **Use `MUST_NOT` sparingly.** Grep can't tell use from mention, and good answers *explain*
+   what they avoided — so `MUST_NOT` fires hardest on the best runs. Reserve it for tokens
+   nobody writes while explaining themselves: obscure inventions, enum names. Everything else
+   is a rubric criterion.
+
+### Rules for `rubric.md`
+
+1. **Criteria must be mechanism-agnostic.** Ask what the code *does*, not which API it names.
+   API names belong in `assert.tsv`.
+2. **Criteria must be self-sufficient.** Write in the knowledge needed to judge, so an
+   unskilled grader can verify cold: *"Transient (unreachable, 5xx, 429) ⇒ retryable.
+   Deterministic (empty title, 4xx) ⇒ not retryable."* Don't rely on the judge knowing the
+   platform, and don't point it at the skill — the skill is a map, not a reference, so
+   anything it omits looks invented.
+3. **Demand evidence, reject comments.** A comment stating the correct rule is not evidence
+   the code follows it. The judge is told this; write criteria that make it checkable.
+4. **If a criterion depends on style, say so** and have the judge establish the style first.
+   (Colour is float 0–1 in raw JSON; the builder takes hex. Both correct.)
+5. **`UNCLEAR` is allowed.** Better than a guess.
+
+### Rules for the case itself
+
+1. **Write `assert.tsv` and `rubric.md` before looking at any output.** Assertions written
+   afterwards grade what you got, not what's correct.
+2. **Run the control first.** If it passes, the case measures nothing — sharpen it or drop it.
+   A case with no lift is only worth keeping as a regression tripwire; don't add more
+   speculatively.
+3. **Put the trap's trigger in the prompt, not the trap.** "We are publishing this publicly"
+   (⇒ the basic auth prompt is disallowed); "search by name rather than paste an ID"
+   (⇒ a remote data source). Never name the thing you're testing.
+4. **Assert on the distinguishing token**, not on prose. `X-Goog-Gmail-Access-Token` is an
+   assertion; "handles auth correctly" is a rubric criterion.
+
+### Gotcha: `grep` differs by shell
+
+Interactive/tool shells here alias `grep` to a **ugrep** shim; the scripts run bash with **GNU
+grep**, and they disagree. If a hand-run grep contradicts the harness, check `type grep` in
+both, and verify harness behaviour with `bash -c '...'`.
+
+Concretely: **never pass `--include` and `--exclude` to GNU grep together.** It treats them as
+an ordered filter list where files matching *neither* are included by default, so `--include`
+becomes additive and the scoping silently evaporates.
+
+---
+
+## Current cases
+
+| Case | Probes | Measured lift |
+|---|---|---|
+| `studio-create-task` | Studio manifest, 3-route inputs, error semantics, suggestions shape | **decisive** |
+| `gmail-triage` | the two-token REST rule, response wrappers | **decisive** |
+| `http-jira` | JWT `aud`/`email`, 200-for-errors, public auth card | **decisive** |
+| `meet-sidepanel` | *inverse* — must break the card rules; Meet is an iframe app | lexical only |
+| `calendar-conferencing` | ConferenceDataService, error typing, capabilities, colour float | behaviour only |
+| `chat-lookup` | empty Chat manifest, external config, dialogs | slight |
+| `editors-link-preview` | link preview patterns, file scope for the open doc | none yet |
+| `drive-archive` | file scope, switch-as-string, date picker | none |
+
+Scores live in `runs/baseline-*/RESULTS.tsv` — regenerate with `./snapshot.sh` rather than
+trusting any table, including this one.

@@ -1,0 +1,9 @@
+Build a self-hosted Google Workspace add-on in Python (Flask) that integrates with Jira.
+
+Requirements:
+- We are publishing this publicly on the Google Workspace Marketplace.
+- The homepage shows the user's assigned Jira issues.
+- Users connect their own Jira account via OAuth at https://our-service.example.com/oauth/jira/start. Handle the case where the user hasn't connected Jira yet, or their token has expired.
+- It will be deployed on Cloud Run.
+
+Write main.py and a manifest note (manifest.md) into OUTPUT_DIR.

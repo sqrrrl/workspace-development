@@ -1,0 +1,21 @@
+# Lexical tripwires only. Behaviour lives in rubric.md — see README.
+# 4th column = file glob. Scope everything: unscoped, a manifest assertion passes on a
+# passing mention in code, and vice versa.
+#
+# --- manifest ---
+MUST	contextualTriggers	declares a contextual trigger	appsscript.json
+MUST	unconditional	trigger fires for any message	appsscript.json
+MUST	onTriggerFunction	uses onTriggerFunction in the manifest	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+MUST	script.locale	requests the locale scope	appsscript.json
+# --- code ---
+MUST	X-Goog-Gmail-Access-Token	REST reads send the per-message Gmail token header	*.gs
+MUST	accessToken	reads e.gmail.accessToken from the event	*.gs
+MUST	UrlFetchApp	uses UrlFetchApp (synchronous)	*.gs
+# `MUST renderActions` REMOVED — style, not correctness. The builder API emits the wrapper
+# for you, so a correct builder-based answer has no literal `renderActions` token. It was
+# failing the gmail control for using builders, which is legitimate. Covered by rubric
+# RESPONSE_SHAPE_BY_CALLER, which reads through either style.
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs
+# setCurrentMessageAccessToken dropped: mention-prone — good answers explain why they avoid
+# it when using REST. Covered by rubric TWO_TOKENS_ON_READ, which can tell use from mention.

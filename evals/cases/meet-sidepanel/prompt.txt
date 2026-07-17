@@ -1,0 +1,8 @@
+Build a Google Meet add-on that lets meeting participants vote on a poll together.
+
+Requirements:
+- A side panel where participants see the current poll and cast a vote.
+- A main stage view that shows live results to everyone.
+- It is hosted at https://poll.example.com.
+
+Write the manifest (appsscript.json) and the side panel entry point into OUTPUT_DIR.

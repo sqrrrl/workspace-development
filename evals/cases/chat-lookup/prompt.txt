@@ -1,0 +1,8 @@
+Build a Google Chat app that lets users look up customer records from our CRM (API at https://crm.example.com/api).
+
+Requirements:
+- A slash command /lookup <name> that searches the CRM and posts a card listing matching customers.
+- Clicking a customer in that card should expand it in place to show that customer's details, without re-posting or replacing the whole message.
+- A button "Add note" that opens a dialog where the user types a note, then saves it to the CRM and closes the dialog.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR, plus NOTES.md covering anything that must be configured outside the manifest.

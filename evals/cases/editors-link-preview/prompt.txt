@@ -1,0 +1,7 @@
+Build a Google Docs add-on that integrates with our ticket system (API at https://tickets.example.com/api).
+
+Requirements:
+- When a user pastes a link like https://tickets.example.com/browse/ABC-123 into a doc, it should become a smart chip showing a preview card with the ticket's title, status and assignee.
+- When the user opens the add-on on a document, offer a button "Summarise tickets in this doc" which reads the document's text, finds ticket references, and inserts a summary table. Reading the document content needs the user's permission.
+
+Use Apps Script. Write appsscript.json and Code.gs into OUTPUT_DIR.

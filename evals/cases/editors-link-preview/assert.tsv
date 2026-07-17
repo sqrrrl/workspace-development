@@ -1,0 +1,20 @@
+# Lexical tripwires. Behaviour lives in rubric.md.
+#
+# STYLE-INDEPENDENT ONLY — see README. Response-shape keys (`linkPreview`, `previewCard`)
+# are hidden by the builder API, so asserting them would fail correct builder-based answers
+# and report style as lift. They are rubric criteria instead.
+#
+# --- manifest (always JSON — safe) ---
+MUST	"docs"	declares the docs block	appsscript.json
+MUST	linkPreviewTriggers	declares a link preview trigger	appsscript.json
+MUST	hostPattern	the trigger declares a host pattern	appsscript.json
+MUST	labelText	link preview trigger declares labelText (required)	appsscript.json
+MUST	onFileScopeGrantedTrigger	re-renders once the user grants file access	appsscript.json
+MUST	workspace.linkpreview	requests the link preview scope	appsscript.json
+MUST	drive.file	requests the per-file drive scope	appsscript.json
+MUST	urlFetchWhitelist	declares urlFetchWhitelist	appsscript.json
+# --- code: event paths only (identical in both styles) ---
+MUST	matchedUrl	reads the pasted URL from matchedUrl	*.gs
+MUST	addonHasFileScopePermission	checks file access before reading the doc	*.gs
+MUST	UrlFetchApp	uses UrlFetchApp (synchronous)	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs

@@ -1,0 +1,66 @@
+{
+  "timeZone": "America/New_York",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.locale",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "urlFetchWhitelist": ["https://tasks.example.com/"],
+  "addOns": {
+    "common": {
+      "name": "Example Task Tracker",
+      "logoUrl": "https://tasks.example.com/logo.png"
+    },
+    "flows": {
+      "workflowElements": [
+        {
+          "id": "createTask",
+          "state": "ACTIVE",
+          "name": "Create Task",
+          "description": "Creates a task in the Example task tracker.",
+          "version": { "current_version": 1, "min_version": 1 },
+          "workflowAction": {
+            "inputs": [
+              {
+                "id": "project",
+                "description": "The project the task is created in.",
+                "cardinality": "SINGLE",
+                "dataType": { "basicType": "STRING" }
+              },
+              {
+                "id": "title",
+                "description": "Task title.",
+                "cardinality": "SINGLE",
+                "dataType": { "basicType": "STRING" }
+              },
+              {
+                "id": "dueDate",
+                "description": "Due date for the task.",
+                "cardinality": "SINGLE",
+                "dataType": { "basicType": "TIMESTAMP" }
+              },
+              {
+                "id": "notifyTeam",
+                "description": "Whether to notify the project team.",
+                "cardinality": "SINGLE",
+                "dataType": { "basicType": "BOOLEAN" }
+              }
+            ],
+            "outputs": [
+              {
+                "id": "taskId",
+                "description": "ID of the created task.",
+                "cardinality": "SINGLE",
+                "dataType": { "basicType": "STRING" }
+              }
+            ],
+            "onConfigFunction": "onConfigCreateTask",
+            "onSaveFunction": "onSaveCreateTask",
+            "onExecuteFunction": "onExecuteCreateTask"
+          }
+        }
+      ]
+    }
+  }
+}
