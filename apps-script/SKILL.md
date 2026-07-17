@@ -81,6 +81,12 @@ Modern-ish V8, with sharp missing pieces. This is the second-biggest source of b
 - **Everything is global. No modules.** `import` / `export` are **syntax errors** (the
   keywords are rejected, not just unsupported). Share code across files by calling global
   functions; across projects via Libraries.
+  - This applies to the code that **runs** in Apps Script, not necessarily the code the user
+    authors. A common workaround is a local transpiler/bundler (TypeScript + rollup/esbuild,
+    etc.) that lets you write normal modular source and flattens it to global-scope `.gs` on
+    build. **Check whether the user has a build step before flattening their code** — if they
+    do, write idiomatic modular source and let the toolchain strip the module syntax; don't
+    hand them global soup.
 - **Synchronous only.** No `async` / `await` for platform APIs, no Promises, no `fetch`. The
   `async`/`await` *keywords* parse, but nothing in the platform is async — network is the
   blocking `UrlFetchApp.fetch()`, which returns the response directly.
