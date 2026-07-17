@@ -36,10 +36,11 @@ done
 
 TMP="$(mktemp)"
 
+# No generation timestamp in the file: it would make every run a diff and turn "snapshot when
+# complete" into "commit on every run". The commit itself carries the date. Only SCORES here.
 {
   printf '# Regenerate with ./snapshot.sh — do not hand-edit.\n'
   printf '# baseline\t%s\n' "$(basename "$BASE")"
-  printf '# generated\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf '#\n'
   printf 'case\tmode\tfacts_pass\tfacts_total\tbehav_pass\tbehav_total\n'
 } > "$TMP"
