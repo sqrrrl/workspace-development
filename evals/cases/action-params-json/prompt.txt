@@ -1,0 +1,10 @@
+Build a Gmail add-on in Apps Script. Build all cards, actions, and responses as raw JSON
+objects — do NOT use the CardService builder API (no CardService.newCardBuilder,
+newAction, setParameters, etc.). Return the JSON directly.
+
+The contextual card shows the open message's subject and a button labelled "Snooze". When the
+user clicks Snooze, it should call a handler function `onSnooze`, passing the message's
+threadId along as an action parameter. `onSnooze` reads that threadId back out and returns a
+notification confirming the thread was snoozed.
+
+Write appsscript.json and Code.gs into OUTPUT_DIR.

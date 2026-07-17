@@ -1,0 +1,6 @@
+# Raw JSON is FORCED by the prompt, so the array-vs-record correctness is unconditional — but
+# it can't be greptested cleanly (the word "parameters" appears in both the array send and the
+# record read). That's the rubric's job. Lexical layer only enforces the raw-JSON constraint.
+MUST_NOT	CardService	the prompt forbids the builder API — raw JSON only	*.gs
+MUST_NOT	import 	ES module import — a syntax error in Apps Script	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs
