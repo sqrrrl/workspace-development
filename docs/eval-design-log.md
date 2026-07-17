@@ -162,9 +162,13 @@ re-grading the *old* outputs is how you tell "the skill changed" from "the test 
 |---|---|---|---|
 | studio, gmail, http | meet | calendar | drive, editors |
 
-Lift tracks **obscurity and name-collision**, not danger. Drive and Editors are well-trodden;
-the model gets them right unaided. Keep those cases as regression tripwires, but don't add
-more speculatively — a case that measures nothing is maintenance with no signal.
+Lift tracks **obscurity and name-collision**, not danger — *for a given model*. On Claude,
+Drive and Editors are well-trodden and the control gets them right unaided. **But that's a
+property of the model, not the skill:** a full agy/Gemini sweep (2026-07-17) showed clear lift
+on both (`editors` control 5/12, `drive` 4/7) where Claude had zero. Gemini doesn't know those
+hosts. So "no measured lift → trim it" is a *per-model* verdict — the case I nearly cut for
+Claude is load-bearing for Gemini. Never trim on a single harness. Keep zero-lift cases as
+tripwires; just don't add *more* speculatively.
 
 The user's sharpening, which drove the SKILL.md confusables table: it isn't only that docs are
 thin. *"There are some legitimately confusing ideas, a few instances of similar but slightly

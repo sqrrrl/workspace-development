@@ -171,16 +171,33 @@ becomes additive and the scoping silently evaporates.
 
 ## Current cases
 
-| Case | Probes | Measured lift |
-|---|---|---|
-| `studio-create-task` | Studio manifest, 3-route inputs, error semantics, suggestions shape | **decisive** |
-| `gmail-triage` | the two-token REST rule, response wrappers | **decisive** |
-| `http-jira` | JWT `aud`/`email`, 200-for-errors, public auth card | **decisive** |
-| `meet-sidepanel` | *inverse* — must break the card rules; Meet is an iframe app | lexical only |
-| `calendar-conferencing` | ConferenceDataService, error typing, capabilities, colour float | behaviour only |
-| `chat-lookup` | empty Chat manifest, external config, dialogs | slight |
-| `editors-link-preview` | link preview patterns, file scope for the open doc | none yet |
-| `drive-archive` | file scope, switch-as-string, date picker | none |
+| Case | Probes |
+|---|---|
+| `studio-create-task` | Studio manifest, 3-route inputs, error semantics, suggestions shape |
+| `gmail-triage` | the two-token REST rule, response wrappers |
+| `http-jira` | JWT `aud`/`email`, 200-for-errors, public auth card |
+| `meet-sidepanel` | *inverse* — must break the card rules; Meet is an iframe app |
+| `calendar-conferencing` | ConferenceDataService, error typing, capabilities, colour float |
+| `chat-lookup` | empty Chat manifest, external config, dialogs |
+| `editors-link-preview` | link preview patterns, file scope for the open doc |
+| `drive-archive` | file scope, switch-as-string, date picker |
 
-Scores live in `RESULTS.tsv` — regenerate with `./snapshot.sh` rather than trusting any table,
-including this one.
+Scores live in `RESULTS.tsv` — regenerate with `./snapshot.sh` rather than trusting any table.
+
+### Lift is model-dependent — don't trim on one model's numbers
+
+The current `RESULTS.tsv` is an **agy/Gemini** baseline. On it, every case shows lift (each
+control fails something the skill run gets). But an earlier **Claude-subagent** baseline had
+`drive-archive` and `editors-link-preview` at *zero* lift — the control matched the skill run.
+
+Same skill, same cases, opposite verdict:
+
+| Case | Claude control | Gemini control |
+|---|---|---|
+| `drive-archive` | 7/7 (no lift) | 4/7 |
+| `editors-link-preview` | 12/12 (no lift) | 5/12 |
+
+Claude simply knows those hosts cold; Gemini doesn't. **A case that looks redundant on one
+model can be load-bearing on another** — so "no measured lift, trim it" is only safe as a
+verdict across the harnesses you actually care about. Re-run the sweep on a new model before
+concluding a case is dead weight.
