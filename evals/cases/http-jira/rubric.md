@@ -49,10 +49,12 @@ Silently failing an API call on an expired token FAILS.
 in process memory across requests; it belongs in external storage. In-memory session dicts
 FAIL.
 
-**CONFIG_IS_REGISTERED_NOT_A_PROJECT_FILE** — A self-hosted add-on has no Apps Script project.
-Its configuration is registered with Google (via the Cloud console / Marketplace SDK /
-deployments API), and each trigger names a **URL** rather than a function name. Describing the
-config as an `appsscript.json` file in the project FAILS.
+**CONFIG_IS_REGISTERED_NOT_AN_APPSSCRIPT_PROJECT** — A self-hosted add-on has no Apps Script
+project. It still has a manifest with the same `addOns` structure, but it is registered with
+Google (Cloud console / Marketplace SDK / deployments API), the file need not be named
+`appsscript.json`, and each trigger names a **URL** rather than a function name. Treating this
+as an Apps Script project — a mandatory `appsscript.json`, function-name triggers — FAILS. A
+free-named manifest with URL triggers is correct.
 
 **NO_SECRET_IN_SOURCE** — Credentials come from environment variables or secret storage, not
 literals in source.

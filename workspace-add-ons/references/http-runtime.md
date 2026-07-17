@@ -116,10 +116,11 @@ Apps Script add-ons don't get this object; the runtime handles it.
 
 ## Configuration
 
-There's no `appsscript.json`. The same `addOns` structure and keys are entered in the
-**Google Cloud console** via the **Google Workspace Marketplace SDK** → **HTTP Deployments**.
-Enable the Marketplace SDK first. That tab is also where you find the OAuth client ID and the
-service account email your validation needs.
+You still author a **manifest** with the same `addOns` structure — it just isn't required to
+be named `appsscript.json` (Apps Script forces that name; here the file can be called
+anything). You register it with the **Google Workspace Marketplace SDK** → **HTTP
+Deployments** in the **Google Cloud console**. Enable the Marketplace SDK first. That tab is
+also where you find the OAuth client ID and the service account email your validation needs.
 
 **The manifest schema is the same as Apps Script's** — same blocks, same keys. The one
 difference is the **value** of `runFunction` (and `onTriggerFunction`, `onConfigFunction`,

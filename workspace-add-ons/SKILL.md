@@ -33,9 +33,10 @@ Three things define an add-on:
 An add-on is **not** a Chrome extension. Models default to Chrome-extension shape; don't. The
 mistake in each rule below is the *shape*, not the exact artifact.
 
-- **Don't produce a Chrome-extension manifest** (a `manifest.json` with that structure). Apps
-  Script add-ons declare themselves in `appsscript.json`; HTTP add-ons are configured in the
-  Cloud console (there the filename is your own affair). It's the Chrome shape that's wrong.
+- **Don't produce a Chrome-extension manifest** (a `manifest.json` with that structure). Both
+  runtimes use a manifest with the *same* structure; only the name differs — Apps Script
+  requires `appsscript.json`, HTTP lets you name the file anything. It's the Chrome shape
+  that's wrong, not the filename.
 - **Don't build the UI in HTML/CSS/JS.** An add-on's UI is Card JSON, rendered by the host.
 - **Don't reach for the DOM, `window`, or `document`.** There's no browser running your code.
 
@@ -48,7 +49,7 @@ for it by default; the card model covers almost everything.
 |---|---|---|
 | Runs | On a server | In the browser |
 | UI | Card JSON | HTML/CSS/JS |
-| Manifest | `appsscript.json` (Apps Script) / Cloud console (HTTP) | `manifest.json` |
+| Manifest | same structure; `appsscript.json` (Apps Script) or any name (HTTP) | `manifest.json` |
 
 > **Exception: Google Meet.** Meet add-ons *are* web apps in an iframe — HTML, CSS,
 > client-side JS, the DOM, and `async`/`await` are all correct there. This is not the escape
