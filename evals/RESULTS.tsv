@@ -1,6 +1,5 @@
 # Regenerate with ./snapshot.sh — do not hand-edit.
 # baseline	baseline-2026-07-16
-# generated	2026-07-17T14:55:11Z
 #
 case	mode	facts_pass	facts_total	behav_pass	behav_total
 calendar-conferencing	skill	10	10	-	-
