@@ -136,7 +136,7 @@ Two places where a service is used instead, and you should follow suit:
   `ConferenceDataService`-built object; raw JSON is the HTTP-runtime form only. See
   `references/hosts/calendar.md`.
 - **Workspace Studio response objects** — the official samples use `AddOnsResponseService`
-  builders. See `references/studio.md`.
+  builders. See `references/hosts/studio.md`.
 
 ## Return the right response type
 
@@ -269,4 +269,4 @@ Read these when the task touches them:
 | `references/hosts/chat.md` | Chat apps — configured in Cloud console, not the manifest |
 | `references/hosts/meet.md` | **Meet — iframe web app, not cards. Read before anything else.** |
 | `references/http-runtime.md` | Token validation, statelessness, deployment |
-| `references/studio.md` | Workspace Studio steps: config/execute, variables, resources |
+| `references/hosts/studio.md` | Workspace Studio steps: config/execute, variables, resources |

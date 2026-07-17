@@ -28,12 +28,12 @@ MODEL="${4:-}"
 CASE_DIR="$HERE/cases/$CASE"
 
 # Which skill this case tests. Each case names it in cases/<case>/skill.txt (one line, a
-# directory name under the repo root). Defaults to workspace-add-ons for legacy cases that
+# directory name under the skills/ directory). Defaults to workspace-add-ons for legacy cases that
 # predate multiple skills. A case testing the wrong skill silently produces garbage — that's
 # how a hardcoded skill dir was caught — so this is per-case, not global.
 SKILL_NAME="workspace-add-ons"
 [ -f "$CASE_DIR/skill.txt" ] && SKILL_NAME="$(tr -d '[:space:]' < "$CASE_DIR/skill.txt")"
-SKILL_DIR="$REPO/$SKILL_NAME"
+SKILL_DIR="$REPO/skills/$SKILL_NAME"
 [ -d "$SKILL_DIR" ] || { echo "case $CASE names skill '$SKILL_NAME' but $SKILL_DIR does not exist" >&2; exit 99; }
 ADAPTER="$HERE/harnesses/$HARNESS.sh"
 [ -f "$CASE_DIR/prompt.txt" ] || { echo "no prompt for case: $CASE" >&2; exit 99; }

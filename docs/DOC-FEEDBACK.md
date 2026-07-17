@@ -1,6 +1,6 @@
 # Public docs: issues found while building the add-ons skill
 
-Fallout from writing `workspace-add-ons/` and testing it against unaided models (see
+Fallout from writing `skills/workspace-add-ons/` and testing it against unaided models (see
 `evals/`). Ordered by strength of evidence, not by effort to fix.
 
 The eval runs are the useful part: where a *control* (a capable model with no skill, no web

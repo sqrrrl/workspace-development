@@ -90,16 +90,16 @@ phantom improvement the next time anyone runs it.
 cases/<name>/prompt.txt    the task; OUTPUT_DIR is substituted at run time
 cases/<name>/assert.tsv    KIND <tab> PATTERN <tab> DESCRIPTION [<tab> FILE_GLOB]
 cases/<name>/rubric.md     behavioural criteria for the judge
-cases/<name>/skill.txt     which skill this case tests (a dir under the repo root)
+cases/<name>/skill.txt     which skill this case tests (a dir name under skills/)
 RESULTS.tsv                the scores — the ONLY thing under evals/ that git tracks
 runs/                      all run outputs, on disk only (gitignored): baselines + ad-hoc
 ```
 
-**`skill.txt` matters once there's more than one skill.** It names the skill dir a case's
-skill-mode run should read (`apps-script`, `workspace-add-ons`, …). Missing → defaults to
-`workspace-add-ons`. Get it wrong and the run reads the wrong skill and produces confident
-nonsense — which is exactly how a hardcoded skill path was caught (an apps-script web-app case
-came back talking about add-on Card UI).
+**`skill.txt` matters once there's more than one skill.** It names the skill a case's
+skill-mode run should read (`apps-script`, `workspace-add-ons`, …) under the `skills/` directory.
+Missing → defaults to `workspace-add-ons`. Get it wrong and the run reads the wrong skill and
+produces confident nonsense — which is exactly how a hardcoded skill path was caught (an apps-script
+web-app case came back talking about add-on Card UI).
 
 `KIND` is `MUST` or `MUST_NOT`. `PATTERN` is a **fixed string** (`grep -F`), not a regex.
 `FILE_GLOB` scopes the search — **use it**.

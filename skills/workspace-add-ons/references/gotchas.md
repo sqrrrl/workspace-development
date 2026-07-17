@@ -116,7 +116,7 @@ values in the same list. Always index, and don't assume length 1.
 
 **`msSinceEpoch` here, ISO 8601 in Studio.** The same `DateTimePicker` reports a number in a
 card form but an ISO string in `workflow.*.inputs[name].timestampValues[0]`. See
-`studio.md`.
+`hosts/studio.md`.
 
 **Trusting form input.** Validate everything server-side before using it in an API call.
 Client-side validation is a UX affordance, not a guarantee — and in Studio, an upstream step

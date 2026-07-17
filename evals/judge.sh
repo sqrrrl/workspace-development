@@ -23,7 +23,9 @@ CASE="${1:?usage: judge.sh <case-name> <output-dir> [label] [model]}"
 OUT="${2:?usage: judge.sh <case-name> <output-dir> [label] [model]}"
 LABEL="${3:-}"
 MODEL="${4:-Gemini 3.1 Pro (High)}"
-REFERENCE="${REFERENCE:-$HERE/../workspace-add-ons}"
+SKILL_NAME="workspace-add-ons"
+[ -f "$HERE/cases/$CASE/skill.txt" ] && SKILL_NAME="$(tr -d '[:space:]' < "$HERE/cases/$CASE/skill.txt")"
+REFERENCE="${REFERENCE:-$HERE/../skills/$SKILL_NAME}"
 
 RUBRIC="$HERE/cases/$CASE/rubric.md"
 [ -f "$RUBRIC" ] || { echo "no rubric for case: $CASE" >&2; exit 99; }

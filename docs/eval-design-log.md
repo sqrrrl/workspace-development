@@ -6,7 +6,7 @@ because the reasoning is the expensive part and the conclusions look arbitrary w
 `evals/README.md` is the prescriptive version — read that to use the thing. This is the
 argument behind it.
 
-Started 2026-07-16 while building `workspace-add-ons/`.
+Started 2026-07-16 while building `skills/workspace-add-ons/`.
 
 ---
 
