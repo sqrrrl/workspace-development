@@ -18,15 +18,30 @@ Deps: `bash`, `grep`, `agy`. No python/jq/node.
 ## Run
 
 ```bash
-./run-agy.sh <case> skill                       # run + grade, via the agy CLI
-./run-agy.sh <case> control
-./run-agy.sh <case> skill "Claude Opus 4.6 (Thinking)"
-agy models                                      # what's installed
+./run.sh <case> skill                           # run + grade; default harness (agy)
+./run.sh <case> control
+./run.sh <case> skill agy "Gemini 3.1 Pro (High)"   # <case> <mode> <harness> [model]
+./run.sh <case> skill claude "claude-opus-4-8"      # same case, a different harness
+./run.sh <case> skill codex
 
 ./score.sh <case> <outdir> [label]              # grade an existing output: both layers
 ./grade.sh <case> <outdir> [label]              # facts only (fast, free)
 ./judge.sh <case> <outdir> [label] [model]      # behaviour only (slow, costs calls)
 ```
+
+## Multiple harnesses
+
+`run.sh`'s 3rd argument selects a CLI adapter from `harnesses/`. Everything else — prompt,
+skill/control framing, grading — is identical across harnesses, so a case run under `agy`,
+`claude`, and `codex` produces directly comparable scores. Running the same skill against
+several models is the strongest evidence it *transports* knowledge rather than cueing one
+model that already half-knew (Studio: Claude control 6/23, Gemini control 7/23, both skill
+runs 21+/23).
+
+Adding a harness is a ~dozen-line adapter — see [`harnesses/README.md`](harnesses/README.md).
+Only `agy` is verified here; `claude`/`codex` adapters ship ready but need their flags
+confirmed against the installed CLI. A Claude Code **subagent** has no CLI at all — drive it
+by hand as below.
 
 Claude Code subagents have no CLI. Drive them by hand:
 

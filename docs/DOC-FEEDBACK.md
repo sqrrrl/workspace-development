@@ -132,7 +132,7 @@ entirely — producing a service that is both broken and, if it worked, insecure
 
 ## Method note
 
-Reproduce any of this: `evals/run-agy.sh <case> control` runs a capable model with the skill
+Reproduce any of this: `evals/run.sh <case> control` runs a capable model with the skill
 withheld and web search off, then grades it. Artifacts for every claim above are in
 `evals/runs/baseline-2026-07-16/`. Where a control fails and a skill run passes, the delta is
 exactly the knowledge the docs aren't currently carrying.
