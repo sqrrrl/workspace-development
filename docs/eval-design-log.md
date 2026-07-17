@@ -170,6 +170,15 @@ hosts. So "no measured lift → trim it" is a *per-model* verdict — the case I
 Claude is load-bearing for Gemini. Never trim on a single harness. Keep zero-lift cases as
 tripwires; just don't add *more* speculatively.
 
+**And "no lift" can be a facts-layer illusion.** When the behaviour layer was finally run for
+every case (2026-07-17), cases that were flat on *facts* showed large behavioural lift:
+`editors` facts 12/12 both, behaviour **skill 8/8 vs control 2/8**; `drive` identical facts,
+behaviour **7/7 vs 5/7**. The lift was real all along — it lived in placement / restriction-
+awareness / correct-mechanism, exactly what grep can't see. **I called "trim it" on drive and
+editors twice (once per-model, once facts-only) and was wrong both times.** The lesson is the
+same two-axes point that started the design: a single signal — one model, or one layer —
+undersells the skill. Run the behaviour layer before concluding a case is dead weight.
+
 The user's sharpening, which drove the SKILL.md confusables table: it isn't only that docs are
 thin. *"There are some legitimately confusing ideas, a few instances of similar but slightly
 inconsistent naming, etc. Easy to make mistakes."* Disambiguation helps **even where the docs
