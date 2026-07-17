@@ -108,6 +108,17 @@ Card write: `DateTimePicker.valueMsEpoch`. Event read: `dateInput.msSinceEpoch` 
 hides it.
 *Fix:* worth an explicit note on the event-objects page; the string-ness is easy to miss.
 
+**13. Action parameters: array to send, record to receive — and the builder disagrees with
+the JSON.**
+Sending in raw JSON, `Action.parameters` is an **array** of `{key, value}`. The event delivers
+`commonEventObject.parameters` as a **record** `{key: value}`. And the Apps Script builder's
+`Action.setParameters(...)` *also* takes the **record** form. So the array shape is the odd one
+out — only the raw-JSON write uses it; the read and the builder-write use the map.
+*Evidence:* observed agents writing a `Record<string,string>` into raw-JSON `parameters` (the
+shape they'd just read), producing a payload the host rejects.
+*Fix:* on the `Action` reference and the event-objects page, state the send-vs-receive shapes
+side by side, and note the builder matches the receive shape, not the JSON send shape.
+
 ---
 
 ## D. Smaller things

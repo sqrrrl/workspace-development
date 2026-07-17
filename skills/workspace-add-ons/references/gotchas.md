@@ -155,6 +155,40 @@ plain strings (`"CIRCLE"`, `"FILLED"`). No special casing needed.
 If the card schema gains fields, re-audit with `grep -i 'int64\|^float$\|^double$'` over
 `reference/rpc/google.apps.card.v1` — that's the whole method.
 
+## Action parameters: array to send in JSON, record everywhere else
+
+The shape of an action's parameters **is not the same across the round trip**, and it's a
+frequent mistake. Three surfaces, two shapes:
+
+| Surface | Shape |
+|---|---|
+| **Send, raw JSON** — `Action.parameters` | **array**: `[{ key, value }, …]` |
+| **Send, Apps Script builder** — `Action.setParameters(...)` | **record**: `{ key: value }` |
+| **Receive, in the handler** — `commonEventObject.parameters` | **record**: `{ key: value }` |
+
+The **array form is only the raw-JSON write.** Both the *read* and the *builder write* use the
+plain `{key: value}` record. So an agent that writes a `Record<string,string>` into raw-JSON
+`parameters` (the natural instinct, since that's how you *read* them) produces a payload the
+host rejects.
+
+```javascript
+// SEND, raw JSON — ARRAY of {key, value}
+{ action: { function: 'handleClick',
+            parameters: [{ key: 'id', value: '42' }, { key: 'mode', value: 'edit' }] } }
+
+// SEND, Apps Script builder — RECORD
+CardService.newAction().setFunctionName('handleClick').setParameters({ id: '42', mode: 'edit' });
+
+// RECEIVE, in the handler — RECORD
+function handleClick(e) {
+  const id   = e.commonEventObject?.parameters?.id;    // '42'
+  const mode = e.commonEventObject?.parameters?.mode;  // 'edit'
+}
+```
+
+Values are strings on both ends — there's no typing. The asymmetry is purely array-vs-record,
+and only the raw-JSON send is the array.
+
 ## Permissions and tokens
 
 **Reusing the Gmail access token.** `e.gmail.accessToken` is **single-use, short-lived, and

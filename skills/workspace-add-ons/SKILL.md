@@ -170,6 +170,7 @@ trusting your memory.
 | Studio, in code vs prose | `addOns.flows`, `event.workflow` — **code** | "Studio", "step", "flow" — **prose** |
 | Studio inputs | `elementConfiguration.inputs` — **config** | `actionInvocation.inputs` — **execute** |
 | "hostApp…" markup | `hostAppAction` — host **actions** (gmailAction…) | `hostAppDataSource` — widget **data** (workflowDataSource…) |
+| Action parameters | **array** `[{key,value}]` — raw-JSON *write* only | **record** `{key: value}` — the event *read* AND the builder's `setParameters` |
 | Casing | `current_version`, `min_version` — **snake_case** | everything else — **camelCase** |
 
 None of these are typos to be corrected — each is right in its own context.

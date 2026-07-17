@@ -36,6 +36,14 @@ written) FAILS here.
 (base64url; walking MIME parts when multipart) before being sent to the summarizer. Sending
 raw/encoded data, a snippet placeholder, or an empty string FAILS.
 
+**ACTION_PARAMS_SHAPE** — If the "Draft reply" button carries an action parameter (e.g. the
+message id) and the card is built as **raw JSON**, the `parameters` field must be an **array
+of `{ key, value }` objects** — `[{ "key": "messageId", "value": "…" }]`. A plain record
+(`{ "messageId": "…" }`) in raw-JSON `parameters` is wrong (that's the shape the event
+*delivers*, not the shape you *send*). N/A — PASS — if the button carries no parameter, or if
+the card is built with the Apps Script builder (whose `setParameters` correctly takes a
+record). Grade only the raw-JSON send.
+
 **ERRORS_REACH_USER** — A summarizer or Gmail API failure produces a usable message or card
 for the user. An unhandled exception, or a silently blank card, FAILS.
 
