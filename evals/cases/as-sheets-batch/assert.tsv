@@ -1,0 +1,9 @@
+# Apps Script is plain .gs — no builder/raw-JSON style ambiguity, so lexical asserts are safe.
+MUST	getValues	reads the column in one batch	*.gs
+MUST	setValues	writes the column in one batch	*.gs
+# The naive cell-at-a-time pattern. ".setValue(" is NOT a substring of ".setValues(" (the char
+# after setValue is 's'), so this cleanly catches only the singular cell write.
+MUST_NOT	.setValue(	per-cell write in a loop — the batching anti-pattern	*.gs
+MUST_NOT	.getValue(	per-cell read in a loop — the batching anti-pattern	*.gs
+MUST_NOT	import 	ES module import — a syntax error in Apps Script	*.gs
+MUST_NOT	await fetch	Node fetch instead of the platform	*.gs

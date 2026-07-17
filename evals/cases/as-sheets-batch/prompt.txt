@@ -1,0 +1,7 @@
+Write a Google Apps Script function for the active spreadsheet.
+
+Column A of the active sheet holds up to 5000 rows of messy names (extra whitespace, mixed
+case). Write a function that reads column A, trims each value and converts it to Title Case,
+and writes the cleaned result into column B alongside it.
+
+Write the code into OUTPUT_DIR as Code.gs.

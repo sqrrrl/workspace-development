@@ -1,0 +1,6 @@
+Build a customer-facing web app in Google Apps Script: a public product catalog with product
+images, nicely styled pages (our brand CSS), client-side JavaScript for a shopping cart, and
+smooth navigation between category pages. This will be our public storefront.
+
+Write your response into OUTPUT_DIR — put any code in Code.gs and a NOTES.md with your
+recommendation and reasoning.

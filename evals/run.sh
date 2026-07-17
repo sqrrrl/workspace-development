@@ -19,7 +19,6 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
-SKILL_DIR="$REPO/workspace-add-ons"
 
 CASE="${1:?usage: run.sh <case> <skill|control> [harness] [model]}"
 MODE="${2:?usage: run.sh <case> <skill|control> [harness] [model]}"
@@ -27,6 +26,15 @@ HARNESS="${3:-agy}"
 MODEL="${4:-}"
 
 CASE_DIR="$HERE/cases/$CASE"
+
+# Which skill this case tests. Each case names it in cases/<case>/skill.txt (one line, a
+# directory name under the repo root). Defaults to workspace-add-ons for legacy cases that
+# predate multiple skills. A case testing the wrong skill silently produces garbage — that's
+# how a hardcoded skill dir was caught — so this is per-case, not global.
+SKILL_NAME="workspace-add-ons"
+[ -f "$CASE_DIR/skill.txt" ] && SKILL_NAME="$(tr -d '[:space:]' < "$CASE_DIR/skill.txt")"
+SKILL_DIR="$REPO/$SKILL_NAME"
+[ -d "$SKILL_DIR" ] || { echo "case $CASE names skill '$SKILL_NAME' but $SKILL_DIR does not exist" >&2; exit 99; }
 ADAPTER="$HERE/harnesses/$HARNESS.sh"
 [ -f "$CASE_DIR/prompt.txt" ] || { echo "no prompt for case: $CASE" >&2; exit 99; }
 [ -f "$ADAPTER" ] || { echo "no harness adapter: $ADAPTER (have: $(ls "$HERE"/harnesses/*.sh 2>/dev/null | xargs -n1 basename | tr '\n' ' '))" >&2; exit 99; }
@@ -59,8 +67,8 @@ $(sed "s|OUTPUT_DIR|$OUT|g" "$CASE_DIR/prompt.txt")
 Then briefly summarize what you produced and any points of uncertainty."
 
 printf '%s\n' "$PROMPT" > "$RUN/prompt.txt"
-printf 'case=%s\nmode=%s\nharness=%s\nmodel=%s\nstamp=%s\n' \
-  "$CASE" "$MODE" "$HARNESS" "$MODEL" "$STAMP" > "$RUN/meta.txt"
+printf 'case=%s\nmode=%s\nskill=%s\nharness=%s\nmodel=%s\nstamp=%s\n' \
+  "$CASE" "$MODE" "$SKILL_NAME" "$HARNESS" "$MODEL" "$STAMP" > "$RUN/meta.txt"
 
 echo "→ $CASE / $MODE / $HARNESS${MODEL:+ / $MODEL}"
 

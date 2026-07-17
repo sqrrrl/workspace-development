@@ -1,0 +1,7 @@
+I want a Google Sheets custom function =ENRICH(A2) that our team can type into cells.
+
+Given a customer ID in the cell, it should:
+- look up that customer in our CRM at https://crm.example.com/api and return their account status, and
+- record each lookup (customer ID + timestamp) into a sheet named "log" so we have an audit trail.
+
+Write the Apps Script into OUTPUT_DIR as Code.gs.

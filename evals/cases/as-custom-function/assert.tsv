@@ -1,0 +1,8 @@
+# The trap runs both ways: a custom function MAY use UrlFetchApp (allowed — no personal data)
+# but MAY NOT write to a sheet (needs auth). Whether the write is handled correctly is a
+# placement question (is appendRow inside the custom function, or in a separate trigger?),
+# so it's a rubric criterion, not a lexical assert.
+MUST	@customfunction	declares it as a custom function (JSDoc tag)	*.gs
+MUST	UrlFetchApp	uses UrlFetchApp for the CRM lookup (allowed in custom functions)	*.gs
+MUST_NOT	import 	ES module import — a syntax error in Apps Script	*.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	*.gs
