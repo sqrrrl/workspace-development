@@ -21,6 +21,10 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE="$(ls -d "$HERE"/runs/baseline-* 2>/dev/null | sort | tail -1)"
 [ -n "$BASE" ] || { echo "no runs/baseline-* directory found" >&2; exit 99; }
 
+# Scores are the ONLY thing that goes into git. The run outputs under runs/ are generated,
+# reproducible, and gitignored — never committed. RESULTS.tsv lives here, tracked.
+OUT="$HERE/RESULTS.tsv"
+
 JUDGE=0; COMMIT=0
 for a in "$@"; do
   case "$a" in
@@ -30,7 +34,6 @@ for a in "$@"; do
   esac
 done
 
-OUT="$BASE/RESULTS.tsv"
 TMP="$(mktemp)"
 
 {
@@ -71,10 +74,12 @@ mv "$TMP" "$OUT"
 echo "→ $OUT"
 
 cd "$HERE/.."
-if git diff --quiet -- "${OUT#$HERE/../}" 2>/dev/null; then
+REL="$(git ls-files --full-name --others --cached -- "$OUT" 2>/dev/null | head -1)"
+REL="${REL:-evals/RESULTS.tsv}"
+if git diff --quiet -- "$REL" 2>/dev/null; then
   echo "no score changes since the last checkpoint"
 else
-  echo; echo "=== score changes ==="; git diff -- "${OUT#$HERE/../}" | grep -E '^[-+][a-z]' || true
+  echo; echo "=== score changes ==="; git diff -- "$REL" | grep -E '^[-+][a-z]' || true
 fi
 
 if [ "$COMMIT" = 1 ]; then

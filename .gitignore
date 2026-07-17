@@ -1,8 +1,8 @@
-# Ad-hoc eval runs are noisy and disposable — one per invocation of run-agy.sh.
-# Baselines are NOT: they are the reference artifacts behind the committed scores, and
-# re-grading them is how you tell "the skill changed" from "the test changed".
-evals/runs/*
-!evals/runs/baseline-*/
+# Eval run outputs — generated code, reproducible, and they'd only grow. Never committed.
+# Only the SCORES are tracked, in evals/RESULTS.tsv.
+# Baselines still live on disk locally (evals/runs/baseline-*/) so you can re-grade them
+# after changing an assertion; they just don't belong in history.
+evals/runs/
 
 # Local Claude Code settings — machine-specific.
 .claude/settings.local.json

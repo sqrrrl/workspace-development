@@ -40,8 +40,9 @@ Exit codes = number of failures.
 
 ## Update the snapshot
 
-`runs/baseline-<date>/` holds the reference outputs; `RESULTS.tsv` holds their scores. Both
-are committed.
+`runs/baseline-<date>/` holds the reference outputs, on disk only — **run outputs are never
+committed** (generated, reproducible, and they'd only grow). The one thing that goes into git
+is `evals/RESULTS.tsv`: the scores.
 
 ```bash
 ./snapshot.sh                    # re-grade every baseline, rewrite RESULTS.tsv, show the diff
@@ -49,9 +50,13 @@ are committed.
 ./snapshot.sh --judge --commit   # include the behaviour layer (slow)
 ```
 
-**Read the diff before committing.** The artifacts are frozen, so any score that moved after
-you edited an assertion moved because *the test* changed — not the skill. That distinction is
-the whole reason the artifacts are committed.
+**Read the diff before committing.** `git diff evals/RESULTS.tsv` shows exactly which scores
+moved. Take a snapshot only when a change is *complete* — this is the final score after the
+work, not a log of every run.
+
+The baseline outputs stay on disk (gitignored), so you can re-grade them locally after editing
+an assertion: a score that moves against frozen artifacts moved because *the test* changed, not
+the skill. That check is local-only by design — the artifacts don't belong in history.
 
 To replace a baseline artifact with a newer run (e.g. the skill gained guidance and you
 re-ran):
@@ -70,8 +75,8 @@ phantom improvement the next time anyone runs it.
 cases/<name>/prompt.txt    the task; OUTPUT_DIR is substituted at run time
 cases/<name>/assert.tsv    KIND <tab> PATTERN <tab> DESCRIPTION [<tab> FILE_GLOB]
 cases/<name>/rubric.md     behavioural criteria for the judge
-runs/baseline-<date>/      committed reference outputs + RESULTS.tsv
-runs/<stamp>-...           ad-hoc runs from run-agy.sh (gitignored)
+RESULTS.tsv                the scores — the ONLY thing under evals/ that git tracks
+runs/                      all run outputs, on disk only (gitignored): baselines + ad-hoc
 ```
 
 `KIND` is `MUST` or `MUST_NOT`. `PATTERN` is a **fixed string** (`grep -F`), not a regex.
@@ -162,5 +167,5 @@ becomes additive and the scoping silently evaporates.
 | `editors-link-preview` | link preview patterns, file scope for the open doc | none yet |
 | `drive-archive` | file scope, switch-as-string, date picker | none |
 
-Scores live in `runs/baseline-*/RESULTS.tsv` — regenerate with `./snapshot.sh` rather than
-trusting any table, including this one.
+Scores live in `RESULTS.tsv` — regenerate with `./snapshot.sh` rather than trusting any table,
+including this one.
