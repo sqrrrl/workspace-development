@@ -30,22 +30,30 @@ Three things define an add-on:
 
 ## Mandates
 
-An add-on is **not** a Chrome extension. Models default to Chrome-extension shape; don't.
+An add-on is **not** a Chrome extension. Models default to Chrome-extension shape; don't. The
+mistake in each rule below is the *shape*, not the exact artifact.
 
-- **Never** create `manifest.json`. The file is `appsscript.json`.
-- **Never** write HTML, CSS, or client-side JS for the UI. UI is *only* Card JSON.
-- **Never** reach for the DOM, `window`, or `document`. There is no browser.
+- **Don't produce a Chrome-extension manifest** (a `manifest.json` with that structure). Apps
+  Script add-ons declare themselves in `appsscript.json`; HTTP add-ons are configured in the
+  Cloud console (there the filename is your own affair). It's the Chrome shape that's wrong.
+- **Don't build the UI in HTML/CSS/JS.** An add-on's UI is Card JSON, rendered by the host.
+- **Don't reach for the DOM, `window`, or `document`.** There's no browser running your code.
+
+**The one escape hatch:** you can `openLink` to a web page you host yourself (a settings page,
+a richer editor). That's *leaving* the add-on surface for your own web app — legitimate, and
+sometimes the right move. What you can't do is build the add-on's own UI that way. Don't reach
+for it by default; the card model covers almost everything.
 
 | | Add-on | Chrome extension |
 |---|---|---|
 | Runs | On a server | In the browser |
 | UI | Card JSON | HTML/CSS/JS |
-| Manifest | `appsscript.json` | `manifest.json` |
+| Manifest | `appsscript.json` (Apps Script) / Cloud console (HTTP) | `manifest.json` |
 
 > **Exception: Google Meet.** Meet add-ons *are* web apps in an iframe — HTML, CSS,
-> client-side JS, the DOM, and `async`/`await` are all correct there. Meet shares the
-> manifest and almost nothing else. The first rule (`appsscript.json`, never
-> `manifest.json`) still holds. **If you're building for Meet, read
+> client-side JS, the DOM, and `async`/`await` are all correct there. This is not the escape
+> hatch above; the Meet surface itself is HTML. Meet still declares itself in `appsscript.json`
+> and shares almost nothing else with the card model. **If you're building for Meet, read
 > `references/hosts/meet.md` first** — most of this skill does not apply.
 
 ## Choose a runtime

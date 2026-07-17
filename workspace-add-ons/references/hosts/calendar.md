@@ -74,10 +74,14 @@ a user picks it:
 
 ### Conferencing is the exception to raw JSON
 
-**In Apps Script, `onCreateFunction` must return a `ConferenceDataService`-built object — not
-raw JSON.** This is a real exception to the card-JSON preference used everywhere else in this
-skill: conferencing goes through `ConferenceDataService`, not `CardService`, and the service
-is required here. The JSON markup form is the **HTTP-runtime** shape.
+**In Apps Script, `onCreateFunction` returns a `ConferenceDataService`-built object, not raw
+JSON.** This is a real exception to the card-JSON preference used everywhere else in this
+skill: conferencing goes through `ConferenceDataService`, not `CardService`. The JSON markup
+form is the **HTTP-runtime** shape.
+
+> This was a hard requirement for a long time; recent platform changes may be relaxing it. If
+> you're on a current runtime and a JSON return works, trust that — verify against the live
+> docs rather than treating "must use the service" as eternal.
 
 ```javascript
 /**
