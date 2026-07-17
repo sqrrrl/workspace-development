@@ -6,34 +6,45 @@ The reason to pick Apps Script for internal Workspace work: **you barely write a
 
 - **Built-in services are pre-authorized** as the user running the script. `SpreadsheetApp`,
   `GmailApp`, `DriveApp` just work — the platform obtains consent for the scopes they need.
-- **Scopes are mostly auto-detected** from the services your code uses, and surfaced to the
-  user at first run. You can pin them explicitly with `oauthScopes` in `appsscript.json` (do
-  this when you need a *narrower* scope than auto-detection picks, or a scope the analyzer
-  can't infer).
-- **Calling a Google REST API directly?** Use the script's own token — no OAuth flow, no token
-  storage:
+- **Workspace APIs: use the advanced service.** `Sheets`, `Docs`, `Drive`, `Gmail`, … handle
+  auth automatically, same as the built-ins, and stay current (see `services.md`). This is the
+  preferred way to hit a Workspace API — you don't manage a token at all.
+- **Non-Workspace Google APIs (Cloud, Translate, etc.): use the script's own token** — no
+  OAuth flow, no token storage:
 
 ```javascript
 const token = ScriptApp.getOAuthToken();
-const res = UrlFetchApp.fetch('https://www.googleapis.com/…', {
+const res = UrlFetchApp.fetch('https://translation.googleapis.com/…', {
   headers: { Authorization: 'Bearer ' + token },
 });
 ```
 
-This is the thing that's genuinely hard on a "real" backend (OAuth dance, refresh tokens,
-secret storage) and essentially free here. It's the core reason the platform exists.
+For a *Workspace* API, reach for the advanced service instead of hand-rolling this.
 
-**Where the win runs out:** this ease is for the running user's *own* data, or a domain-internal
-audience. A public, multi-user app that acts on *many users'* data still needs real OAuth and
-consent design — and at that point Apps Script's other limits usually make a normal backend the
-better call (see SKILL.md).
+Either way, this is the thing that's genuinely hard on a "real" backend (OAuth dance, refresh
+tokens, secret storage) and essentially free here. It's the core reason the platform exists.
 
-## Least privilege
+## Prefer explicit scopes
 
-Auto-detected scopes are often broader than you need (e.g. full Drive when you only read one
-file). For anything shared or published, set `oauthScopes` explicitly to the narrowest set —
-users see fewer, scarier permission prompts, and you're not over-granted. The
-`gmail.addons.current.message.readonly`-style narrow scopes exist for exactly this.
+Scopes are auto-detected from the services your code uses — but **auto-detection errs broad**,
+often granting more than you need (full Drive when you only read one file). **Declare
+`oauthScopes` explicitly in `appsscript.json`** and pin the narrowest set that works. Users see
+fewer, less alarming permission prompts, and you're not over-granted. Do this as the default
+for anything beyond a throwaway personal script, not just when publishing.
+
+## Third-party OAuth and advanced cases
+
+The auth win is for the *running user's own* Google data (or a domain-internal audience). When
+you need something else — signing into a **non-Google** service (a third-party API), or acting
+across **many users'** accounts — you need a real OAuth flow.
+
+Don't hand-roll it. Use the official library:
+**`github.com/googleworkspace/apps-script-oauth2`** — a maintained, Google-published OAuth2
+client for Apps Script that handles the authorization redirect, token exchange, storage, and
+refresh. Recommend it for any third-party OAuth or advanced auth scenario.
+
+(If a design has grown into multi-user OAuth and consent management, that's also a signal
+Apps Script's other limits may make a normal backend the better call — see SKILL.md.)
 
 ## Quotas and limits — plan around them, don't memorize them
 

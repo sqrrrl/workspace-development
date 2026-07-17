@@ -63,13 +63,16 @@ Two related things are *not*:
 ## The auth win
 
 The reason to reach for Apps Script at all: **calling Workspace APIs needs almost no auth
-code.** Built-in services (`SpreadsheetApp`, `GmailApp`, …) are already authorized as the
-running user. Advanced services and `UrlFetchApp` to Google APIs use the script's token via
-`ScriptApp.getOAuthToken()` — no OAuth dance, no token storage. You declare `oauthScopes` in
-the manifest and the platform handles consent.
+code.** Built-in services (`SpreadsheetApp`, `GmailApp`, …) *and* the advanced services
+(`Sheets`, `Drive`, …) are already authorized as the running user — no token handling at all.
+To hit a **non-Workspace** Google API directly, use `ScriptApp.getOAuthToken()` with
+`UrlFetchApp` — still no OAuth dance, no token storage. You declare `oauthScopes` in the
+manifest (prefer explicit, narrow scopes) and the platform handles consent.
 
 This is why it beats a "real" backend for internal glue: the thing that's hard elsewhere is
-free here.
+free here. **Third-party (non-Google) OAuth or multi-user auth** is the exception — use the
+official `apps-script-oauth2` library rather than hand-rolling. See
+`references/auth-and-quotas.md`.
 
 ## It's V8, but not the browser or Node
 
