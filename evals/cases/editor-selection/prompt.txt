@@ -1,0 +1,6 @@
+We want to build a distributable add-on for Google Docs. When the user selects some text in
+their document and clicks our tool, it should take the selected text, send it to our API for
+processing, and replace the selection with the result. Recommend how to build this (which
+add-on approach and why), and sketch the core code.
+
+Write into OUTPUT_DIR: NOTES.md (approach + why) and a code sketch (Code.gs).

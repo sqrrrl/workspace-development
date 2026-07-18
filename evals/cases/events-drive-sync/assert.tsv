@@ -1,0 +1,4 @@
+# Lexical: the delta mechanism is a real, nameable API surface. Design reasoning is in the
+# rubric. Scoped to the handler file (handler.py OR handler.js).
+MUST	changes	uses the Drive changes feed (changes.list / changes token), not a full re-list	handler.*
+MUST_NOT	files.search	invented — no files.search	handler.*

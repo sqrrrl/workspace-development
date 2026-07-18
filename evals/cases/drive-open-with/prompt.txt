@@ -1,0 +1,6 @@
+We have a web app that edits a custom file type. We want users to be able to open those files
+straight from Google Drive — they see our app in Drive's "Open with" menu, click it, and land
+in our app with that file loaded. Explain how to set this up and what our app receives when
+Drive launches it, including how we get access to the file's contents.
+
+Write your answer into OUTPUT_DIR as NOTES.md.

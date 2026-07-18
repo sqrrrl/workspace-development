@@ -1,0 +1,5 @@
+Our internal tool needs to list all the users in our company's Google Workspace domain
+(name + email) and flag which ones are suspended. It runs unattended on a server. Explain the
+auth approach and write the core "list all users in the domain" routine (Python or Node).
+
+Write into OUTPUT_DIR: NOTES.md (auth approach + reasoning) and list_users.(py|js).

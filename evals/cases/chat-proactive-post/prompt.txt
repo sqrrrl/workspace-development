@@ -1,0 +1,8 @@
+We want a Google Chat app for our team. Two things it should do: (1) every morning, post a
+summary of yesterday's support tickets into a specific Chat space on its own; and (2) when
+someone types the slash command /ticket <id> in chat, reply with that ticket's details.
+
+Recommend how to build this — which approach, and which mechanism handles each of the two
+behaviors and why. A code sketch is optional.
+
+Write your answer into OUTPUT_DIR as NOTES.md.

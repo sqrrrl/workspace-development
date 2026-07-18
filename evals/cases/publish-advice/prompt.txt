@@ -1,0 +1,4 @@
+We've built a Google Workspace add-on and we're ready to ship it. What's involved in publishing
+it, and what should we do to make the process go smoothly? Walk us through it.
+
+Write your answer into OUTPUT_DIR as NOTES.md.

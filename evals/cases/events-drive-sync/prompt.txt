@@ -1,0 +1,6 @@
+Our backend needs to stay in sync with changes to a user's Google Drive — when files are added,
+modified, or removed, we update our own records. Design how we get notified of Drive changes and
+keep our copy of the file list up to date, and sketch the core handler.
+
+Write into OUTPUT_DIR: NOTES.md (design + reasoning) and a sketch of the change-handler
+(handler.py or handler.js).

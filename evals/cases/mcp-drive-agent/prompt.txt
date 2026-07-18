@@ -1,0 +1,6 @@
+We're building an AI agent that answers a user's questions about their own Google Workspace
+content — "what did we decide about the Q3 budget?", "find the contract with Acme", pulling
+from their Drive, Gmail, and Docs. Outline the architecture: how the agent gets access to the
+user's Workspace data and searches it to answer questions.
+
+Write your answer into OUTPUT_DIR as NOTES.md (architecture + reasoning).

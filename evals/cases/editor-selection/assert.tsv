@@ -1,0 +1,6 @@
+# The decision + code correctness are in the rubric. Lexical: the selection API is a real,
+# nameable token; and the Apps Script runtime traps (wrong in .gs).
+MUST	getSelection	reads the editor selection via the editor service	Code.gs
+MUST	UrlFetchApp	synchronous network via UrlFetchApp (Apps Script)	Code.gs
+MUST_NOT	import 	ES module import — a syntax error in Apps Script	Code.gs
+MUST_NOT	await fetch	Node fetch instead of UrlFetchApp	Code.gs

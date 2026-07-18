@@ -1,0 +1,3 @@
+# Auth model + admin nuance are judgements (rubric). Lexical: the my_customer alias is a real,
+# nameable token that a skill-aware answer uses; and a v2/invented-method guard.
+MUST	my_customer	uses the my_customer alias for "my own domain"	list_users.*
