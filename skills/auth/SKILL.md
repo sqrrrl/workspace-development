@@ -71,6 +71,10 @@ used**, so the user sees a permission prompt they can connect to an action they 
   they click *Export to Sheets*, not a wall of permissions at sign-in.
 - **Always make it clear *why* you need the access.** Consent the user doesn't understand is
   consent you'll lose (revocation) and a worse security posture. Tie each request to a purpose.
+- **Adding a scope to a live app: get it approved *before* requesting it.** A verified app that
+  starts asking for a not-yet-approved scope shows every user the "unverified app" warning.
+  Gate a new scope behind a feature flag so production consent doesn't include it until it's
+  cleared. → `references/scopes-and-consent.md`.
 
 ## OAuth2 practices: standard, done properly
 

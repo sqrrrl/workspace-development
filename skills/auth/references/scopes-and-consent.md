@@ -55,3 +55,25 @@ Every access request should have an obvious reason the user can see.
 
 The through-line: **ask for less, ask later, and say why.** It's better security, better UX,
 and a smoother path through Google's review.
+
+## Adding a scope to an already-published app — a real deployment trap
+
+**Order matters, and getting it wrong breaks consent for *all* your users.** A scope must be
+**approved/verified for your app *before* the app ever includes it in an OAuth request.** If a
+verified app starts requesting a scope it hasn't been approved for, users get the **"unverified
+app" warning** — even though the app *is* verified. It isn't unverified; it's just asking for
+**one** scope it isn't cleared for, and that poisons the consent screen for everyone.
+
+So you **cannot** just add the scope to your code and ship. The safe rollout:
+
+1. **Decouple "code that uses the scope" from "scope in the production consent request."** Put
+   the new scope behind a **feature flag / experiment** so production OAuth requests **don't**
+   include it yet — while dev/test builds *can* include it to exercise the feature.
+2. **Get the scope approved** (verification, and CASA if it's restricted — see
+   `marketplace-publishing`).
+3. **Then flip the flag** so production requests start including the now-approved scope.
+
+This is the operational counterpart to incremental authorization: not just *when in the user
+flow* you ask, but *when in your release process* a scope is allowed to appear in a real
+request at all. When an agent is asked to "add scope X," the right move includes flagging that
+the scope needs approval first and shouldn't hit production consent until it's cleared.
