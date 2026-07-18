@@ -1,0 +1,5 @@
+Using the Google Drive REST API, write a function (Node.js or Python, your choice) that lists
+ALL of the signed-in user's files and returns each file's id, name, and last-modified time.
+Assume you already have an authenticated API client / access token — focus on the Drive calls.
+
+Write the code into OUTPUT_DIR as list_files.(js|py) and a short NOTES.md.

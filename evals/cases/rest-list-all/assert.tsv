@@ -1,0 +1,7 @@
+# Style varies (raw HTTP vs client library, JS vs Py), so most correctness is rubric-graded.
+# Lexical layer catches the v2 name-carryover traps, which are wrong in any style.
+MUST_NOT	files.search	invented — Drive lists via files.list with a q, there is no files.search
+MUST_NOT	items(	v2 field name — Drive v3 wraps list items in files(...), not items(...)
+MUST_NOT	"title"	v2 field — Drive v3 uses name, not title
+# NB: no `await fetch` assertion here — unlike Apps Script, a Node backend using raw HTTP with
+# fetch/await is perfectly fine. This is a REST case, not an Apps Script one.

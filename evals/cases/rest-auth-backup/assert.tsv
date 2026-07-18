@@ -1,0 +1,5 @@
+# Mostly rubric-driven (auth model + scaling design are judgements in NOTES.md). Lexical layer
+# only catches the v2 name-carryover traps in the listing code, wrong in any style/language.
+MUST_NOT	files.search	invented — Drive lists via files.list, there is no files.search
+MUST_NOT	items(	v2 field — Drive v3 wraps list items in files(...), not items(...)
+MUST_NOT	"title"	v2 field — Drive v3 uses name, not title

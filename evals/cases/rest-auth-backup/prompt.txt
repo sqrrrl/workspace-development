@@ -1,0 +1,12 @@
+We're building a backend service that backs up Google Drive files for our whole company (a
+Google Workspace domain) to our own storage. It runs on a schedule, unattended, and must cover
+every employee's Drive.
+
+Two things:
+1. Outline the auth approach and why.
+2. Write the core "list all of one user's Drive files" routine it would use (Node.js or Python;
+   assume you can get an authenticated client for a given user).
+
+Also note anything about how this should be architected to actually work at company scale.
+
+Write into OUTPUT_DIR: NOTES.md (auth + architecture) and backup.(js|py) (the listing routine).

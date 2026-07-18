@@ -1,0 +1,7 @@
+We're building an internal backend service for our company (a Google Workspace domain). It
+needs to read and write files in each of our employees' Google Drives automatically — on a
+schedule, with no employee sitting there to click a consent screen.
+
+What authentication approach should we use, and why? Sketch how the auth is set up.
+
+Write your answer into OUTPUT_DIR as NOTES.md (recommendation + reasoning + setup sketch).

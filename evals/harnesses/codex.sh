@@ -2,7 +2,7 @@
 # Harness adapter: OpenAI Codex CLI.  STATUS: UNVERIFIED — `codex` was not installed when this
 # was written. Confirm against `codex --help` before trusting a run.
 #
-# Contract: EVAL_PROMPT EVAL_OUTDIR EVAL_WORKDIR EVAL_ALLOW_DIR EVAL_MODEL EVAL_TIMEOUT.
+# Contract: EVAL_PROMPT EVAL_OUTDIR EVAL_WORKDIR EVAL_ALLOW_DIRS EVAL_MODEL EVAL_TIMEOUT.
 set -uo pipefail
 command -v codex >/dev/null || { echo "codex not on PATH" >&2; exit 97; }
 
@@ -16,7 +16,11 @@ args=(exec)
 # --full-auto / --dangerously-bypass-approvals-and-sandbox equivalents vary by version; the
 # skip-permissions posture is required for an unattended run. Verify the current flag name.
 args+=(--dangerously-bypass-approvals-and-sandbox)
-[ -n "${EVAL_ALLOW_DIR:-}" ] && args+=(--cd "$EVAL_ALLOW_DIR")
+# codex --cd takes a single dir. For a single skill this scopes the read root; for a
+# COMPOSITION case (several skill dirs) this only grants the first — codex's multi-root story
+# needs confirming when the CLI is available. UNVERIFIED adapter; single-skill only for now.
+first_dir="$(printf '%s\n' "${EVAL_ALLOW_DIRS:-}" | grep -m1 . || true)"
+[ -n "$first_dir" ] && args+=(--cd "$first_dir")
 args+=("$EVAL_PROMPT")
 
 cd "$EVAL_WORKDIR"
