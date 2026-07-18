@@ -1,142 +1,114 @@
 
 # Google Workspace Add-ons
 
-Extend Gmail, Calendar, Drive, the Editors, Chat, and Workspace Studio with server-side
-code that returns JSON-defined UI.
+Extend Gmail, Calendar, Drive, the Editors, Chat, and Workspace Studio with server-side code
+that returns JSON-defined UI. This skill is a map and guardrails, not a reference — schemas
+change, so look them up and prefer fetching the linked docs over guessing a field name.
 
-**This skill is a map and a set of guardrails, not a reference.** Schemas change; look them
-up. What's here is the mental model, the mistakes that cost hours, and where to go for the
-rest. Prefer fetching the linked docs over guessing at a field name.
+## Which host? Read that page first
+
+Most add-on work is host-specific. Identify the host and read its reference before building:
+
+| Host | Read | Note |
+|---|---|---|
+| Gmail | `references/workspace-add-ons/hosts/gmail.md` | contextual/compose triggers, drafts, access-token rule |
+| Drive / Docs / Sheets / Slides | `references/workspace-add-ons/hosts/drive-editors.md` | file scope, link previews |
+| Calendar | `references/workspace-add-ons/hosts/calendar.md` | event triggers, conferencing |
+| Chat | `references/workspace-add-ons/hosts/chat.md` | configured in Cloud console, not the manifest |
+| Workspace Studio | `references/workspace-add-ons/hosts/studio.md` | steps: config/execute, variables |
+| **Meet** | `references/workspace-add-ons/hosts/meet.md` | **⚠️ iframe web app, not cards — most of this skill does NOT apply. Read it first.** |
 
 ## Mental model
 
-An add-on is **server-side**. Nothing you write runs in the user's browser.
-(**Except Meet** — it's an iframe web app. See the exception under Mandates.)
+An add-on is **server-side**. Nothing you write runs in the user's browser (except Meet — see
+above).
 
 ```
 user acts → host sends Event Object (JSON) → your function → Response Object (JSON) → host renders
 ```
 
-Three things define an add-on:
+Three things define it:
 
-1. **Manifest** — `appsscript.json` (Apps Script) or the equivalent in Cloud console (HTTP).
+1. **Manifest** — `appsscript.json` (Apps Script) or the Cloud-console equivalent (HTTP).
    Declares identity, triggers, scopes.
 2. **Trigger functions** — global functions named by the manifest.
-3. **Cards** — JSON describing UI. The host renders it natively, on web *and* mobile.
+3. **Cards** — JSON describing UI; the host renders it natively, web *and* mobile.
 
-## Mandates
+## It's not a Chrome extension
 
-An add-on is **not** a Chrome extension. Models default to Chrome-extension shape; don't. The
-mistake in each rule below is the *shape*, not the exact artifact.
+Models default to Chrome-extension shape; don't. The mistake is the *shape*, not the artifact:
 
-- **Don't produce a Chrome-extension manifest** (a `manifest.json` with that structure). Both
-  runtimes use a manifest with the *same* structure; only the name differs — Apps Script
-  requires `appsscript.json`, HTTP lets you name the file anything. It's the Chrome shape
-  that's wrong, not the filename.
-- **Don't build the UI in HTML/CSS/JS.** An add-on's UI is Card JSON, rendered by the host.
-- **Don't reach for the DOM, `window`, or `document`.** There's no browser running your code.
+- **No Chrome-extension manifest.** Both runtimes use a manifest of the *same* structure; only
+  the name differs (`appsscript.json` for Apps Script; any name for HTTP). The Chrome shape is
+  what's wrong.
+- **No HTML/CSS/JS UI** — it's Card JSON, rendered by the host.
+- **No DOM, `window`, or `document`** — there's no browser running your code.
 
-**The one escape hatch:** you can `openLink` to a web page you host yourself (a settings page,
-a richer editor). That's *leaving* the add-on surface for your own web app — legitimate, and
-sometimes the right move. What you can't do is build the add-on's own UI that way. Don't reach
-for it by default; the card model covers almost everything.
-
-| | Add-on | Chrome extension |
-|---|---|---|
-| Runs | On a server | In the browser |
-| UI | Card JSON | HTML/CSS/JS |
-| Manifest | same structure; `appsscript.json` (Apps Script) or any name (HTTP) | `manifest.json` |
-
-> **Exception: Google Meet.** Meet add-ons *are* web apps in an iframe — HTML, CSS,
-> client-side JS, the DOM, and `async`/`await` are all correct there. This is not the escape
-> hatch above; the Meet surface itself is HTML. Meet still declares itself in `appsscript.json`
-> and shares almost nothing else with the card model. **If you're building for Meet, read
-> `references/workspace-add-ons/hosts/meet.md` first** — most of this skill does not apply.
+**One escape hatch:** `openLink` to a web page you host yourself (a settings page, a richer
+editor). That's legitimately *leaving* the add-on surface for your own web app — but you can't
+build the add-on's own UI that way, and the card model covers almost everything, so don't reach
+for it by default.
 
 ## Choose a runtime
 
-**Apps Script is the default.** Pick HTTP only when you need a language/library Apps Script
-lacks, or you're integrating an existing backend.
+**Apps Script is the default;** pick HTTP only for a language/library it lacks or an existing
+backend. For self-hosted add-ons see `references/workspace-add-ons/http-runtime.md` — **validating the request
+token is mandatory**, not optional hardening.
 
-**Apps Script is not Node.js.** This is the highest-frequency source of broken code:
+**Apps Script is not Node.js** — the highest-frequency source of broken code:
 
-- No `import` / `export`. Trigger functions must be **global**. Share code via Libraries.
-- No `async` / `await` / `fetch` / Promises for platform APIs. Everything is **synchronous**.
-- Network calls use `UrlFetchApp.fetch(url)` — it blocks and returns directly.
-- Every external host must be listed in `urlFetchWhitelist` in the manifest.
+- No `import`/`export`; trigger functions must be **global** (share code via Libraries).
+- No `async`/`await`/`fetch`/Promises for platform APIs — everything is **synchronous**.
+  Network is `UrlFetchApp.fetch(url)`: it blocks and returns directly.
+- Every external host must be in `urlFetchWhitelist` in the manifest.
 
 ```javascript
-// WRONG — fails in Apps Script
-const res = await fetch(url);
-
-// RIGHT
-const res = UrlFetchApp.fetch(url);
+const res = await fetch(url);              // WRONG — fails in Apps Script
+const res = UrlFetchApp.fetch(url);        // RIGHT
 const data = JSON.parse(res.getContentText());
 ```
 
-For self-hosted add-ons see `references/workspace-add-ons/http-runtime.md` — **validating the request token is
-mandatory**, not optional hardening.
-
 ## Cards: raw JSON by default
 
-Prefer plain JSON objects, even in Apps Script. **This is taste, not law** — `CardService`
-builders emit the same JSON and are a fine choice, particularly if you're Apps-Script-only
-and like the fluent style. Match whatever a codebase already does.
-
-Why JSON tends to be more practical:
-
-- **Conditional UI becomes data instead of control flow.** Leave holes and strip them, rather
-  than threading `if (x) section.addWidget(...)` through a builder chain.
-- **Repeated items stay natural.** Selection items, grid items, rows — a `.map()` over an
-  array reads better than a builder loop.
-- **It ports.** Identical JSON in both runtimes, and HTTP has no builders at all.
-- **It matches the reference.** The RPC docs specify JSON.
+Prefer plain JSON objects, even in Apps Script — though `CardService` builders emit the same
+JSON and are fine, especially if you're Apps-Script-only and like the fluent style. Match what a
+codebase already does. JSON tends to be more practical: conditional UI becomes data (leave holes
+and filter them, vs. threading `if` through a builder chain), repeated items are a `.map()`, it
+ports to HTTP (no builders there), and it matches the RPC reference.
 
 ```javascript
-// Conditional sections and repeated items, without branching.
 const card = {
   header: { title: 'Project' },
   sections: [
     { widgets: [{ textParagraph: { text: project.name } }] },
-    isAdmin ? { header: 'Admin', widgets: adminWidgets() } : null,
+    isAdmin ? { header: 'Admin', widgets: adminWidgets() } : null,   // conditional as data
   ].filter(Boolean),
 };
-
-// Repeated items map straight across.
 const picker = {
   selectionInput: {
-    name: 'assignee',
-    type: 'DROPDOWN',
+    name: 'assignee', type: 'DROPDOWN',
     items: users.map((u) => ({ text: u.name, value: u.id, selected: u.id === current })),
   },
 };
 ```
 
-A deep "strip `undefined`/`null`" pass over the finished object is a common companion — it
-lets you set optional fields unconditionally and drop whatever didn't apply.
-
-**Expect the public Apps Script samples to use `CardService` builders.** That's normal — read
-them for the concepts.
+A deep strip of `undefined`/`null` over the finished object lets you set optional fields
+unconditionally. Public Apps Script samples use `CardService` builders — read them for concepts.
 
 **Two things builders handle that raw JSON leaves to you:**
-
-- **Response wrappers.** `newActionResponseBuilder()` emits the right envelope; with JSON you
+- **Response wrappers** — `newActionResponseBuilder()` emits the right envelope; with JSON you
   pick `RenderActions` vs `SubmitFormResponse` yourself (table below).
-- **Encoding.** `Color` is float 0–1 (not hex), and int64 fields serialize as strings
+- **Encoding** — `Color` is float 0–1 (not hex); int64 fields serialize as strings
   (`valueMsEpoch: String(ms)`; `msSinceEpoch` reads back as a string). Full list in
-  `references/workspace-add-ons/gotchas.md` → "Raw JSON encoding" — it's short.
+  `references/workspace-add-ons/gotchas.md` → "Raw JSON encoding".
 
-Two places where a service is used instead, and you should follow suit:
-
-- **Calendar conferencing** — in Apps Script, `onCreateFunction` **must** return a
-  `ConferenceDataService`-built object; raw JSON is the HTTP-runtime form only. See
-  `references/workspace-add-ons/hosts/calendar.md`.
-- **Workspace Studio response objects** — the official samples use `AddOnsResponseService`
-  builders. See `references/workspace-add-ons/hosts/studio.md`.
+Two places a **service is required** instead: Calendar conferencing (`onCreateFunction` must
+return a `ConferenceDataService` object in Apps Script — see `references/workspace-add-ons/hosts/calendar.md`) and
+Workspace Studio response objects (`AddOnsResponseService` — see `references/workspace-add-ons/hosts/studio.md`).
 
 ## Return the right response type
 
-Getting this wrong is a runtime error, and the cause is not obvious from the message.
+Getting this wrong is a runtime error whose message doesn't name the cause.
 
 | Function invoked by | Return | Shape |
 |---|---|---|
@@ -148,10 +120,10 @@ The `onClick` case wraps the *same* `RenderActions` in an outer `renderActions` 
 
 ## Confusable names
 
-The platform grew in layers, so several ideas have **two nearly-identical names living in
-different places**. Reading the docs correctly does not protect you here — both names are
-real, both are documented, and the wrong one usually fails silently. Check this table before
-trusting your memory.
+The platform grew in layers, so several ideas have **two nearly-identical names in different
+places**. Reading the docs doesn't protect you — both names are real and documented, and the
+wrong one usually fails silently. Check this before trusting memory; none are typos, each is
+right in its own context.
 
 | Concept | One place | The other place |
 |---|---|---|
@@ -163,13 +135,11 @@ trusting your memory.
 | Compose actions | `actions` + `label` — **current** | `selectActions` + `text` — **deprecated** |
 | Reload after `openLink` | `"onClose": "RELOAD"` — **JSON** | `CardService.OnClose.RELOAD_ADD_ON` — **builder** |
 | `aud` of an ID token | **current request URL** — `Authorization` header (caller is Google) | OAuth **client ID** — `userIdToken` (which user) |
-| Studio, in code vs prose | `addOns.flows`, `event.workflow` — **code** | "Studio", "step", "flow" — **prose** |
+| Studio, code vs prose | `addOns.flows`, `event.workflow` — **code** | "Studio", "step", "flow" — **prose** |
 | Studio inputs | `elementConfiguration.inputs` — **config** | `actionInvocation.inputs` — **execute** |
 | "hostApp…" markup | `hostAppAction` — host **actions** (gmailAction…) | `hostAppDataSource` — widget **data** (workflowDataSource…) |
-| Action parameters | **array** `[{key,value}]` — raw-JSON *write* only | **record** `{key: value}` — the event *read* AND the builder's `setParameters` |
+| Action parameters | **array** `[{key,value}]` — raw-JSON *write* only | **record** `{key: value}` — the event *read* AND builder's `setParameters` |
 | Casing | `current_version`, `min_version` — **snake_case** | everything else — **camelCase** |
-
-None of these are typos to be corrected — each is right in its own context.
 
 ## Minimal working add-on
 
@@ -195,75 +165,45 @@ None of these are typos to be corrected — each is right in its own context.
 `Code.gs`:
 
 ```javascript
-/**
- * Renders the homepage card.
- * @param {Object} e The event object from the host.
- * @return {Object} A RenderActions object.
- */
 function getHomepage(e) {
   const card = {
     header: { title: 'Welcome!' },
-    sections: [{
-      widgets: [{ textParagraph: { text: 'Hello, World!' } }],
-    }],
+    sections: [{ widgets: [{ textParagraph: { text: 'Hello, World!' } }] }],
   };
   return { action: { navigations: [{ pushCard: card }] } };
 }
 ```
 
-Always include the `script.locale` scope — it's needed for correct locale/date handling.
+Always include the `script.locale` scope — needed for correct locale/date handling.
 
 ## Where to look things up
 
-Public docs are authoritative. **Defer to them over any local notes** — including this
-skill — when they disagree.
+Public docs are authoritative; defer to them over this skill when they disagree. For **schema**
+questions the precedence is: (1) `/workspace/add-ons/reference/rpc/*` — the generated reference,
+trust this; (2) guides/concept pages under `/workspace/add-ons/`; (3) `/apps-script/manifest/*`
+and `/apps-script/reference/*` — these **lag and still show deprecated fields**. Live example:
+`composeTrigger.actions` is current, `selectActions` is deprecated but still in the Apps Script
+docs. Apps Script and HTTP share the same manifest/cards/events — only `runFunction`'s value
+differs (function name vs. URL) — so seeming key differences between an Apps Script and HTTP page
+are usually one being stale, not a runtime difference.
 
 | Need | URL |
 |---|---|
 | **Card + widget schema** (source of truth) | `developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1` |
 | **Manifest schema** (source of truth) | `developers.google.com/workspace/add-ons/reference/rpc/google.apps.script.type` |
-| Manifest guide (examples) | `developers.google.com/workspace/add-ons/concepts/workspace-manifests` |
-| Event object schema | `developers.google.com/workspace/add-ons/concepts/event-objects` |
-| Add-ons overview | `developers.google.com/workspace/add-ons/overview` |
+| Manifest guide / event objects | `.../concepts/workspace-manifests`, `.../concepts/event-objects` |
 | HTTP runtime, token verification, deploy | `developers.google.com/workspace/add-ons/guides/alternate-runtimes` |
-| Scopes | `developers.google.com/workspace/add-ons/concepts/workspace-scopes` |
-| Third-party auth | `developers.google.com/workspace/add-ons/how-tos/non-google-services` |
-| Workspace Studio (steps) | `developers.google.com/workspace/add-ons/studio` |
-| Working samples | `developers.google.com/workspace/add-ons/samples` |
-| What changed recently | `developers.google.com/workspace/add-ons/release-notes` |
+| Scopes / third-party auth | `.../concepts/workspace-scopes`, `.../how-tos/non-google-services` |
+| Studio / samples / release notes | `.../studio`, `.../samples`, `.../release-notes` |
 
-### When pages disagree
-
-Not all pages are equally current. Precedence for **schema** questions:
-
-1. **`/workspace/add-ons/reference/rpc/*`** — the generated reference. Trust this.
-2. Guides and concept pages under `/workspace/add-ons/`.
-3. **`/apps-script/manifest/*` and `/apps-script/reference/*`** — these lag, and still
-   document deprecated fields.
-
-Known live example: `composeTrigger.actions` is current; `selectActions` is **deprecated**
-but still shown in the Apps Script docs. See `references/workspace-add-ons/hosts/gmail.md`.
-
-**Don't mistake a stale page for a runtime difference.** Apps Script and HTTP share the same
-manifest, cards, and event objects — only the *value* of `runFunction` changes (function name
-vs. URL). If an Apps Script page and an HTTP page seem to show different keys for the same
-feature, the likely answer is that one is out of date.
-
-All add-on paths carry the `/workspace/` prefix. Some Studio pages still live under
-`/workflows/` and redirect to `/studio/` — prefer `/studio/`.
+All add-on paths carry `/workspace/`. Some Studio pages still live under `/workflows/` and
+redirect to `/studio/` — prefer `/studio/`.
 
 ## Reference files
-
-Read these when the task touches them:
 
 | File | Covers |
 |---|---|
 | `references/workspace-add-ons/gotchas.md` | Failure modes worth checking before you ship |
 | `references/workspace-add-ons/authorization.md` | Google scopes, third-party sign-in, which prompt to return |
-| `references/workspace-add-ons/hosts/gmail.md` | Contextual/compose triggers, drafts, the access token rule |
-| `references/workspace-add-ons/hosts/drive-editors.md` | Drive, Docs/Sheets/Slides, file scope, link previews |
-| `references/workspace-add-ons/hosts/calendar.md` | Event triggers, conferencing, attendees, attachments |
-| `references/workspace-add-ons/hosts/chat.md` | Chat apps — configured in Cloud console, not the manifest |
-| `references/workspace-add-ons/hosts/meet.md` | **Meet — iframe web app, not cards. Read before anything else.** |
 | `references/workspace-add-ons/http-runtime.md` | Token validation, statelessness, deployment |
-| `references/workspace-add-ons/hosts/studio.md` | Workspace Studio steps: config/execute, variables, resources |
+| `references/hosts/*.md` | Per-host specifics (see the router table at the top) |

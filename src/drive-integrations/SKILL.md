@@ -7,7 +7,7 @@ requires: [workspace-add-ons, auth]
 # Google Drive UI integrations
 
 Two distinct ways to wire your app into the Drive experience. Well-documented and long-lived —
-this skill is the map and the gotchas, not a tutorial (defer to the docs for steps).
+this skill is the map and the gotchas, not a tutorial.
 
 **The framing that orients everything: open-with is *push*, picker is *pull*.**
 
@@ -16,81 +16,58 @@ this skill is the map and the gotchas, not a tutorial (defer to the docs for ste
 | **Open With / New** | Drive launches your app's URL for files it handles | **push** — Drive → your app | opens/creates a file *from Drive* and lands in your app |
 | **Picker** | you embed a picker widget in *your* app | **pull** — your app → Drive | picks a Drive file *from within your app* |
 
-Both are also how an app **gains per-file access under the `drive.file` scope** (below).
+Both are also how an app **gains per-file access under `drive.file`** — the least-privilege
+Drive scope, where the app only sees files the user explicitly opened-with or picked (plus files
+it created). That's the right default; **don't request full `drive` because you're doing UI
+integration.** The user's gesture (open-with, or pick) is the sanctioned way a `drive.file`
+app's ACL is extended — they hand you *this* file, on purpose. (`drive.file` semantics →
+`rest-apis`; least scope → `auth`.)
 
-## Not the same as a Workspace add-on — and lean toward add-ons for in-Drive UI
+## Not a Workspace add-on — and lean toward add-ons for in-Drive UI
 
-Drive UI integration **overlaps** with Workspace add-ons, and it's easy to confuse them —
-including their configuration, which is **separate**. It is **not deprecated**, but:
+Drive UI integration **overlaps** with Workspace add-ons and is easy to confuse — including its
+**separate** configuration. It's **not deprecated**, but:
 
 - For **UI that lives inside Drive** (a sidebar, contextual panel on selected files) → a
   **Workspace add-on** is usually the better tool. → `workspace-add-ons`.
-- Drive UI integration is for **launching your own (external) app** from Drive's Open With/New
+- Drive UI integration is for **launching your own external app** from Drive's Open With/New
   menus, or **embedding a picker** in your app.
-- **Configure it in its own place** (the Drive UI integration settings / Marketplace SDK — see
-  `enable-sdk`), **not** in an add-on manifest. Don't cross the two configs; a common source of
-  "my handler isn't firing."
+- **Configure it in its own place** (Drive UI integration settings / Marketplace SDK — see
+  `enable-sdk`), **not** in an add-on manifest. Crossing the two configs is a common "my handler
+  isn't firing."
 
 ## Open With / New — register URL handlers (push)
 
-You register your app to handle specific **MIME types and/or file extensions**. Drive then
-shows your app in the **Open with** menu for matching files, and in the **New** menu for
-creating them; selecting it **launches your app's URL**.
+Register your app to handle specific **MIME types and/or file extensions**. Drive then shows it
+in **Open with** for matching files and **New** for creating them; selecting it **launches your
+app's URL**. Docs: `developers.google.com/workspace/drive/api/guides/integrate-open`,
+`.../create-file`, `.../enable-sdk`.
 
-Docs: `developers.google.com/workspace/drive/api/guides/integrate-open` (open),
-`.../create-file` (new), `.../enable-sdk` (turn it on).
+**The launch carries only non-sensitive state** — IDs and a hint, never file contents or tokens:
 
-### The launch carries only non-sensitive info
+- **Open**: the **file ID(s)** to open. **New**: the **parent folder ID**.
+- A **user hint** (the signed-in user's identifier) to **select the right account** — matters
+  for people in multiple Google accounts. Route to / confirm the account; don't treat it as auth.
 
-Drive appends state to your URL, and it is deliberately **low-sensitivity** — IDs and a hint,
-never file contents or tokens:
-
-- **Open**: the **file ID(s)** to open.
-- **New/create**: the **parent folder ID** to create in.
-- A **user hint** (the signed-in user's identifier) so you can **select the right account** —
-  which matters for people logged into multiple Google accounts. Use it to route to / confirm
-  the correct account; don't treat it as auth.
-
-You still authenticate the user yourself and then call the Drive API with the given file/folder
-ID.
-
-### Open-with is a `drive.file` access grant
-
-Important and easy to miss: **the user choosing "Open with your app" is an explicit gesture
-that grants your app per-file access to that file under the `drive.file` scope.** It's one of
-the sanctioned ways a `drive.file` app's ACL is extended — the same least-privilege model as
-the picker. So an Open With handler pairs naturally with `drive.file` (not full `drive`):
-the user hands you *this* file, on purpose. (`drive.file` semantics: `rest-apis`; least scope:
-`auth`.)
+You still authenticate the user yourself, then call the Drive API with the given ID.
 
 ## Picker — embed the file picker (pull)
 
-The **Picker** is a widget you embed in your own app so the user can browse and **pick** Drive
-files/folders, granting your app access to exactly what they pick (again, the `drive.file`
-model — explicit, per-file).
+The **Picker** is a widget you embed so the user browses and **picks** Drive files/folders,
+granting access to exactly what they pick.
 
 - Overview / reference: `developers.google.com/workspace/drive/picker/guides/overview`,
   `.../picker/reference`.
-- **React / web-component wrappers** make it much nicer than the raw JS API:
-  - React: the **`@googleworkspace/drive-picker-react`** npm package.
-  - Underlying web component: `github.com/googleworkspace/drive-picker-element`.
-
-Reach for the wrapper rather than hand-wiring the classic Picker JS.
-
-## Auth & scope
-
-Both mechanisms are built for **`drive.file`** — the least-privilege Drive scope, where the app
-only sees files the user explicitly opened-with or picked (plus files it created). That's the
-right default; don't request full `drive` because you're doing UI integration. → `auth`
-(least scope) and `rest-apis` (`drive.file` semantics).
+- **Prefer the React / web-component wrappers** over the raw JS API: React →
+  `@googleworkspace/drive-picker-react` (npm); underlying web component →
+  `github.com/googleworkspace/drive-picker-element`.
 
 ## Where to look things up
 
 | Need | URL (`developers.google.com/workspace/drive/…`) |
 |---|---|
 | Drive apps overview | `api/guides/about-apps` |
-| Open With integration | `api/guides/integrate-open` |
-| New / create integration | `api/guides/create-file` |
+| Open With / New integration | `api/guides/integrate-open`, `api/guides/create-file` |
 | Enable / configure the UI integration | `api/guides/enable-sdk` |
 | Picker overview / reference | `picker/guides/overview`, `picker/reference` |
 | Drive auth & scopes | `api/guides/about-auth` |

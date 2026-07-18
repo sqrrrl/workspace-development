@@ -37,12 +37,10 @@ the service-account key becomes a skeleton key to the whole domain's data.
   domain-level consent is the intended model: **backup, security, compliance, DLP,
   e-discovery**. Not for convenience, not to skip building a consent flow.
 - Treat the key like the crown jewels — its compromise is a domain-wide breach.
-- If you're considering DWD to avoid asking users for consent, that's the wrong reason. Use
-  user OAuth2.
 
-**The steer:** if you find yourself past row 1, stop and confirm you actually need to be. Most
-"I need a service account" instincts are really "I have a backend" — and a backend uses **user
-OAuth2** (with the user's refresh token), not a service account.
+**The steer:** if you're past row 1, stop and confirm you need to be. Most "I need a service
+account" instincts are really "I have a backend" — and a backend uses **user OAuth2** (the
+user's refresh token), not a service account.
 
 ## Scopes: least-permissive, always
 
