@@ -3,12 +3,12 @@
 # markdown must resolve to a real file inside that same package. Catches rewrite bugs and
 # authoring refs that point at a file that moved or never existed.
 #
-#   ./verify.sh            # verify everything under dist/
+#   ./verify.sh            # verify everything under skills/
 # Exit non-zero if any package has a dangling internal path.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DIST="$HERE/dist"
-[ -d "$DIST" ] || { echo "no dist/ — run ./build.sh --all first" >&2; exit 2; }
+DIST="$(cd "$HERE/.." && pwd)/skills"
+[ -d "$DIST" ] || { echo "no skills/ — run ./build.sh --all first" >&2; exit 2; }
 
 total_miss=0
 for pkg in "$DIST"/*/; do

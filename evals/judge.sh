@@ -25,7 +25,7 @@ LABEL="${3:-}"
 MODEL="${4:-Gemini 3.1 Pro (High)}"
 SKILL_NAME="workspace-add-ons"
 [ -f "$HERE/cases/$CASE/skill.txt" ] && SKILL_NAME="$(tr -d '[:space:]' < "$HERE/cases/$CASE/skill.txt")"
-REFERENCE="${REFERENCE:-$HERE/../skills/$SKILL_NAME}"
+REFERENCE="${REFERENCE:-$HERE/../src/$SKILL_NAME}"
 
 RUBRIC="$HERE/cases/$CASE/rubric.md"
 [ -f "$RUBRIC" ] || { echo "no rubric for case: $CASE" >&2; exit 99; }

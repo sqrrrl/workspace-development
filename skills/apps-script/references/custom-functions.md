@@ -39,7 +39,7 @@ function UPPER_RANGE(range) {
 ```
 
 `=UPPER_RANGE(A1:A10)` runs **once** and spills 10 results. `=UPPER_RANGE(A1)` per row runs 10
-times. Same reason as everywhere else: fewer crossings (see `performance.md`).
+times. Same reason as everywhere else: fewer crossings (see `references/performance.md`).
 
 **`@customfunction` in JSDoc** makes the name appear in Sheets' autocomplete. Without it the
 function still works but won't be suggested.

@@ -158,7 +158,7 @@ if not user_has_access:
 ```
 
 The exception is the auth check itself: rejecting an **unverified token** *should* be a 403,
-because that caller isn't Google and there's no card to render. See `authorization.md`.
+because that caller isn't Google and there's no card to render. See `references/authorization.md`.
 
 ## Production notes
 

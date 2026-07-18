@@ -13,7 +13,7 @@ set -uo pipefail
 
 PKG_HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$PKG_HERE/.." && pwd)"
-SKILLS_DIR="$REPO/skills"
+SKILLS_DIR="$REPO/src"      # DRY source skills
 
 # All source skill names (directory names under skills/).
 all_skills() { ls -1 "$SKILLS_DIR" | while read -r d; do [ -f "$SKILLS_DIR/$d/SKILL.md" ] && echo "$d"; done; }

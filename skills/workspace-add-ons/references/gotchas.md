@@ -210,7 +210,7 @@ There's no `setCurrentMessageAccessToken` for REST. Sending only `Authorization`
 access first — see `hosts/drive-editors.md`.
 
 **Not validating the request token (HTTP runtime).** Any unauthenticated caller can POST to
-your endpoint. Validation is mandatory. See `http-runtime.md`.
+your endpoint. Validation is mandatory. See `references/http-runtime.md`.
 
 **Returning 4xx/5xx for add-on errors (HTTP runtime).** Add-on responses are **HTTP 200**,
 errors included — put the failure in the body as a card, notification, or
@@ -220,10 +220,10 @@ card to show a stranger.)
 
 **Using the basic auth prompt in a public add-on.** `basicAuthorizationPrompt` is only
 allowed for internal add-ons — **published add-ons must use a custom card**. Except in Chat,
-where basic is the *only* option. See `authorization.md`.
+where basic is the *only* option. See `references/authorization.md`.
 
 **Forgetting `onClose: "RELOAD"` on a sign-in link.** The user completes third-party auth and
-returns to a stale card that still says "please sign in." See `authorization.md`.
+returns to a stale card that still says "please sign in." See `references/authorization.md`.
 
 **Treating a declared scope as a granted scope.** With granular OAuth consent, users can
 grant a subset of what the manifest asks for. Check

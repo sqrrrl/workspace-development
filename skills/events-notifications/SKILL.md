@@ -1,7 +1,6 @@
 ---
 name: events-notifications
 description: Get notified when Google Workspace data changes — the Workspace Events API (Pub/Sub), legacy per-API watch/push (Gmail Pub/Sub, Drive/Calendar webhooks), and polling fallback. Use when building change notifications, a webhook receiver for Workspace, or sync. Triggers on "watch", "push notifications", "Workspace Events API", "Gmail watch", "Drive changes", "webhook from Google", "notify when a file changes".
-requires: [rest-apis, auth]
 ---
 
 # Change notifications for Google Workspace
@@ -39,7 +38,7 @@ For the **legacy watch** mechanisms especially, internalize this:
   - **Gmail** → `history.list` from a saved **`historyId`**.
   - Calendar → incremental sync with a **`syncToken`**.
   This means **your app must persist per-user sync state** and advance it each time. (Delta
-  mechanics are per-API → `rest-apis`.)
+  mechanics are per-API → `references/rest-apis.md`.)
 - **It's effectively notification-assisted polling.** The tickle just tells you *when* to
   reconcile instead of reconciling on a timer.
 - **Debounce.** A burst of edits produces a burst of tickles. Collapse them — reconcile **once**
@@ -57,9 +56,9 @@ For the **legacy watch** mechanisms especially, internalize this:
 - **Pub/Sub delivery** (Gmail `watch`, and the Events API): stronger — you can **verify the
   Pub/Sub message / its OIDC token** before trusting it. Prefer this where you have the choice.
 - **The Events API delivers with a Google-managed identity you verify** — this is the "inbound
-  service account: verify it, don't be it" direction from the `auth` skill. → `auth`.
+  service account: verify it, don't be it" direction from the `auth` skill. → `references/auth.md`.
 - Subscriptions need appropriate **OAuth scopes**, and the Events API supports **domain-wide
-  delegation** for longer-lived subscriptions with full data. → `auth`.
+  delegation** for longer-lived subscriptions with full data. → `references/auth.md`.
 
 ## Polling fallback
 
@@ -79,5 +78,15 @@ the notification just improves latency.
 | Drive push (webhook channels) | `drive/api/guides/push` |
 | Drive changes feed (the delta) | `drive/api/guides/manage-changes` |
 | Calendar push | `calendar/api/guides/push` |
-| The delta API calls & rate limits | → `rest-apis` |
-| Pub/Sub verification, DWD, scopes | → `auth` |
+| The delta API calls & rate limits | → `references/rest-apis.md` |
+| Pub/Sub verification, DWD, scopes | → `references/auth.md` |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`rest-apis`** → `references/rest-apis.md` (details under `references/rest-apis/`)
+- **`auth`** → `references/auth.md` (details under `references/auth/`)

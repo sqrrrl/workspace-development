@@ -1,7 +1,6 @@
 ---
 name: workspace-add-ons
 description: Build and extend Google Workspace add-ons — Gmail, Calendar, Drive, Docs/Sheets/Slides, Chat, and Workspace Studio steps. Use when writing add-on code, card UIs, appsscript.json manifests, homepage/contextual triggers, or self-hosted HTTP add-on endpoints. Triggers on "Workspace add-on", "Apps Script add-on", "CardService", "appsscript.json", "Gmail add-on", "Workspace Studio step".
-requires: []
 ---
 
 # Google Workspace Add-ons

@@ -45,7 +45,7 @@ for the class is authoritative — verify rather than guess.
 **Sheets**
 - **One filter per sheet.** `range.createFilter()` throws if a filter already exists; remove
   the existing one first (`sheet.getFilter()?.remove()`).
-- `getValues` vs `getDisplayValues` — see `performance.md`.
+- `getValues` vs `getDisplayValues` — see `references/performance.md`.
 - A spreadsheet has no direct PDF export in `SpreadsheetApp`. Export via the Drive file:
   `DriveApp.getFileById(ss.getId()).getAs('application/pdf')`, or the export URL via
   `UrlFetchApp` with the OAuth token.
@@ -57,7 +57,7 @@ for the class is authoritative — verify rather than guess.
   `copy()` (duplicate) before inserting it elsewhere.
 - One header and one footer per document section — `addHeader()` throws if one exists.
 - For anything the built-in `DocumentApp` can't express, drop to the **Docs advanced service**
-  `batchUpdate` (and heed the descending-index rule in `performance.md`).
+  `batchUpdate` (and heed the descending-index rule in `references/performance.md`).
 
 **Drive**
 - Search with a query, don't iterate-and-filter: `DriveApp.searchFiles(query)`. Date queries

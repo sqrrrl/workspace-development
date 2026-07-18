@@ -29,7 +29,7 @@ costs far more units than a read). So:
 - Counting requests **underestimates** your consumption; a few expensive writes can cost more
   than many cheap reads.
 - The cheapest way to stay under quota is to **not over-fetch**: `fields` masks
-  (`fields-partial.md`) and sane `pageSize` (`pagination.md`) cut both latency and quota cost
+  (`references/fields-partial.md`) and sane `pageSize` (`references/pagination.md`) cut both latency and quota cost
   at once.
 
 ## Working with the limits
@@ -37,7 +37,7 @@ costs far more units than a read). So:
 - **Read the actual numbers per API** — they differ by API, method, and account type, and they
   change. Each API has a quota page (e.g. `developers.google.com/<api>/api/guides/limits` or a
   "Usage limits" section), and the Cloud console shows live usage.
-- **Backoff copes, it doesn't beat** (`errors-retries.md`). Constant per-user backoff = redesign
+- **Backoff copes, it doesn't beat** (`references/errors-retries.md`). Constant per-user backoff = redesign
   signal, not a tuning problem.
 - **Parallelize across users** to use the project headroom; keep each user's stream modest.
 - If a design fundamentally needs one user to move huge volume fast, that's friction with the

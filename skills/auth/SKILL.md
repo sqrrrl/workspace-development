@@ -1,7 +1,6 @@
 ---
 name: auth
 description: Authenticate and authorize access to Google Workspace / Google APIs — choosing between user OAuth2, service accounts, and domain-wide delegation, plus scopes, consent, and incremental authorization. Use when deciding an auth model, wiring an OAuth2 flow, handling scopes/consent, or considering a service account. Triggers on "OAuth", "service account", "domain-wide delegation", "scopes", "consent screen", "getOAuthToken", "impersonate user".
-requires: []
 ---
 
 # Auth for Google Workspace / Google APIs

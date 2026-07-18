@@ -64,6 +64,6 @@ numbers when `getValues()` would have handed you the number.
 
 - **6-minute execution limit** (consumer; 30 min on Workspace accounts). A batched job that
   still overruns needs to **chunk across runs** — process N rows, store a cursor
-  (`PropertiesService`), and continue on a time-driven trigger. See `triggers.md`.
+  (`PropertiesService`), and continue on a time-driven trigger. See `references/triggers.md`.
 - Rate limits are per-user and per-project. Backing off and batching fixes almost all 429s;
   a genuine high-throughput need is a signal Apps Script is the wrong platform (see SKILL.md).

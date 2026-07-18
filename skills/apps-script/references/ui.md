@@ -77,4 +77,4 @@ HTML UI **cannot serve separate CSS, JS, or image files** from the project — A
 doesn't host static assets. Options: inline `<style>` and `<script>` into the HTML (or pull
 them in via templated includes), or host assets externally and reference by URL. This is
 tolerable for a small dialog; it's the same limitation that makes Apps Script a poor **web
-app** host (`web-apps.md`).
+app** host (`references/web-apps.md`).

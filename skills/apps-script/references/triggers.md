@@ -33,13 +33,13 @@ An installable trigger runs as **whoever created it**, not the person who caused
 ## The trigger types you'll actually use
 
 - **Time-driven** — cron-like. The backbone of scheduled automation and of chunking a long
-  job across the 6-minute limit (see `performance.md`).
+  job across the 6-minute limit (see `references/performance.md`).
 - **On form submit** — fires when a Google Form is submitted. Note there are **two flavors**:
   bound to the *Form* (event has the form response) or bound to the linked *Sheet* (event has
   the row values). Pick the one whose event payload you actually want.
 - **On edit / on change** — spreadsheet edits. `onEdit` fires for user edits; `onChange` for
   structural changes. Use the *installable* versions if you need scoped services.
-- **On open** — `onOpen` builds custom menus (see `ui.md`); it's a simple trigger, so it
+- **On open** — `onOpen` builds custom menus (see `references/ui.md`); it's a simple trigger, so it
   can't call scoped services while building the menu.
 
 ## The event object

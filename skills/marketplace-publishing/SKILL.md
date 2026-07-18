@@ -1,7 +1,6 @@
 ---
 name: marketplace-publishing
 description: Publishing and shipping Google Workspace apps/add-ons — internal vs public distribution, OAuth app verification, CASA security assessment, and Google Workspace Marketplace listing review. Use to guide a developer through what publishing entails, prepare for the reviews, and set expectations. Triggers on "publish add-on", "Marketplace listing", "OAuth verification", "CASA", "app review", "unverified app", "ship to the public".
-requires: [auth]
 ---
 
 # Publishing to the Google Workspace Marketplace
@@ -49,12 +48,12 @@ You can't pass the reviews, but you can materially reduce and de-risk them:
 - **Minimize scopes — the biggest lever.** Fewer and narrower scopes shrink or *remove* review
   burden: staying out of **restricted** scopes avoids the CASA assessment entirely; avoiding
   **sensitive** scopes can avoid verification. This is the auth least-scope principle with teeth
-  at ship time. → `auth` (`scopes-and-consent.md`). *Design the scopes down before publishing.*
+  at ship time. → `references/auth/scopes-and-consent.md`. *Design the scopes down before publishing.*
 - **Have the paperwork ready** — a genuine **privacy policy** and **terms of service**, correct
   branding, verified domain. These block verification if missing.
 - **Meet CASA by building securely from the start** — secure per-user token storage (not in
-  client-side cookies — a real, common finding; see → `auth` (`oauth2-practices.md`)), no leaked
-  secrets, sound OAuth. → `auth`.
+  client-side cookies — a real, common finding; see → `references/auth/oauth2-practices.md`), no leaked
+  secrets, sound OAuth. → `references/auth.md`.
 - **Earn the listing review** — make the Workspace integration substantive and describe it
   honestly; thin wrappers and mismatched copy get bounced.
 - **Set expectations** — tell the developer this is multi-week, human, and gated; internal
@@ -71,4 +70,13 @@ You can't pass the reviews, but you can materially reduce and de-risk them:
 | OAuth app verification | `support.google.com/cloud/answer/9110914` |
 | OAuth branding / brand verification | `developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification` |
 | CASA (security assessment) | `appdefensealliance.dev/casa` |
-| Scopes & the least-scope lever | → `auth` |
+| Scopes & the least-scope lever | → `references/auth.md` |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`auth`** → `references/auth.md` (details under `references/auth/`)

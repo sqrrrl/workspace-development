@@ -1,7 +1,6 @@
 ---
 name: admin-sdk
 description: Google Workspace Admin SDK and admin/identity APIs — Directory (users, groups, OUs, roles, devices), Reports (audit & usage), and related admin/policy surfaces. Use when programmatically managing a Workspace domain's users/groups/policy or pulling audit/usage reports. Triggers on "Admin SDK", "Directory API", "Reports API", "manage users/groups", "audit logs", "provision users", "my_customer".
-requires: [auth]
 ---
 
 # Admin SDK & admin/identity APIs
@@ -43,12 +42,12 @@ policy), not on any one user's personal data — so nobody's identity needs borr
 in, neither is domain-wide delegation:
 
 - **Human-driven tool → plain OAuth.** An admin signs in and consents with admin scopes; the
-  tool acts with that admin's granted authority. Ordinary 3-legged OAuth. → `auth`.
+  tool acts with that admin's granted authority. Ordinary 3-legged OAuth. → `references/auth.md`.
 - **Unattended automation → a service account granted an admin role, calling as *itself*.**
   Service accounts are users; a service account can be **assigned an admin role** and then call
   Directory/Reports/etc. **directly under its own identity** — no user to impersonate, no DWD.
   This is the rare case where a vanilla service account acting as itself is exactly right (it
-  works here precisely because there's no user-owned data to own). → `auth` (`service-accounts.md`).
+  works here precisely because there's no user-owned data to own). → `references/auth/service-accounts.md`.
 - **DWD is almost never used *on the Admin SDK itself*.** Domain-wide delegation exists to
   impersonate *end users* to reach *their* data (Gmail, Drive) — a different job. If you reach
   for DWD to list users or read reports, you've picked the wrong tool: grant the service account
@@ -92,3 +91,12 @@ about being "the admin API" changes those mechanics.
 | Cloud Identity reference | `cloud.google.com/identity/docs/reference/rest` |
 | **REST mechanics** (pagination, fields, errors, quotas, libs) | → the `rest-apis` skill |
 | **Auth / DWD** | → the `auth` skill |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`auth`** → `references/auth.md` (details under `references/auth/`)

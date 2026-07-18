@@ -25,7 +25,7 @@ fields=nextPageToken, files(id, name, modifiedTime)
   schema server-side. Verify field names against Discovery (SKILL.md mandate) — a fake field
   in a mask fails the whole request.
 - **On list methods, omitting `nextPageToken` from the mask breaks pagination** — you stop
-  getting the token and silently process only page one. See `pagination.md`.
+  getting the token and silently process only page one. See `references/pagination.md`.
 - The mask names **response** fields (the resource schema), which are not always the same as
   **request** field names or query parameters. Mask against what comes back.
 - Nesting must match the real structure — `owners(email)` fails if the field is
@@ -34,6 +34,6 @@ fields=nextPageToken, files(id, name, modifiedTime)
 ## Why it matters more than it looks
 
 Combined with a sane `pageSize`, `fields` is most of what keeps you under the per-user quota
-(`quotas.md`): the quota cost and the latency both scale with how much you pull back, so not
+(`references/quotas.md`): the quota cost and the latency both scale with how much you pull back, so not
 over-fetching is the cheapest optimization available. Many "the API is slow / I'm hitting
 limits" problems are just missing `fields`.

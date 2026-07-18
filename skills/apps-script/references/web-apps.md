@@ -9,7 +9,7 @@ Apps Script is a poor web-app host, for reasons that don't go away:
 
 - **It can't serve static assets.** No separate CSS, JS, or image files — everything is inlined
   into the HTML or hosted elsewhere and referenced by URL. Real front-ends don't work this way.
-- **Tight execution limits and quotas** (see `auth-and-quotas.md`) — not built for sustained
+- **Tight execution limits and quotas** (see `references/auth-and-quotas.md`) — not built for sustained
   traffic.
 - The page runs **sandboxed in a nested iframe**, which constrains routing, navigation, and
   anything expecting a normal same-origin browser environment.
@@ -44,7 +44,7 @@ function doPost(e) {
 ```
 
 - `e` carries the request: `e.parameter` (query/form fields), `e.postData.contents` (raw body).
-- HTML UI talks to the server via **`google.script.run`**, same as dialogs — see `ui.md`.
+- HTML UI talks to the server via **`google.script.run`**, same as dialogs — see `references/ui.md`.
 
 ## Deployment choices that change behavior
 

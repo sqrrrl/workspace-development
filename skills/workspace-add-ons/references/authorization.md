@@ -126,4 +126,4 @@ instead of a sign-in prompt.
 
 For self-hosted add-ons, authorization responses — and add-on error responses generally — go
 back with **HTTP 200** and the error payload in the body. A 4xx/5xx is a transport failure to
-the host, and your card or prompt never renders. See `http-runtime.md`.
+the host, and your card or prompt never renders. See `references/http-runtime.md`.

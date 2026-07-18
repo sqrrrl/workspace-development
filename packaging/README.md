@@ -6,7 +6,7 @@ pointer**. This directory solves that without duplicating anything in source.
 
 ## The idea
 
-- **Author once.** Every skill lives once under `skills/<name>/`, with cross-references to the
+- **Author once.** Every skill lives once under `src/<name>/`, with cross-references to the
   foundations it builds on (`auth`, `rest-apis`, `workspace-add-ons`, `apps-script`).
 - **Declare hard dependencies** in each skill's frontmatter: `requires: [auth, rest-apis]`.
   Prose `→ `skill`` arrows are editorial "see also"; only `requires` decides what gets bundled.
@@ -15,15 +15,15 @@ pointer**. This directory solves that without duplicating anything in source.
   every dependency vendored under `references/<dep>.md` (+ `references/<dep>/…`). Pointers are
   rewritten to those local paths. The result installs standalone — nothing points outside it.
 
-Duplication exists **only in the generated `dist/`** (gitignored), so it can't drift: the copies
-are never hand-edited, they're regenerated. Change a foundation once; rebuild; every package
-that bundles it updates.
+Duplication exists **only in the generated `skills/`**, never in source, so it can't drift: the
+copies are regenerated, never hand-edited. Change a foundation once in `src/`; rebuild; every
+package that bundles it updates.
 
 ## Commands
 
 ```
 ./build.sh --list        # show each skill's dependency closure
-./build.sh <skill>       # build one package → dist/<skill>/
+./build.sh <skill>       # build one package → skills/<skill>/
 ./build.sh --all         # build a focused package for every skill
 ./check.sh               # lint: every → `skill` arrow targets a declared dependency
 ./verify.sh              # verify built packages: every references/… path resolves in-package
@@ -52,7 +52,7 @@ Recommended flow: `./check.sh && ./build.sh --all && ./verify.sh`.
 | `build.sh` | orchestrates copy + rewrite + the bundled-skills index |
 | `check.sh` | authoring lint (arrows resolve to declared deps) |
 | `verify.sh` | post-build integrity (every path resolves inside the package) |
-| `dist/` | generated packages (gitignored) |
+| `skills/` | generated packages — the committed distributable |
 
 ## Not yet built: the mega-bundle
 

@@ -38,7 +38,7 @@ if [ -f "$CASE_DIR/skill.txt" ]; then
 fi
 SKILL_DIRS=()
 for s in "${SKILL_NAMES[@]}"; do
-  d="$REPO/skills/$s"
+  d="$REPO/src/$s"
   [ -d "$d" ] || { echo "case $CASE names skill '$s' but $d does not exist" >&2; exit 99; }
   SKILL_DIRS+=("$d")
 done

@@ -47,4 +47,4 @@ raise                                       // give up after maxRetries
 Most rate-limit retries you hit are the **per-user** ceiling, not the project quota (SKILL.md
 "How it scales"). Backoff lets you *cope* with it; it doesn't raise it. If you're constantly
 backing off for a single user, the fix is a design change — parallelize across users, pull
-less per user — not a longer retry loop. See `quotas.md`.
+less per user — not a longer retry loop. See `references/quotas.md`.

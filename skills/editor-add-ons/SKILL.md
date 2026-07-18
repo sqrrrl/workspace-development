@@ -1,7 +1,6 @@
 ---
 name: editor-add-ons
 description: Google Workspace Editor add-ons — the older Apps-Script/HtmlService add-ons that extend Docs, Sheets, Slides, and Forms with sidebars, dialogs, custom menus, and Sheets custom functions. Use when you specifically need editor context (cursor/selection), a custom menu, or Sheets custom functions in a distributable add-on. Triggers on "editor add-on", "Docs/Sheets/Slides add-on", "sidebar in Docs", "getCursor", "getSelection", "custom menu add-on".
-requires: [apps-script, workspace-add-ons]
 ---
 
 # Editor add-ons
@@ -15,7 +14,7 @@ Marketplace.
 **Editor add-ons are in maintenance mode. They are *not* deprecated**, but they aren't where
 new investment goes. For a straightforward add-on, build a **Workspace add-on** instead —
 it's the current model, spans multiple hosts, and can run on HTTP or Apps Script.
-→ `workspace-add-ons`.
+→ `references/workspace-add-ons.md`.
 
 So the decision is: **default to a Workspace add-on; choose an editor add-on only for the
 specific capabilities below that it still does better.**
@@ -33,10 +32,10 @@ Three real cases — this is the whole reason the skill exists:
    selected, this is your case.
 
 2. **You need to extend the editor's top menu.** Custom menus via the Apps Script `Ui` service
-   (`onOpen` → `createMenu`) live in the editor's menu bar. → `apps-script` (`ui.md`).
+   (`onOpen` → `createMenu`) live in the editor's menu bar. → `references/apps-script/ui.md`.
 
 3. **You need Sheets custom functions** (`=MYFUNC(...)`) as part of a distributable add-on.
-   → `apps-script` (`custom-functions.md`).
+   → `references/apps-script/custom-functions.md`.
 
 If none of these apply, you almost certainly want a Workspace add-on.
 
@@ -70,5 +69,15 @@ on the samples and docs.
 | Menus (`Ui` service) | `developers.google.com/apps-script/guides/menus` |
 | Dialogs & sidebars (`HtmlService`) | `developers.google.com/apps-script/guides/dialogs` |
 | Editor context (cursor/selection) | `developers.google.com/apps-script/reference/document/document-app` |
-| The Apps Script platform (UI, custom functions, services) | → `apps-script` |
-| The modern alternative | → `workspace-add-ons` |
+| The Apps Script platform (UI, custom functions, services) | → `references/apps-script.md` |
+| The modern alternative | → `references/workspace-add-ons.md` |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`apps-script`** → `references/apps-script.md` (details under `references/apps-script/`)
+- **`workspace-add-ons`** → `references/workspace-add-ons.md` (details under `references/workspace-add-ons/`)

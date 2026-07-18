@@ -20,7 +20,7 @@ while token is present and non-empty
 - A page can come back **empty while still returning a `nextPageToken`** (e.g. filtered
   results). Keep looping on the token, not on whether the page had items.
 - Always include `nextPageToken` in your **`fields` mask** — if you request `fields` and forget
-  it, you won't get the token back and the loop ends after page one. (See `fields-partial.md`.)
+  it, you won't get the token back and the loop ends after page one. (See `references/fields-partial.md`.)
 
 ## `pageSize` is capped, and the cap varies by API
 
@@ -32,6 +32,6 @@ rather than assuming. Set it near the cap to minimize round trips, but see the t
 ## Don't page a firehose against one user
 
 Pagination is where the per-user rate ceiling shows up in practice: looping thousands of pages
-for a single user will hit the per-user limit (see SKILL.md "How it scales" and `quotas.md`),
+for a single user will hit the per-user limit (see SKILL.md "How it scales" and `references/quotas.md`),
 and a bigger `pageSize` doesn't help past the cap. If you're paging enormous volume for one
 user, reconsider the design — the platform throttles that on purpose.

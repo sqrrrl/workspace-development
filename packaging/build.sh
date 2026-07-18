@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Flatten a skill and its dependency closure into a self-contained, installable package.
 #
-#   ./build.sh <primary-skill>       # build one package → dist/<primary>/
+#   ./build.sh <primary-skill>       # build one package → skills/<primary>/
 #   ./build.sh --all                 # build a focused package for every skill
 #   ./build.sh --list                # show each skill's closure, build nothing
 #
@@ -9,12 +9,12 @@
 # skill's SKILL.md at the root, its dependency closure vendored under references/, and pointers
 # rewritten to local paths (see rewrite.pl). Nothing points outside the directory.
 #
-# Source stays DRY — every skill authored once under skills/. Duplication exists only in the
-# generated packages under dist/ (gitignored build output), so it can't drift: regenerate.
+# Source stays DRY — every skill authored once under src/. Duplication exists only in the
+# generated packages under skills/ (the committed distributable), so it can't drift: regenerate.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/lib.sh"
-DIST="$HERE/dist"
+DIST="$REPO/skills"          # built, self-contained packages = the distributable
 REWRITE="perl $HERE/rewrite.pl"
 
 # Rewrite every .md under a directory in place, attributing ownership to skill $2.

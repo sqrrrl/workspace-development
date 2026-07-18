@@ -1,7 +1,6 @@
 ---
 name: rest-apis
 description: Call the Google Workspace REST APIs (Drive, Gmail, Calendar, Sheets, Docs, Slides, People, Tasks, …) from any backend. Use when integrating a server/service with Google APIs over HTTP — auth, pagination, partial response, batching, error handling, quotas. Language-agnostic. Triggers on "Google API", "Drive API", "Gmail API", "googleapis", "nextPageToken", "fields parameter", "discovery document", service-account or OAuth integration.
-requires: [auth]
 ---
 
 # Google Workspace REST APIs
@@ -237,3 +236,12 @@ over this skill on method/field details.
 | `references/batching.md` | `batchUpdate` (alive) vs HTTP batch (dead); concurrency |
 | `references/quotas.md` | quota units, per-method cost, enable-the-API-first |
 | `references/apis-index.md` | per-API reference + quota/limits links (the routing table) |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`auth`** → `references/auth.md` (details under `references/auth/`)

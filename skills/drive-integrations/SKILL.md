@@ -1,7 +1,6 @@
 ---
 name: drive-integrations
 description: Integrate your app with the Google Drive UI — the "Open with" / "New" menus (register your app to handle files) and the file Picker widget (let users pick Drive files from your app). Use when connecting a web app to Drive's UI, handling files opened from Drive, or embedding a Drive file picker. Triggers on "Drive open with", "Drive New menu", "Drive Picker", "drive-picker", "handle files from Drive", "file ID from Drive".
-requires: [workspace-add-ons, auth]
 ---
 
 # Google Drive UI integrations
@@ -24,7 +23,7 @@ Drive UI integration **overlaps** with Workspace add-ons, and it's easy to confu
 including their configuration, which is **separate**. It is **not deprecated**, but:
 
 - For **UI that lives inside Drive** (a sidebar, contextual panel on selected files) → a
-  **Workspace add-on** is usually the better tool. → `workspace-add-ons`.
+  **Workspace add-on** is usually the better tool. → `references/workspace-add-ons.md`.
 - Drive UI integration is for **launching your own (external) app** from Drive's Open With/New
   menus, or **embedding a picker** in your app.
 - **Configure it in its own place** (the Drive UI integration settings / Marketplace SDK — see
@@ -81,7 +80,7 @@ Reach for the wrapper rather than hand-wiring the classic Picker JS.
 
 Both mechanisms are built for **`drive.file`** — the least-privilege Drive scope, where the app
 only sees files the user explicitly opened-with or picked (plus files it created). That's the
-right default; don't request full `drive` because you're doing UI integration. → `auth`
+right default; don't request full `drive` because you're doing UI integration. → `references/auth.md`
 (least scope) and `rest-apis` (`drive.file` semantics).
 
 ## Where to look things up
@@ -94,4 +93,14 @@ right default; don't request full `drive` because you're doing UI integration. �
 | Enable / configure the UI integration | `api/guides/enable-sdk` |
 | Picker overview / reference | `picker/guides/overview`, `picker/reference` |
 | Drive auth & scopes | `api/guides/about-auth` |
-| In-Drive sidebar/contextual UI instead | → `workspace-add-ons` |
+| In-Drive sidebar/contextual UI instead | → `references/workspace-add-ons.md` |
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`workspace-add-ons`** → `references/workspace-add-ons.md` (details under `references/workspace-add-ons/`)
+- **`auth`** → `references/auth.md` (details under `references/auth/`)

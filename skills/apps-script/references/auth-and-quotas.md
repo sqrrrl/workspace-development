@@ -7,7 +7,7 @@ The reason to pick Apps Script for internal Workspace work: **you barely write a
 - **Built-in services are pre-authorized** as the user running the script. `SpreadsheetApp`,
   `GmailApp`, `DriveApp` just work — the platform obtains consent for the scopes they need.
 - **Workspace APIs: use the advanced service.** `Sheets`, `Docs`, `Drive`, `Gmail`, … handle
-  auth automatically, same as the built-ins, and stay current (see `services.md`). This is the
+  auth automatically, same as the built-ins, and stay current (see `references/services.md`). This is the
   preferred way to hit a Workspace API — you don't manage a token at all.
 - **Non-Workspace Google APIs (Cloud, Translate, etc.): use the script's own token** — no
   OAuth flow, no token storage:
@@ -51,7 +51,7 @@ Apps Script's other limits may make a normal backend the better call — see SKI
 Apps Script runs in a **tightly quota'd** environment. The ones that actually bite:
 
 - **Execution time per run** — ~6 min (consumer) / ~30 min (Workspace). The reason long jobs
-  must chunk across time-driven runs (see `performance.md`, `triggers.md`).
+  must chunk across time-driven runs (see `references/performance.md`, `references/triggers.md`).
 - **`UrlFetchApp` calls/day**, **emails/day**, **trigger total runtime/day** — all capped, and
   the caps differ between consumer and Workspace accounts.
 - **Simultaneous executions** per user.

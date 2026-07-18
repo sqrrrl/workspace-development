@@ -1,7 +1,6 @@
 ---
 name: mcp-servers
 description: Google Workspace MCP servers — pre-built Model Context Protocol servers that give an AI agent access to Gmail, Calendar, Drive, Docs, Sheets, Slides, People, Chat, and a Universal Search across Workspace. Use when building an agent that needs Workspace access, rather than wrapping the REST APIs as custom tools. Triggers on "Workspace MCP", "MCP server", "agent access to Drive/Gmail", "universal search", "give my agent Google Workspace".
-requires: [rest-apis, auth]
 ---
 
 # Google Workspace MCP servers
@@ -32,14 +31,14 @@ The MCP servers are **deliberately more limited than the underlying APIs, for sa
 expose a **curated subset of operations tailored to agent use cases**, and it's expanding —
 but don't assume everything the REST API can do is available as an MCP tool. If the agent needs
 an operation the MCP server doesn't expose, that's when you drop to the REST API directly
-(→ `rest-apis`), accepting the extra work.
+(→ `references/rest-apis.md`), accepting the extra work.
 
 ## Auth: same model as the APIs — user-owned, not agent-owned
 
 The MCP servers use the **same auth model as the REST APIs**: **user credentials, acting on the
 user's own data.** The agent operates *as the user*, on data the user owns — it is **not** an
 agent-owned or service-owned store. Everything in the `auth` skill applies (user OAuth, least
-scope, consent). → `auth`. The ownership model from `rest-apis` holds too: this is the user's
+scope, consent). → `references/auth.md`. The ownership model from `rest-apis` holds too: this is the user's
 data, reached as the user.
 
 ## Universal Search — federated, not a local index
@@ -67,8 +66,18 @@ rather than building your own index over the user's Workspace.
 
 ## What composes from where
 
-- **Auth** (user OAuth, least scope, ownership) → `auth`.
-- **When the MCP subset isn't enough**, the full operation set is the REST API → `rest-apis`
+- **Auth** (user OAuth, least scope, ownership) → `references/auth.md`.
+- **When the MCP subset isn't enough**, the full operation set is the REST API → `references/rest-apis.md`
   (and its per-API index).
 - General MCP/agent-building mechanics (how MCP works, connecting a server to your agent) are
   Model Context Protocol basics, not Workspace-specific — this skill covers the Workspace side.
+
+---
+
+## Bundled skills (this package is self-contained)
+
+This package vendors the skills it builds on, so it installs standalone. When the
+text above refers to one of these skills by name, its content is bundled here:
+
+- **`rest-apis`** → `references/rest-apis.md` (details under `references/rest-apis/`)
+- **`auth`** → `references/auth.md` (details under `references/auth/`)
