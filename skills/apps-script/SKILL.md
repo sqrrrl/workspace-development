@@ -57,8 +57,10 @@ Two related things are *not*:
 
 - **Distributable Workspace add-ons** → the `workspace-add-ons` skill. Anything you'd publish
   to the Marketplace lives there.
-- **Legacy editor add-ons** (Apps-Script-based, distinct from Workspace add-ons) → a future
-  separate skill. Out of scope for now; don't build one from this skill.
+- **Editor add-ons** (Apps-Script-based, distinct from Workspace add-ons) → the
+  `editor-add-ons` skill. It's the *when/why* (maintenance mode; use it for editor context,
+  menus, or custom functions); this skill is the *how* (the `Ui` service, `HtmlService`, custom
+  functions it builds on).
 
 ## The auth win
 
