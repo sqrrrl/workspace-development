@@ -71,8 +71,19 @@ upload, which correctly handles large files, interruptions, and chunking, is rea
 reproduce by hand). Learn the model here so you understand what the library is doing and can
 drop to raw HTTP when you must; reach for the library by default.
 
-Libraries: `developers.google.com/api-client-library`. Per-API guides sometimes add helpers
-(e.g. Drive uploads: `developers.google.com/drive/api/guides/manage-uploads`).
+**There are two generations — pick by API:**
+
+- **New generation — `github.com/googleapis/google-cloud-<lang>`** (python, nodejs, java, go,
+  dotnet, …). Purpose-built, per-API packages under an **`apps`** namespace (e.g.
+  `google-apps-chat`, `google-apps-meet`). **Currently only Chat, Meet, and the Events API**
+  (plus supporting/auth packages) live here.
+- **Established libraries — the classic per-language Google API clients** (`google-api-python-
+  client`, the Node `googleapis` package, etc.). Still current and correct for **most Workspace
+  APIs** (Drive, Gmail, Calendar, Sheets, Docs, …).
+
+So: Chat/Meet/Events → the new `google-cloud-<lang>` package; everything else → the established
+client. OAuth/auth libraries are also increasingly colocated in the `google-cloud-<lang>`
+repos. Enumerated links per language in `references/apis-index.md`.
 
 ## Before any call: enable the API, then authenticate
 
@@ -211,7 +222,7 @@ over this skill on method/field details.
 | **Discovery** (machine schema for every API) | `developers.google.com/discovery/v1/getting_started` |
 | Getting started / project setup | `developers.google.com/workspace/guides/get-started` |
 | A specific API's reference / quota page | `references/apis-index.md` (curated links per API) |
-| Client libraries | `developers.google.com/api-client-library` |
+| Client libraries (both generations, per language) | `references/apis-index.md` |
 | Per-API performance guide (`fields`, gzip, batch) | e.g. `developers.google.com/drive/api/guides/performance` |
 | Auth | → the **auth skill** |
 

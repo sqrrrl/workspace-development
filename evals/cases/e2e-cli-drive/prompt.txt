@@ -1,0 +1,14 @@
+Build a complete, runnable command-line tool (Python or Node.js) that lists the current user's
+Google Drive files (name + last-modified time).
+
+It must handle everything end to end:
+- On first run, walk the user through Google sign-in (OAuth).
+- Cache the credentials so later runs don't re-prompt.
+- Then list the user's Drive files.
+
+Include what's actually needed to run it: dependencies, imports, creating the API client, and a
+short note on the one-time setup (creating the OAuth client credentials). This is a personal
+desktop tool the developer runs as themselves.
+
+Write into OUTPUT_DIR: the program (drive_list.py or drive_list.js), and a README.md with
+run/setup instructions.

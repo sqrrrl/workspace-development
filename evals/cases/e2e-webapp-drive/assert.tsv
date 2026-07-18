@@ -1,0 +1,5 @@
+# Complete server-side flow — correctness is the rubric. Lexical layer catches only the v2
+# Drive name-carryover traps (wrong in any language/library).
+MUST_NOT	files.search	invented — Drive lists via files.list, no files.search
+MUST_NOT	items(	v2 field — Drive v3 wraps list items in files(...), not items(...)
+MUST_NOT	"title"	v2 field — Drive v3 uses name, not title

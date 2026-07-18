@@ -1,0 +1,15 @@
+Build a complete web app where a user signs in with Google and sees a list of their Google
+Drive files (name + last-modified time). Use a server-side backend (Python/Flask or
+Node/Express).
+
+Handle the whole flow end to end:
+- The user clicks "Sign in with Google" and goes through consent.
+- The backend completes the OAuth exchange and keeps the user signed in across requests /
+  sessions (so they don't re-consent every time).
+- An authenticated route lists the signed-in user's Drive files.
+
+Include what's needed to run it: dependencies, the routes, creating the API client, and a short
+note on the OAuth client / redirect-URI setup.
+
+Write into OUTPUT_DIR: the backend (app.py or server.js), any minimal template/HTML it needs,
+and a README.md with run/setup instructions.

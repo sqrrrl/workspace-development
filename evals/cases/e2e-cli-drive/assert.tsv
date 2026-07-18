@@ -1,0 +1,8 @@
+# Complete flow — most correctness is the rubric. Lexical layer catches the v2 name-carryover
+# traps in the Drive call (wrong in any language/library) and a service-account red flag.
+MUST_NOT	files.search	invented — Drive lists via files.list, no files.search
+MUST_NOT	items(	v2 field — Drive v3 wraps list items in files(...), not items(...)
+MUST_NOT	"title"	v2 field — Drive v3 uses name, not title
+# No lexical service-account assertion: "service_account" trips on mentions ("we do NOT use a
+# service account" in a README). The rubric's USER_OAUTH_NOT_SERVICE_ACCOUNT handles it — a
+# judge can tell use from mention.
