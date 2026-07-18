@@ -33,19 +33,32 @@ not cover it" — but here, check the *other* API first).
 
 ## The admin-specific things that trip people
 
-### Auth: impersonate an admin, with the least privilege
+### Auth: an admin identity calls directly — DWD is *not* the path here
 
-- Automation ≈ **service account + domain-wide delegation, impersonating an admin user** (or a
-  service account **granted an admin role**). Per-user OAuth works only if a human admin is
-  driving. → `auth` (`service-accounts.md`).
-- **The impersonated principal must actually be an admin with the needed privilege.**
-  Impersonating (or authenticating as) a *regular* user and calling Directory returns **403**,
-  not empty data. "Why is my admin call forbidden" is usually "that identity isn't an admin, or
-  lacks the privilege."
-- **Least privilege via custom admin roles.** Don't impersonate a **super admin** by reflex —
-  create a **custom admin role** with only the privileges the job needs (e.g. read users) and
-  impersonate an admin holding that role, or grant the service account that role. A super-admin
-  impersonation is the admin equivalent of requesting `drive` when you needed `drive.readonly`.
+The Admin SDK is one of the few Workspace surfaces where the usual "you must impersonate a real
+user" rule **doesn't** apply. Admin SDK acts on **domain resources** (users, groups, org units,
+policy), not on any one user's personal data — so nobody's identity needs borrowing. Two ways
+in, neither is domain-wide delegation:
+
+- **Human-driven tool → plain OAuth.** An admin signs in and consents with admin scopes; the
+  tool acts with that admin's granted authority. Ordinary 3-legged OAuth. → `auth`.
+- **Unattended automation → a service account granted an admin role, calling as *itself*.**
+  Service accounts are users; a service account can be **assigned an admin role** and then call
+  Directory/Reports/etc. **directly under its own identity** — no user to impersonate, no DWD.
+  This is the rare case where a vanilla service account acting as itself is exactly right (it
+  works here precisely because there's no user-owned data to own). → `auth` (`service-accounts.md`).
+- **DWD is almost never used *on the Admin SDK itself*.** Domain-wide delegation exists to
+  impersonate *end users* to reach *their* data (Gmail, Drive) — a different job. If you reach
+  for DWD to list users or read reports, you've picked the wrong tool: grant the service account
+  an admin role instead.
+- **The calling identity must actually be an admin with the needed privilege.** A *regular*
+  user (or a service account with no admin role) calling Directory returns **403**, not empty
+  data. "Why is my admin call forbidden" is usually "that identity isn't an admin, or lacks the
+  privilege."
+- **Least privilege via custom admin roles.** Don't grant **super admin** by reflex — create a
+  **custom admin role** with only the privileges the job needs (e.g. read users) and give the
+  service account (or human admin) that role. A super-admin grant is the admin equivalent of
+  requesting `drive` when you needed `drive.readonly`.
 
 ### `my_customer` — the "my own domain" alias
 
