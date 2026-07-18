@@ -1,7 +1,8 @@
-# Public docs: issues found while building the add-ons skill
+# Public docs: issues found while building the skills
 
-Fallout from writing `skills/workspace-add-ons/` and testing it against unaided models (see
-`evals/`). Ordered by strength of evidence, not by effort to fix.
+Fallout from writing the skills and testing them against unaided models (see `evals/`). Started
+with `workspace-add-ons`; now spans other surfaces too (auth, rest). Ordered by strength of
+evidence, not by effort to fix.
 
 The eval runs are the useful part: where a *control* (a capable model with no skill, no web
 access) gets something wrong, that's a signal the knowledge isn't reachable from the docs as
@@ -138,6 +139,23 @@ multi-route service must validate against the live request URL or every route bu
 back. A control validated `aud` against the OAuth **client ID** — a different token's audience
 entirely — producing a service that is both broken and, if it worked, insecure.
 *Fix:* one comment in the sample.
+
+---
+
+## E. Auth / OAuth
+
+**14. The Flask OAuth quickstart leaks the client secret and refresh token to the browser.**
+Google's own Python/Flask OAuth sample stores the whole credential dict in the framework
+session — `flask.session['credentials'] = {token, refresh_token, client_secret, …}`. **Flask's
+default session is a signed but *not encrypted* cookie**, so those values are base64-readable in
+the browser: the sample ships the **client secret and the long-lived refresh token to the
+client.**
+*Evidence:* an unaided model *and* a skill-guided model (before the skill was fixed) both
+reproduced exactly this — because the official sample teaches it. A generic "store tokens
+securely" doesn't dislodge it.
+*Fix:* the sample should store credentials **server-side** (DB/cache keyed by a session id) and
+keep only the id in the cookie — or at minimum call out loudly that the default cookie session
+is client-readable and must not hold the secret/refresh token.
 
 ---
 

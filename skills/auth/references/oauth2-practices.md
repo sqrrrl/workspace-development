@@ -43,6 +43,16 @@ Docs: `identity/protocols/oauth2/web-server`, `.../native-app`.
   credential — treat it as a secret.
 - **Store tokens encrypted at rest, per user.** Never in source, never in logs, never in the
   client for a confidential app.
+- **Never put the credentials in the session cookie / client-side storage.** A very common
+  footgun on the web: dumping the whole credential dict —
+  `session['credentials'] = {token, refresh_token, client_secret, …}` — into the framework
+  session. **Flask's default session (and similar) is a *signed but not encrypted* cookie**,
+  so its contents are base64-readable in the browser: you've just shipped the **client secret
+  and the long-lived refresh token to the client.** Google's own Flask OAuth quickstart shows
+  this pattern — don't copy it. Instead: keep only a **session id** in the cookie, and store
+  the credentials **server-side** (DB / cache / encrypted store) keyed by that id. If your
+  session store genuinely is server-side and encrypted, it's fine — the failure is
+  credentials landing in a client-visible cookie.
 - Implement **refresh** (exchange the refresh token for new access tokens) and handle
   **revocation** — a user can revoke at any time; expect `invalid_grant` and re-prompt.
 - Request a refresh token deliberately (offline access) only when you genuinely need

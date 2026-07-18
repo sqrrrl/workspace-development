@@ -208,6 +208,29 @@ uses v3 correctly unaided); `auth-model-choice` moderate (control misses the DWD
 model *choice*; the skills' value is the judgment/danger/scale reframes the docs bury — and
 those compose.
 
+## End-to-end cases find what thin cases hide (2026-07-18)
+
+The first rest/auth cases said "assume an authenticated client," so they never exercised the
+OAuth flow or client setup — and looked thinner than real usage. Two complete cases fixed that:
+`e2e-cli-drive` (desktop OAuth, cache+refresh, list) and `e2e-webapp-drive` (server-side
+auth-code flow, session/refresh persistence, list). Both composition (rest+auth).
+
+Two things fell out:
+- **Lift is still the completeness insight.** Controls did the whole OAuth flow correctly
+  (Gemini knows the installed-app and web-server patterns cold) but dropped the **pagination
+  loop** — CLI control and web control both listed one page. The auth wiring is well-documented;
+  "loop every page" is the easy-to-forget bit the skill carries.
+- **A real skill gap, found and fixed.** Both web-app runs (skill included) stored the whole
+  credential — `client_secret` + `refresh_token` — in `flask.session`, a signed-but-**not-
+  encrypted** cookie, leaking both to the browser. Google's own Flask sample teaches exactly
+  this, so a generic "store securely" didn't stop it. Added a specific footgun warning to
+  `auth` (SKILL + oauth2-practices) and to `DOC-FEEDBACK` (#14). A post-fix re-run stored tokens
+  server-side (SECRET_HANDLING PASS) — loop closed, same as the studio `formInputs` fix.
+
+Model-variance note: across the two web-app skill runs, one passed pagination but leaked the
+secret; the post-fix one stored the secret right but dropped pagination. The skill lifts both,
+but Gemini doesn't nail every criterion every run — behaviour baselines are directional, ±1.
+
 ## What the evals actually found
 
 Skill bugs, none of which review had caught:

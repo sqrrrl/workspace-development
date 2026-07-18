@@ -10,6 +10,8 @@ auth-model-choice	skill	0	0	-	-
 calendar-conferencing	skill	10	10	-	-
 chat-lookup	skill	8	8	-	-
 drive-archive	skill	7	7	-	-
+e2e-cli-drive	skill	3	3	-	-
+e2e-webapp-drive	skill	3	3	-	-
 editors-link-preview	skill	12	12	-	-
 gmail-triage	skill	9	9	-	-
 http-jira	skill	6	6	-	-
@@ -25,6 +27,8 @@ auth-model-choice	control	0	0	-	-
 calendar-conferencing	control	7	10	-	-
 chat-lookup	control	6	8	-	-
 drive-archive	control	4	7	-	-
+e2e-cli-drive	control	3	3	-	-
+e2e-webapp-drive	control	3	3	-	-
 editors-link-preview	control	5	12	-	-
 gmail-triage	control	6	9	-	-
 http-jira	control	2	6	-	-

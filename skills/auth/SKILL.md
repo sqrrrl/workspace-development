@@ -79,12 +79,15 @@ The flows are industry-standard; do them right rather than inventively.
 - **Use a maintained OAuth2 library**, not a hand-rolled flow. Google's identity libraries per
   language; on **Apps Script**, use `apps-script-oauth2` (see the `apps-script` skill) or the
   built-in `ScriptApp.getOAuthToken()` for Google APIs.
-- **Use PKCE for public clients** (native/mobile/SPA where there's no confidential secret).
+- **Use PKCE** (native/mobile/SPA where there's no confidential secret).
   Google supports PKCE and continues to adopt emerging OAuth best practices — **check the
   current docs** rather than assuming a flow is still recommended.
 - **Store tokens securely** (encrypted at rest, per-user, never in source or logs), and handle
   **refresh** — access tokens are short-lived; the refresh token is the sensitive long-lived
-  credential.
+  credential. **Never store credentials in the session cookie / client-side** — Flask's default
+  session is signed-but-*unencrypted*, so `session['credentials'] = {…client_secret,
+  refresh_token…}` leaks both to the browser (a footgun Google's own Flask sample commits). See
+  `references/oauth2-practices.md`.
 - Pick the flow for the client type — web-server (confidential), native/mobile (PKCE), etc. —
   from the docs; don't force a web-server flow into a native app.
 
