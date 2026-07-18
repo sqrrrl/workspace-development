@@ -69,8 +69,11 @@ EOF
 
 printf '# case=%s output=%s label=%s judge=%s\n' "$CASE" "$OUT" "$LABEL" "$MODEL"
 
+# stdin from /dev/null: `agy --print` reads stdin to EOF even with the prompt as an argument,
+# so an inherited open stdin (background job / socket) blocks it forever and RAW comes back
+# empty. Immediate EOF lets it run. (Same fix as harnesses/agy.sh.)
 RAW="$(cd "$OUT" && timeout 600 agy --print "$PROMPT" --model "$MODEL" \
-        --add-dir "$REFERENCE" --dangerously-skip-permissions 2>/dev/null)"
+        --add-dir "$REFERENCE" --dangerously-skip-permissions </dev/null 2>/dev/null)"
 
 # Keep only well-formed verdict lines.
 VERDICTS="$(printf '%s\n' "$RAW" | grep -E '^(PASS|FAIL|UNCLEAR)'$'\t' || true)"

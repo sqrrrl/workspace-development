@@ -14,4 +14,7 @@ while IFS= read -r d; do [ -n "$d" ] && args+=(--add-dir "$d"); done <<< "${EVAL
 args+=(--add-dir "$EVAL_OUTDIR")
 
 cd "$EVAL_WORKDIR"
-exec timeout "${EVAL_TIMEOUT:-900}" agy "${args[@]}"
+# stdin MUST be /dev/null: `agy --print` reads stdin to EOF even with the prompt passed as an
+# argument, so an inherited open stdin (e.g. a socket in a background job) blocks it forever —
+# it produces zero output and hits the timeout. Redirecting to /dev/null gives an immediate EOF.
+exec timeout "${EVAL_TIMEOUT:-900}" agy "${args[@]}" </dev/null
