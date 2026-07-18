@@ -2,6 +2,11 @@
 
 Grouped because they share the file-scope permission model.
 
+This file covers the **add-on** ways into Drive/Editors (contextual triggers, file-scope
+requests, link previews). For wiring an **external** app into Drive's UI — the "Open with" /
+"New" menus and the file **Picker** widget — see the **`drive-integrations`** skill; it shares
+the same `drive.file` model.
+
 Drive: `developers.google.com/workspace/add-ons/drive`
 Link previews: `developers.google.com/workspace/add-ons/guides/preview-links-smart-chips`
 Insert resources from @ menu: `developers.google.com/workspace/add-ons/guides/create-insert-resource-smart-chip`
