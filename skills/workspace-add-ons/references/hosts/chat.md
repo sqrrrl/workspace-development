@@ -2,6 +2,11 @@
 
 Docs: `developers.google.com/workspace/chat`
 
+This file covers Chat **within the add-on model** — the cards, events, dialogs, and in-place
+updates. For the surrounding Chat-app picture — the reactive-vs-proactive split, the Chat REST
+API for posting/space management, app-vs-user auth, and the legacy→add-on deprecation — see the
+**`chat-apps`** skill, which composes this file with `rest-apis` and `auth`.
+
 ## Chat is configured differently
 
 The manifest's `chat` block is nearly empty. **Interactive features are configured in the
