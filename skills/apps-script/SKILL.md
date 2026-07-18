@@ -35,11 +35,18 @@ effortlessly — `range.setBackgroundColors()`, `sheet.getDataAsObjects()`,
 | **Small automations on built-in triggers** (time, form-submit, edit) | **Anything latency-sensitive or high-throughput** |
 | **Internal/personal Workspace glue** — the auth win makes this trivial | Anything a general platform does better |
 
-**Steer users away from the wrong fits.** Customer-facing, high-volume, or latency-sensitive
-work is probably the wrong choice — say so; quotas and execution limits are tight and not built
-for production scale. **Web apps specifically: usually don't.** Apps Script can serve an HTML
-web app but is a poor host — it can't serve CSS, client JS, or image assets directly (inline or
-host externally). Cover it only when the user has a real constraint forcing it.
+**Steer users away from the wrong fits — and lead with it.** If the request is customer-facing,
+high-volume, or latency-sensitive, the honest first answer is "Apps Script is the wrong tool for
+this," *before* any implementation — quotas and execution limits are tight and not built for
+production scale. Don't build the thing anyway and present it as if it meets the brief; say so up
+front. **Web apps specifically: usually don't.** Apps Script can serve an HTML web app but is a
+poor host — it can't serve CSS, client JS, or image assets directly (inline or host externally).
+Cover it only when the user has a real constraint forcing it.
+
+**Custom functions must be pure.** Called from a cell (`=MYFUNC(A1)`), they take values and
+return values — **no `SpreadsheetApp`/service writes, no auth, no side effects.** Calling a write
+or an authenticated service from a custom function's execution path is an error. →
+`references/custom-functions.md`.
 
 **UI is in scope here; two neighbours aren't.** Custom menus, dialogs, and sidebars in a bound
 script (`Ui` service, `HtmlService`) → this skill (`references/ui.md`). But **distributable
