@@ -1,6 +1,7 @@
 ---
 name: events-notifications
 description: Get notified when Google Workspace data changes — the Workspace Events API (Pub/Sub), legacy per-API watch/push (Gmail Pub/Sub, Drive/Calendar webhooks), and polling fallback. Use when building change notifications, a webhook receiver for Workspace, or sync. Triggers on "watch", "push notifications", "Workspace Events API", "Gmail watch", "Drive changes", "webhook from Google", "notify when a file changes".
+requires: [rest-apis, auth]
 ---
 
 # Change notifications for Google Workspace

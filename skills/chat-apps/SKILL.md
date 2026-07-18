@@ -1,6 +1,7 @@
 ---
 name: chat-apps
 description: Build Google Chat apps — interactive apps in Chat spaces (slash commands, cards, dialogs, message posting, space/membership management). Use when building a Chat bot/app, responding to Chat events, or posting to Chat spaces via the API. Triggers on "Google Chat app", "Chat bot", "slash command", "Chat API", "post to a space", "chat webhook", "spaces.messages".
+requires: [workspace-add-ons, auth, rest-apis]
 ---
 
 # Google Chat apps
@@ -15,7 +16,7 @@ opens dialogs, and manages what happens in spaces.
 A modern interactive Chat app is a **Google Workspace add-on that extends Chat.** That's the
 model this skill set already documents:
 
-- **→ `workspace-add-ons`, and its `references/hosts/chat.md`** for the actual build: how Chat
+- **→ `workspace-add-ons` (`hosts/chat.md`)** for the actual build: how Chat
   configuration is external (Cloud console, not the manifest — `addOns.chat` is empty), the
   event/interaction payloads, cards, dialogs, `modifyOperations` for in-place updates, and the
   `chatDataAction` message actions.
@@ -37,7 +38,7 @@ Chat apps do two different things, and they use different surfaces:
 
 | Mode | What | Surface |
 |---|---|---|
-| **Reactive** | respond to an interaction — a message, a card click, a slash command, being added to a space | the **add-on event/interaction model** → `workspace-add-ons` chat.md |
+| **Reactive** | respond to an interaction — a message, a card click, a slash command, being added to a space | the **add-on event/interaction model** → `workspace-add-ons` (`hosts/chat.md`) |
 | **Proactive** | act on the app's own initiative — post a message to a space, create a space, add/remove members, update a message later | the **Chat REST API** (`spaces.messages`, `spaces`, `spaces.members`) → `rest-apis` for the mechanics |
 
 Responding to a user's slash command is reactive. Sending a nightly digest into a space, or
@@ -78,4 +79,4 @@ proactive, and pick app vs. user auth.
 | Create a message (proactive) | `developers.google.com/workspace/chat/api/guides/v1/messages/create` |
 | Auth (app vs user) | `developers.google.com/workspace/chat/authenticate-authorize` |
 | Migrate / convert legacy app | `developers.google.com/workspace/chat/migrate-apps` |
-| Building the add-on (cards, events, dialogs) | → `workspace-add-ons` / `hosts/chat.md` |
+| Building the add-on (cards, events, dialogs) | → `workspace-add-ons` (`hosts/chat.md`) |

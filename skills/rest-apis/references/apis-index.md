@@ -53,7 +53,8 @@ the established client.**
 ## Notes
 
 - **Admin SDK** (Directory, Reports, and the rest) has its own skill — it's REST-shaped, so it
-  builds on this one but the identity/policy/reporting domain is distinct. → `admin-sdk`.
+  builds on this one but the identity/policy/reporting domain is distinct (the `admin-sdk`
+  skill covers it).
 - URL prefixes are mid-migration: newer APIs (Chat, Meet, Forms) live under `workspace/…`,
   older ones (Drive, Gmail, Calendar) at the top level. If a link 404s, search the API name —
   the page moved, the API didn't.

@@ -1,6 +1,7 @@
 ---
 name: drive-integrations
 description: Integrate your app with the Google Drive UI — the "Open with" / "New" menus (register your app to handle files) and the file Picker widget (let users pick Drive files from your app). Use when connecting a web app to Drive's UI, handling files opened from Drive, or embedding a Drive file picker. Triggers on "Drive open with", "Drive New menu", "Drive Picker", "drive-picker", "handle files from Drive", "file ID from Drive".
+requires: [workspace-add-ons, auth]
 ---
 
 # Google Drive UI integrations

@@ -1,6 +1,7 @@
 ---
 name: editor-add-ons
 description: Google Workspace Editor add-ons — the older Apps-Script/HtmlService add-ons that extend Docs, Sheets, Slides, and Forms with sidebars, dialogs, custom menus, and Sheets custom functions. Use when you specifically need editor context (cursor/selection), a custom menu, or Sheets custom functions in a distributable add-on. Triggers on "editor add-on", "Docs/Sheets/Slides add-on", "sidebar in Docs", "getCursor", "getSelection", "custom menu add-on".
+requires: [apps-script, workspace-add-ons]
 ---
 
 # Editor add-ons
@@ -50,9 +51,8 @@ Two things that make editor add-ons concretely different from Workspace add-ons:
   an editor add-on has no HTTP runtime option — it's Apps Script, full stop.
 
 The building blocks are all Apps Script, and the `apps-script` skill covers them: `HtmlService`
-sidebars/dialogs and the `Ui` service (`ui.md`), custom functions (`custom-functions.md`), and
-the editor services (`DocumentApp` et al.) for context. This skill is the *when/why*; the
-*how* is Apps Script.
+sidebars/dialogs and the `Ui` service, custom functions, and the editor services
+(`DocumentApp` et al.) for context. This skill is the *when/why*; the *how* is Apps Script.
 
 ## Otherwise: mature and low-surprise
 

@@ -1,6 +1,7 @@
 ---
 name: rest-apis
 description: Call the Google Workspace REST APIs (Drive, Gmail, Calendar, Sheets, Docs, Slides, People, Tasks, …) from any backend. Use when integrating a server/service with Google APIs over HTTP — auth, pagination, partial response, batching, error handling, quotas. Language-agnostic. Triggers on "Google API", "Drive API", "Gmail API", "googleapis", "nextPageToken", "fields parameter", "discovery document", service-account or OAuth integration.
+requires: [auth]
 ---
 
 # Google Workspace REST APIs

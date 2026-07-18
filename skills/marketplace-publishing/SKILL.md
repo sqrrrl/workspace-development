@@ -1,6 +1,7 @@
 ---
 name: marketplace-publishing
 description: Publishing and shipping Google Workspace apps/add-ons — internal vs public distribution, OAuth app verification, CASA security assessment, and Google Workspace Marketplace listing review. Use to guide a developer through what publishing entails, prepare for the reviews, and set expectations. Triggers on "publish add-on", "Marketplace listing", "OAuth verification", "CASA", "app review", "unverified app", "ship to the public".
+requires: [auth]
 ---
 
 # Publishing to the Google Workspace Marketplace
@@ -52,7 +53,7 @@ You can't pass the reviews, but you can materially reduce and de-risk them:
 - **Have the paperwork ready** — a genuine **privacy policy** and **terms of service**, correct
   branding, verified domain. These block verification if missing.
 - **Meet CASA by building securely from the start** — secure per-user token storage (not in
-  client-side cookies — a real, common finding; see `auth` `oauth2-practices.md`), no leaked
+  client-side cookies — a real, common finding; see → `auth` (`oauth2-practices.md`)), no leaked
   secrets, sound OAuth. → `auth`.
 - **Earn the listing review** — make the Workspace integration substantive and describe it
   honestly; thin wrappers and mismatched copy get bounced.

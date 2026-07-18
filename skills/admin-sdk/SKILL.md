@@ -1,6 +1,7 @@
 ---
 name: admin-sdk
 description: Google Workspace Admin SDK and admin/identity APIs — Directory (users, groups, OUs, roles, devices), Reports (audit & usage), and related admin/policy surfaces. Use when programmatically managing a Workspace domain's users/groups/policy or pulling audit/usage reports. Triggers on "Admin SDK", "Directory API", "Reports API", "manage users/groups", "audit logs", "provision users", "my_customer".
+requires: [auth]
 ---
 
 # Admin SDK & admin/identity APIs
@@ -14,9 +15,10 @@ domain administration and IT/security tooling — distinct from the end-user dat
 - **It's a REST API — everything general is in `rest-apis`.** Pagination, `fields` masks,
   error/reason handling, quotas, discovery, client libraries: all identical here. Don't
   re-learn them; this skill only adds the admin-specific parts.
-- **Its auth is the DWD case from `auth`.** Admin operations require an *admin* identity, which
-  almost always means a **service account impersonating an admin via domain-wide delegation**.
-  That's the "nuclear option" from the auth skill — read it; the cautions apply in full here.
+- **Its auth is the *service-account-as-collaborator* case from `auth`, not DWD.** Admin
+  operations require an *admin* identity — which, for unattended automation, means a **service
+  account granted an admin role, calling as itself** (not domain-wide delegation). See the auth
+  section below; DWD is the wrong tool here.
 
 ## What's in the suite
 
@@ -85,8 +87,7 @@ about being "the admin API" changes those mechanics.
 |---|---|
 | Admin SDK overview | `developers.google.com/admin-sdk` |
 | Directory reference | `developers.google.com/admin-sdk/directory/reference/rest` |
-| Domain-wide delegation setup | `developers.google.com/admin-sdk/directory/v1/guides/delegation` |
-| Roles / custom admin roles | `developers.google.com/admin-sdk/directory/v1/guides/manage-roles` |
+| Roles / custom admin roles (grant a role to the SA) | `developers.google.com/admin-sdk/directory/v1/guides/manage-roles` |
 | Reports | `developers.google.com/admin-sdk/reports` |
 | Cloud Identity reference | `cloud.google.com/identity/docs/reference/rest` |
 | **REST mechanics** (pagination, fields, errors, quotas, libs) | → the `rest-apis` skill |

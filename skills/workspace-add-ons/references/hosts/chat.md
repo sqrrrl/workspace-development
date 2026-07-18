@@ -70,7 +70,7 @@ Two mechanisms, for two different jobs:
   the content rather than mutating part of it.
 
 `modifyOperations` is not Chat-only: **Workspace Studio config cards use it too**, and there
-it's the *only* update path, since Studio has no card navigation. See `studio.md`.
+it's the *only* update path, since Studio has no card navigation. See `references/hosts/studio.md`.
 
 **Dialogs** — Chat-only. A two-step modal flow:
 

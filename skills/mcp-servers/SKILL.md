@@ -1,6 +1,7 @@
 ---
 name: mcp-servers
 description: Google Workspace MCP servers — pre-built Model Context Protocol servers that give an AI agent access to Gmail, Calendar, Drive, Docs, Sheets, Slides, People, Chat, and a Universal Search across Workspace. Use when building an agent that needs Workspace access, rather than wrapping the REST APIs as custom tools. Triggers on "Workspace MCP", "MCP server", "agent access to Drive/Gmail", "universal search", "give my agent Google Workspace".
+requires: [rest-apis, auth]
 ---
 
 # Google Workspace MCP servers
