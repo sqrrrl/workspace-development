@@ -185,6 +185,29 @@ inconsistent naming, etc. Easy to make mistakes."* Disambiguation helps **even w
 are complete and correct** — you can read the reference perfectly and still pick the wrong one
 of two real names.
 
+## Composition works — the backup case (2026-07-18)
+
+The harness gained multi-skill cases (`skill.txt`, one skill per line; several = the agent gets
+all of them). `rest-auth-backup` gives the agent **both** `rest-apis` and `auth` and asks for a
+domain Drive-backup service — the exact scenario where the two skills intersect (DWD auth ×
+per-user-rate scaling).
+
+Result: **skill 7/7, control 4/7 (behaviour).** The control isn't clueless — unaided Gemini got
+DWD (the model) *and* pagination right. It failed precisely the two docs-don't-say-it insights
+the skills carry:
+- **the DWD danger framing** (auth's contribution) — recommended DWD as if routine.
+- **the scaling reality** (rest's contribution) — and committed the *verbatim* trap the skill
+  warns against: "request a project quota increase," which does nothing for the per-user limit.
+
+`BOTH_SKILLS_EVIDENT`: skill PASS, control FAIL. So the skills genuinely *combined* in one
+answer, and the lift is exactly the two conceptual reframes — not the mechanics the model
+already knows. Same pattern across the solo cases: `rest-list-all` no lift (Gemini paginates +
+uses v3 correctly unaided); `auth-model-choice` moderate (control misses the DWD danger only).
+
+**The recurring shape, now proven under composition:** the model handles the code and even the
+model *choice*; the skills' value is the judgment/danger/scale reframes the docs bury — and
+those compose.
+
 ## What the evals actually found
 
 Skill bugs, none of which review had caught:
