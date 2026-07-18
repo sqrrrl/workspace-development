@@ -61,6 +61,19 @@ So the design question is always "*which user* owns this, and how do I act as or
 them?" — not "how does my app own it?" If a design has the service account owning user-style
 data, it's built on a model Workspace no longer allows.
 
+## Prefer a client library over raw HTTP
+
+This skill is language-agnostic and teaches the wire-level model — but in real code, **use
+Google's official client library for your language** rather than hand-rolling HTTP. The
+libraries handle the tedious, easy-to-get-wrong parts *for* you: auth token refresh,
+pagination helpers, retry/backoff, and — notably — **robust media upload** (Drive's resumable
+upload, which correctly handles large files, interruptions, and chunking, is real work to
+reproduce by hand). Learn the model here so you understand what the library is doing and can
+drop to raw HTTP when you must; reach for the library by default.
+
+Libraries: `developers.google.com/api-client-library`. Per-API guides sometimes add helpers
+(e.g. Drive uploads: `developers.google.com/drive/api/guides/manage-uploads`).
+
 ## Before any call: enable the API, then authenticate
 
 Two setup steps people skip, and each fails in a confusing way:
@@ -197,7 +210,8 @@ over this skill on method/field details.
 | **API Explorer** (run a real call, see the real shape) | `developers.google.com/apis-explorer` |
 | **Discovery** (machine schema for every API) | `developers.google.com/discovery/v1/getting_started` |
 | Getting started / project setup | `developers.google.com/workspace/guides/get-started` |
-| A specific API's reference | `developers.google.com/<api>/api/reference/rest` (e.g. `drive`, `gmail`) |
+| A specific API's reference / quota page | `references/apis-index.md` (curated links per API) |
+| Client libraries | `developers.google.com/api-client-library` |
 | Per-API performance guide (`fields`, gzip, batch) | e.g. `developers.google.com/drive/api/guides/performance` |
 | Auth | → the **auth skill** |
 
@@ -210,3 +224,4 @@ over this skill on method/field details.
 | `references/errors-retries.md` | 403 reasons, retryable vs not, backoff + jitter |
 | `references/batching.md` | `batchUpdate` (alive) vs HTTP batch (dead); concurrency |
 | `references/quotas.md` | quota units, per-method cost, enable-the-API-first |
+| `references/apis-index.md` | per-API reference + quota/limits links (the routing table) |
