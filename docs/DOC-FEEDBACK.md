@@ -157,6 +157,15 @@ securely" doesn't dislodge it.
 keep only the id in the cookie — or at minimum call out loudly that the default cookie session
 is client-readable and must not hold the secret/refresh token.
 
+**15. Adding a scope to a live app: the safe-rollout pattern isn't spelled out.**
+The *behavior* is documented — a verified app requesting a scope it isn't approved for shows
+the "unverified app" warning. But the operational consequence isn't foregrounded: you can't add
+a scope to your code and ship, because it poisons consent for **all** users until approved. The
+safe pattern — **gate the new scope behind a feature flag so production requests exclude it
+until it's cleared, while dev/test can exercise it** — is folklore you learn by getting burned.
+*Fix:* on the verification / incremental-auth docs, state the rollout order explicitly (approve
+the scope before it appears in any production request) and the feature-flag pattern.
+
 ---
 
 ## Method note
