@@ -24,7 +24,7 @@ Drive UI integration **overlaps** with Workspace add-ons and is easy to confuse 
 **separate** configuration. It's **not deprecated**, but:
 
 - For **UI that lives inside Drive** (a sidebar, contextual panel on selected files) → a
-  **Workspace add-on** is usually the better tool. → `.md`.
+  **Workspace add-on** is usually the better tool — see the `workspace-add-ons` skill.
 - Drive UI integration is for **launching your own external app** from Drive's Open With/New
   menus, or **embedding a picker** in your app.
 - **Configure it in its own place** (Drive UI integration settings / Marketplace SDK — see
@@ -66,4 +66,4 @@ granting access to exactly what they pick.
 | Enable / configure the UI integration | `api/guides/enable-sdk` |
 | Picker overview / reference | `picker/guides/overview`, `picker/reference` |
 | Drive auth & scopes | `api/guides/about-auth` |
-| In-Drive sidebar/contextual UI instead | → `.md` |
+| In-Drive sidebar/contextual UI instead | the `workspace-add-ons` skill |

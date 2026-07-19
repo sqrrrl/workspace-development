@@ -9,7 +9,7 @@ Marketplace.
 
 **Editor add-ons are in maintenance mode — *not* deprecated**, but not where new investment
 goes. For a straightforward add-on, build a **Workspace add-on** instead: the current model,
-spans multiple hosts, runs on HTTP or Apps Script. → `.md`. **Default to a
+spans multiple hosts, runs on HTTP or Apps Script — see the `workspace-add-ons` skill. **Default to a
 Workspace add-on; choose an editor add-on only for the specific capabilities below.**
 
 ## When an editor add-on is still the right choice
@@ -54,4 +54,4 @@ Once you've decided to build one, it's well-trodden ground; lean on the samples.
 | Menus (`Ui`) / dialogs & sidebars (`HtmlService`) | `developers.google.com/apps-script/guides/menus`, `.../guides/dialogs` |
 | Editor context (cursor/selection) | `developers.google.com/apps-script/reference/document/document-app` |
 | The Apps Script platform | → `.md` |
-| The modern alternative | → `.md` |
+| The modern alternative | the `workspace-add-ons` skill |

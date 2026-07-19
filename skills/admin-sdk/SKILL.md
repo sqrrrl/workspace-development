@@ -1,6 +1,6 @@
 ---
 name: admin-sdk
-description: Google Workspace Admin SDK and admin/identity APIs — Directory (users, groups, OUs, roles, devices), Reports (audit & usage), and related admin/policy surfaces. Use when programmatically managing a Workspace domain's users/groups/policy or pulling audit/usage reports. Triggers on "Admin SDK", "Directory API", "Reports API", "manage users/groups", "audit logs", "provision users", "my_customer".
+description: Google Workspace Admin SDK and admin/identity APIs — Directory (users, groups, OUs, roles, devices), Reports (audit & usage), and related admin/policy surfaces. Use when programmatically managing a Workspace domain's users/groups/policy or pulling audit/usage reports. This is domain administration, not the end-user data APIs (Gmail/Drive/Calendar content → rest-apis). Triggers on "Admin SDK", "Directory API", "Reports API", "manage users/groups", "audit logs", "provision users", "my_customer".
 ---
 
 # Admin SDK & admin/identity APIs

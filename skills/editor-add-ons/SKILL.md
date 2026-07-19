@@ -1,6 +1,6 @@
 ---
 name: editor-add-ons
-description: Google Workspace Editor add-ons — the older Apps-Script/HtmlService add-ons that extend Docs, Sheets, Slides, and Forms with sidebars, dialogs, custom menus, and Sheets custom functions. Use when you specifically need editor context (cursor/selection), a custom menu, or Sheets custom functions in a distributable add-on. Triggers on "editor add-on", "Docs/Sheets/Slides add-on", "sidebar in Docs", "getCursor", "getSelection", "custom menu add-on".
+description: Google Workspace Editor add-ons — the older Apps-Script/HtmlService add-ons that extend Docs, Sheets, Slides, and Forms with sidebars, dialogs, custom menus, and Sheets custom functions. Use when you specifically need editor context (cursor/selection), a custom menu, or Sheets custom functions in a distributable add-on. Otherwise prefer workspace-add-ons (the modern default). Triggers on "editor add-on", "Docs/Sheets/Slides add-on", "sidebar in Docs", "getCursor", "getSelection", "custom menu add-on".
 ---
 
 # Editor add-ons
@@ -13,7 +13,7 @@ Marketplace.
 
 **Editor add-ons are in maintenance mode — *not* deprecated**, but not where new investment
 goes. For a straightforward add-on, build a **Workspace add-on** instead: the current model,
-spans multiple hosts, runs on HTTP or Apps Script. → `references/workspace-add-ons.md`. **Default to a
+spans multiple hosts, runs on HTTP or Apps Script — see the `workspace-add-ons` skill. **Default to a
 Workspace add-on; choose an editor add-on only for the specific capabilities below.**
 
 ## When an editor add-on is still the right choice
@@ -58,7 +58,7 @@ Once you've decided to build one, it's well-trodden ground; lean on the samples.
 | Menus (`Ui`) / dialogs & sidebars (`HtmlService`) | `developers.google.com/apps-script/guides/menus`, `.../guides/dialogs` |
 | Editor context (cursor/selection) | `developers.google.com/apps-script/reference/document/document-app` |
 | The Apps Script platform | → `references/apps-script.md` |
-| The modern alternative | → `references/workspace-add-ons.md` |
+| The modern alternative | the `workspace-add-ons` skill |
 
 ---
 
@@ -68,4 +68,3 @@ This package vendors the skills it builds on, so it installs standalone. When th
 text above refers to one of these skills by name, its content is bundled here:
 
 - **`apps-script`** → `references/apps-script.md` (details under `references/apps-script/`)
-- **`workspace-add-ons`** → `references/workspace-add-ons.md` (details under `references/workspace-add-ons/`)

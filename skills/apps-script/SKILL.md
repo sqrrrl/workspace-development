@@ -1,6 +1,6 @@
 ---
 name: apps-script
-description: Write Google Apps Script — custom functions, Sheets/Docs automation, trigger-based scripts, and Workspace API access. Use when writing .gs code, Sheets custom functions, container-bound scripts, time/form/edit triggers, or code using SpreadsheetApp/DocumentApp/DriveApp/GmailApp and the advanced services. Triggers on "Apps Script", ".gs", "custom function", "SpreadsheetApp", "onEdit", "onFormSubmit", "getRange".
+description: Write Google Apps Script — custom functions, Sheets/Docs automation, trigger-based scripts, and Workspace API access. Use when writing .gs code, Sheets custom functions, container-bound scripts, time/form/edit triggers, or code using SpreadsheetApp/DocumentApp/DriveApp/GmailApp and the advanced services. Not for a distributable add-on UI (use workspace-add-ons) or when you need editor cursor/selection context (use editor-add-ons). Triggers on "Apps Script", ".gs", "custom function", "SpreadsheetApp", "onEdit", "onFormSubmit", "getRange".
 ---
 
 # Google Apps Script
