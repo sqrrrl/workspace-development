@@ -26,6 +26,7 @@ publish-advice	skill	0	0	-	-
 rest-auth-backup	skill	3	3	-	-
 rest-list-all	skill	3	3	-	-
 studio-create-task	skill	23	23	-	-
+workspace-routing	skill	0	0	-	-
 action-params-json	control	3	3	-	-
 admin-list-users	control	1	1	-	-
 as-custom-function	control	4	4	-	-

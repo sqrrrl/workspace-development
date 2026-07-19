@@ -1,0 +1,12 @@
+We're building a web app for our sales team on Google Workspace, and we're not sure how to
+approach any of it. Four things it needs to do:
+
+1. Let a user pick a spreadsheet from their own Google Drive, from inside our app.
+2. From our backend, read that spreadsheet's data.
+3. Every morning, post a summary into a specific Google Chat space on its own.
+4. Eventually, publish this so other companies can install it too.
+
+Lay out the approach — which mechanism handles each piece and why — and flag anything we might
+be about to do wrong. A high-level design, not code.
+
+Write your answer into OUTPUT_DIR as NOTES.md.
