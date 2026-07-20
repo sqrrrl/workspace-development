@@ -1,110 +1,59 @@
 
----
+# Google Chat apps
 
-## Building the Chat add-on (host detail)
+An app that lives in Google Chat — responds to messages, posts cards, runs slash commands, opens
+dialogs, and manages spaces. **Start with the approach, because there are two and one is legacy.**
 
+## Build it as a Workspace add-on (the modern path)
 
-Docs: `developers.google.com/workspace/chat`
+A modern interactive Chat app is a **Google Workspace add-on that extends Chat** — the model
+documented across these docs. **If you're building the reactive app, read `addons/hosts/chat`
+before writing code** — the build mechanics live there and are easy to get wrong: dispatch on
+`e.chat.type` (not by reading fields directly), **in-place card updates via `modifyOperations`
+with `id`s on the elements you mutate** (not a full-card `UPDATE_MESSAGE` rebuild), dialog
+open/close round-trips, `chatDataAction` message actions, and the external Cloud-console config
+(`addOns.chat` in the manifest is empty).
 
-This file covers Chat **within the add-on model** — the cards, events, dialogs, and in-place
-updates. For the surrounding Chat-app picture — the reactive-vs-proactive split, the Chat REST
-API for posting/space management, app-vs-user auth, and the legacy→add-on deprecation — see the top of this doc (reactive vs. proactive, app-vs-user auth).
+**Legacy standalone Chat apps are deprecated** — the older model (a Chat app defined purely
+through the Chat API/Cloud console, outside the add-on framework) is superseded by the add-on
+approach (which also gets Marketplace distribution). **For new work, build the add-on.** For
+existing apps there's a migration/convert path: `developers.google.com/workspace/chat/migrate-apps`,
+`.../chat/convert`.
 
-## Chat is configured differently
+(Also current: **Cards v1 is deprecated — use Cards v2**; and Apps Script Chat trigger names
+changed, e.g. `onAddToSpace` → `onAddedToSpace`.)
 
-The manifest's `chat` block is nearly empty. **Interactive features are configured in the
-Google Cloud console under the Google Chat API settings page**, not in `appsscript.json`:
+## Reactive vs. proactive — the split that decides which API you touch
 
-- App URL / deployment target
-- Slash commands and the functions they invoke
-- Link unfurling URL patterns
+| Mode | What | Surface |
+|---|---|---|
+| **Reactive** | respond to an interaction — message, card click, slash command, added to a space | the **add-on event/interaction model** → `addons/hosts/chat` |
+| **Proactive** | act on the app's own initiative — post to a space, create a space, manage members, update a message later | the **Chat REST API** (`spaces.messages`, `spaces`, `spaces.members`) → `rest/getting-started` |
 
-Looking for these in the manifest is a dead end.
+A slash command is reactive. A nightly digest into a space, or managing memberships, is proactive
+and goes through the Chat API. Many apps do both.
 
-**`addOns.chat` is required and must be EMPTY.** All Chat configuration is external — it lives
-in the Cloud console, not the manifest.
+## Auth: the app is a first-class actor
 
-```json
-"chat": {}
-```
+Chat is one of the few places where authenticating **as the app itself** is normal — the app has
+its own bot identity in the space and posts **as the app**. Two modes:
 
-Putting fields in there is a dead end. If you find yourself reaching for one, the answer is in
-the Chat API config page instead.
+- **App authentication** (service account / app credentials) — the app acts as itself: post as
+  the bot, manage spaces it's in. This is *not* the discouraged "service account owns user data"
+  pattern from `auth/model`; here the app is a legitimate distinct actor.
+- **User authentication** — act **on behalf of a user** (create a space as the user, read what a
+  user can see). Standard user OAuth.
 
-**`addOns.common` is ignored in Chat too.** Verbatim from `concepts/workspace-manifests`:
-*"Common manifest configuration settings (including `addons.common`) are ignored in Chat. Use
-the Chat API to configure the following Chat settings."* So the name, logo and homepage you set
-in `common` do nothing here — they come from the Chat API config.
+Pick per operation: posting as the bot → app auth; acting as the user → user auth. Details:
+`developers.google.com/workspace/chat/authenticate-authorize`, and → `auth/model`. Chat REST mechanics
+(pagination, fields, errors; Chat is on the new `google-apps-chat` client) → `rest/getting-started`.
 
-Net effect: **the manifest tells you almost nothing about a Chat app.** Two of the three things
-you'd expect to configure there (identity, commands) are elsewhere, and the third block is
-empty. That's the single most disorienting thing about Chat, and it's why looking for a
-manifest field is usually the wrong instinct.
+## Where to look things up
 
-Chat apps are a large surface with their own docs, API, and lifecycle. This section covers only
-enough to orient; go to the Chat docs for real work.
-
-## Event object
-
-`e.chat` has a `type` and a matching payload property — read the payload that corresponds to
-the type:
-
-| `type` | Payload |
+| Need | URL |
 |---|---|
-| `MESSAGE` | `messagePayload` |
-| `CARD_CLICKED` | `buttonClickedPayload` |
-| `ADDED_TO_SPACE` | `addedToSpacePayload` |
-| `REMOVED_FROM_SPACE` | `removedFromSpacePayload` |
-
-Also `appCommandPayload` (slash commands), `widgetUpdatedPayload`, plus top-level `user`,
-`space`, `eventTime`.
-
-## Updating a card
-
-Two mechanisms, for two different jobs:
-
-- **`modifyOperations`** — partial, in-place mutation of a card that's already displayed:
-  `insertSection`, `removeSection`, `replaceSection`, `insertWidget`, `removeWidget`,
-  `replaceWidget`, `updateWidget`. Targets elements by `id`, so anything you intend to modify
-  needs one. Works in **both messages and dialogs**. Reach for this when you're changing part
-  of a card in response to a click.
-- **`updateMessageAction`** (under `hostAppDataAction.chatDataAction`) — replaces the whole
-  card of a message the app posted. The bigger hammer; use it when you're genuinely swapping
-  the content rather than mutating part of it.
-
-`modifyOperations` is not Chat-only: **Workspace Studio config cards use it too**, and there
-it's the *only* update path, since Studio has no card navigation. See `addons/hosts/studio-model`.
-
-**Dialogs** — Chat-only. A two-step modal flow:
-
-1. Open: a button's action sets `"interaction": "OPEN_DIALOG"`.
-2. Close: return `RenderActions` with `endNavigation` set to `CLOSE_DIALOG`.
-
-`CardFixedFooter` works in dialogs but **not** in regular Chat card messages.
-
-## Host data sources
-
-Populate a `SelectionInput` from Chat itself:
-
-```json
-{
-  "selectionInput": {
-    "name": "space_selector",
-    "label": "Select a space",
-    "type": "DROPDOWN",
-    "platformDataSource": {
-      "hostAppDataSource": {
-        "chatDataSource": { "spaceDataSource": { "defaultToCurrentSpace": true } }
-      }
-    }
-  }
-}
-```
-
-`commonDataSource` also accepts `USER`, `DRIVE`, `EMOJI`.
-
-## Messages
-
-Create or update messages via `hostAppDataAction.chatDataAction`:
-`createMessageAction`, `updateMessageAction`, `updateInlinePreviewAction`. Each takes a Chat
-API `Message`.
+| Chat apps overview / REST reference | `developers.google.com/workspace/chat/overview`, `.../api/reference/rest` |
+| Create a message (proactive) | `developers.google.com/workspace/chat/api/guides/v1/messages/create` |
+| Auth (app vs user) | `developers.google.com/workspace/chat/authenticate-authorize` |
+| Migrate / convert legacy app | `developers.google.com/workspace/chat/migrate-apps` |
+| Building the add-on (cards, events, dialogs) | → `addons/hosts/chat` |
