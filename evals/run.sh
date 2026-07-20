@@ -32,13 +32,13 @@ CASE_DIR="$HERE/cases/$CASE"
 # of them, which is how you test skills combining (e.g. rest-apis + auth). Defaults to
 # workspace-add-ons for legacy cases. A case pointed at the wrong skill silently produces
 # garbage — that's how a hardcoded skill dir was caught — so this is per-case.
-SKILL_NAMES=(workspace-add-ons)
+SKILL_NAMES=(google-workspace-development)
 if [ -f "$CASE_DIR/skill.txt" ]; then
   mapfile -t SKILL_NAMES < <(grep -vE '^\s*(#|$)' "$CASE_DIR/skill.txt" | tr -d '[:blank:]')
 fi
 SKILL_DIRS=()
 for s in "${SKILL_NAMES[@]}"; do
-  d="$REPO/src/$s"
+  d="$REPO/skills/$s"
   [ -d "$d" ] || { echo "case $CASE names skill '$s' but $d does not exist" >&2; exit 99; }
   SKILL_DIRS+=("$d")
 done

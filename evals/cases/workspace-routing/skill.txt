@@ -1,1 +1,1 @@
-google-workspace
+google-workspace-development
