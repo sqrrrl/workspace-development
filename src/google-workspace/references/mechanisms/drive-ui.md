@@ -35,7 +35,7 @@ Drive UI integration **overlaps** with Workspace add-ons and is easy to confuse 
 
 Register your app to handle specific **MIME types and/or file extensions**. Drive then shows it
 in **Open with** for matching files and **New** for creating them; selecting it **launches your
-app's URL**. Docs: `developers.google.com/workspace/drive/api/guides/integrate-open`,
+app's URL**. Docs: `https://developers.google.com/workspace/drive/api/guides/integrate-open`,
 `.../create-file`, `.../enable-sdk`.
 
 **The launch carries only non-sensitive state** — IDs and a hint, never file contents or tokens:
@@ -51,19 +51,19 @@ You still authenticate the user yourself, then call the Drive API with the given
 The **Picker** is a widget you embed so the user browses and **picks** Drive files/folders,
 granting access to exactly what they pick.
 
-- Overview / reference: `developers.google.com/workspace/drive/picker/guides/overview`,
+- Overview / reference: `https://developers.google.com/workspace/drive/picker/guides/overview`,
   `.../picker/reference`.
 - **Prefer the React / web-component wrappers** over the raw JS API: React →
   `@googleworkspace/drive-picker-react` (npm); underlying web component →
-  `github.com/googleworkspace/drive-picker-element`.
+  `https://github.com/googleworkspace/drive-picker-element`.
 
 ## Where to look things up
 
-| Need | URL (`developers.google.com/workspace/drive/…`) |
+| Need | URL |
 |---|---|
-| Drive apps overview | `api/guides/about-apps` |
-| Open With / New integration | `api/guides/integrate-open`, `api/guides/create-file` |
-| Enable / configure the UI integration | `api/guides/enable-sdk` |
-| Picker overview / reference | `picker/guides/overview`, `picker/reference` |
-| Drive auth & scopes | `api/guides/about-auth` |
+| Drive apps overview | `https://developers.google.com/workspace/drive/api/guides/about-apps` |
+| Open With / New integration | `https://developers.google.com/workspace/drive/api/guides/integrate-open`, `.../create-file` |
+| Enable / configure the UI integration | `https://developers.google.com/workspace/drive/api/guides/enable-sdk` |
+| Picker overview / reference | `https://developers.google.com/workspace/drive/picker/guides/overview`, `.../picker/reference` |
+| Drive auth & scopes | `https://developers.google.com/workspace/drive/api/guides/about-auth` |
 | In-Drive sidebar/contextual UI instead | the `addons/model` doc |

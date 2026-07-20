@@ -56,13 +56,13 @@ delta" and "timer → poll the delta" are nearly the same design; the tickle jus
 
 ## Where to look things up
 
-| Need | URL (`developers.google.com/workspace/…`) |
+| Need | URL |
 |---|---|
-| Workspace Events API (preferred) | `events` |
-| Gmail push (`watch`, Pub/Sub) | `gmail/api/guides/push` |
-| Gmail sync (`history.list`) | `gmail/api/guides/sync` |
-| Drive push (webhook channels) | `drive/api/guides/push` |
-| Drive changes feed (the delta) | `drive/api/guides/manage-changes` |
-| Calendar push | `calendar/api/guides/push` |
+| Workspace Events API (preferred) | `https://developers.google.com/workspace/events` |
+| Gmail push (`watch`, Pub/Sub) | `https://developers.google.com/workspace/gmail/api/guides/push` |
+| Gmail sync (`history.list`) | `https://developers.google.com/workspace/gmail/api/guides/sync` |
+| Drive push (webhook channels) | `https://developers.google.com/workspace/drive/api/guides/push` |
+| Drive changes feed (the delta) | `https://developers.google.com/workspace/drive/api/guides/manage-changes` |
+| Calendar push | `https://developers.google.com/workspace/calendar/api/guides/push` |
 | The delta API calls & rate limits | → `rest/getting-started` |
 | Pub/Sub verification, DWD, scopes | → `auth/model` |

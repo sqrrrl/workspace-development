@@ -49,7 +49,7 @@ costs far more units than a read). So:
 ## Working with the limits
 
 - **Read the actual numbers per API** — they differ by API, method, and account type, and they
-  change. Each API has a quota page (e.g. `developers.google.com/<api>/api/guides/limits` or a
+  change. Each API has a quota page (e.g. `https://developers.google.com/<api>/api/guides/limits` or a
   "Usage limits" section), and the Cloud console shows live usage.
 - **Backoff copes, it doesn't beat** (`rest/errors`). Constant per-user backoff = redesign
   signal, not a tuning problem.

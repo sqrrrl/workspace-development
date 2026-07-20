@@ -1,7 +1,7 @@
 # Authorization
 
-Docs: `developers.google.com/workspace/add-ons/how-tos/non-google-services` (third-party),
-`developers.google.com/workspace/add-ons/concepts/workspace-scopes` (scopes)
+Docs: `https://developers.google.com/workspace/add-ons/how-tos/non-google-services` (third-party),
+`https://developers.google.com/workspace/add-ons/concepts/workspace-scopes` (scopes)
 
 Add-ons hit three different "you need permission" situations, each with a different response.
 Picking the wrong one is a common source of dead-end UX.

@@ -15,7 +15,7 @@ effortlessly — `range.setBackgroundColors()`, `sheet.getDataAsObjects()`,
 `DriveApp.getFolderByName()` — reads perfectly, throws at runtime.
 
 - **Verify a method exists before using it.** The reference is authoritative:
-  `developers.google.com/apps-script/reference/<service>/<class>`. If you can't confirm it,
+  `https://developers.google.com/apps-script/reference/<service>/<class>`. If you can't confirm it,
   don't call it.
 - `getX` existing doesn't imply `getXs` or `setX`. When unsure between two spellings, that's a
   lookup, not a guess — one doc fetch saves a broken script.
@@ -109,14 +109,14 @@ for current features or batch performance. See `apps-script/services`.
 
 The official docs are the reference; defer to them on any API detail.
 
-| Need | URL (`developers.google.com/apps-script/…`) |
+| Need | URL |
 |---|---|
-| **Built-in service reference** (verify methods here) | `/reference/<service>` |
-| Guides (triggers, custom functions, web apps) | `/guides` |
-| Advanced services + which REST API each wraps | `/guides/services/advanced` |
-| Quotas and limits | `/guides/services/quotas` |
-| Manifest (`appsscript.json`) | `/manifest` |
-| `clasp` (local dev / version control) | `github.com/google/clasp` |
+| **Built-in service reference** (verify methods here) | `https://developers.google.com/apps-script/reference/<service>` |
+| Guides (triggers, custom functions, web apps) | `https://developers.google.com/apps-script/guides` |
+| Advanced services + which REST API each wraps | `https://developers.google.com/apps-script/guides/services/advanced` |
+| Quotas and limits | `https://developers.google.com/apps-script/guides/services/quotas` |
+| Manifest (`appsscript.json`) | `https://developers.google.com/apps-script/manifest` |
+| `clasp` (local dev / version control) | `https://github.com/google/clasp` |
 
 ## Reference files
 

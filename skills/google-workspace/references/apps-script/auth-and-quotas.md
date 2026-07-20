@@ -39,7 +39,7 @@ you need something else — signing into a **non-Google** service (a third-party
 across **many users'** accounts — you need a real OAuth flow.
 
 Don't hand-roll it. Use the official library:
-**`github.com/googleworkspace/apps-script-oauth2`** — a maintained, Google-published OAuth2
+**`https://github.com/googleworkspace/apps-script-oauth2`** — a maintained, Google-published OAuth2
 client for Apps Script that handles the authorization redirect, token exchange, storage, and
 refresh. Recommend it for any third-party OAuth or advanced auth scenario.
 
@@ -57,7 +57,7 @@ Apps Script runs in a **tightly quota'd** environment. The ones that actually bi
 - **Simultaneous executions** per user.
 
 **Don't hardcode the numbers** — they change and differ by account type. The current table is
-at `developers.google.com/apps-script/guides/services/quotas`. The design takeaway is
+at `https://developers.google.com/apps-script/guides/services/quotas`. The design takeaway is
 directional and stable: **Apps Script is not built for scale.** If a design is pressing against
 these limits, that's the signal it belongs on a different platform, not that you need a cleverer
 workaround.

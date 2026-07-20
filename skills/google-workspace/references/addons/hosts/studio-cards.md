@@ -6,9 +6,9 @@
 above and in the samples). What Studio doesn't support is a **card stack**: pushing a second
 card, popping back, or `updateCard`. Config is one card; don't design a multi-card wizard.
 
-> **The docs mislead here.** `/studio/configuration-cards` says *"Card navigation like
+> **The docs mislead here.** `https://developers.google.com/workspace/add-ons/studio/configuration-cards` says *"Card navigation like
 > `popCard()`, `pushCard()`, and `updateCard()` aren't supported"* — but the samples on
-> `/studio/validate-inputs` and `/studio/quickstart-calculator` both call `pushCard()` in
+> `https://developers.google.com/workspace/add-ons/studio/validate-inputs` and `https://developers.google.com/workspace/add-ons/studio/quickstart-calculator` both call `pushCard()` in
 > `onConfigFunction`, correctly. Read the limitation as "no stacks," not "no `pushCard`."
 
 To change the card in response to input, use **`modifyOperations`** — the same in-place mechanism
@@ -21,7 +21,7 @@ return { action: { modifyOperations: [
 ] } };
 ```
 
-See `/studio/update-cards`.
+See `https://developers.google.com/workspace/add-ons/studio/update-cards`.
 
 
 ## Builders vs raw JSON — the exception
@@ -69,7 +69,7 @@ function onSaveCreateTask(event) {
 ```
 
 Client-side validation via the `Validation` class and CEL expressions gives instant feedback
-with no round trip — see `/studio/validate-inputs`.
+with no round trip — see `https://developers.google.com/workspace/add-ons/studio/validate-inputs`.
 
 ## Errors
 
@@ -82,15 +82,12 @@ with no round trip — see `/studio/validate-inputs`.
 | `errorLog` | Rich text shown to the user |
 | `developerErrorMessage` | For your own debugging |
 
-Set both fields deliberately:
-
-- **`retryability`** — `RETRYABLE` for *transient* failures (5xx, **429 / rate-limit**,
-  network/connection blips); `NOT_RETRYABLE` for *permanent* ones (validation, auth, not-found).
-  Marking a permanent failure retryable makes flows spin; marking a transient one (like 429)
-  non-retryable drops work that would have succeeded on retry.
-- **`errorActionability`** — `ACTIONABLE` only when the *user* can fix it (bad input, missing
-  permission); `NOT_ACTIONABLE` for anything they can't (a connection error, a 5xx).
+Set both deliberately — `retryability` = will a retry ever help; `errorActionability` = can the
+*user* fix it. They're independent, and picking the right pair depends on what *kind* of failure
+it is (transient vs. configuration vs. permanent) — and many "failures" are really expected
+outcomes that shouldn't be errors at all. That judgment, plus the cardinality implication, is in
+**`addons/hosts/studio-design`** — read it before hard-coding error handling.
 
 **Include a `log` on success too** — activity logs are how users see what a step did. See
-`/studio/activity-logs`.
+`https://developers.google.com/workspace/add-ons/studio/activity-logs`.
 

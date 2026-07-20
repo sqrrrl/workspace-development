@@ -17,7 +17,7 @@ open/close round-trips, `chatDataAction` message actions, and the external Cloud
 **Legacy standalone Chat apps are deprecated** — the older model (a Chat app defined purely
 through the Chat API/Cloud console, outside the add-on framework) is superseded by the add-on
 approach (which also gets Marketplace distribution). **For new work, build the add-on.** For
-existing apps there's a migration/convert path: `developers.google.com/workspace/chat/migrate-apps`,
+existing apps there's a migration/convert path: `https://developers.google.com/workspace/chat/migrate-apps`,
 `.../chat/convert`.
 
 (Also current: **Cards v1 is deprecated — use Cards v2**; and Apps Script Chat trigger names
@@ -45,15 +45,15 @@ its own bot identity in the space and posts **as the app**. Two modes:
   user can see). Standard user OAuth.
 
 Pick per operation: posting as the bot → app auth; acting as the user → user auth. Details:
-`developers.google.com/workspace/chat/authenticate-authorize`, and → `auth/model`. Chat REST mechanics
+`https://developers.google.com/workspace/chat/authenticate-authorize`, and → `auth/model`. Chat REST mechanics
 (pagination, fields, errors; Chat is on the new `google-apps-chat` client) → `rest/getting-started`.
 
 ## Where to look things up
 
 | Need | URL |
 |---|---|
-| Chat apps overview / REST reference | `developers.google.com/workspace/chat/overview`, `.../api/reference/rest` |
-| Create a message (proactive) | `developers.google.com/workspace/chat/api/guides/v1/messages/create` |
-| Auth (app vs user) | `developers.google.com/workspace/chat/authenticate-authorize` |
-| Migrate / convert legacy app | `developers.google.com/workspace/chat/migrate-apps` |
+| Chat apps overview / REST reference | `https://developers.google.com/workspace/chat/overview`, `.../api/reference/rest` |
+| Create a message (proactive) | `https://developers.google.com/workspace/chat/api/guides/v1/messages/create` |
+| Auth (app vs user) | `https://developers.google.com/workspace/chat/authenticate-authorize` |
+| Migrate / convert legacy app | `https://developers.google.com/workspace/chat/migrate-apps` |
 | Building the add-on (cards, events, dialogs) | → `addons/hosts/chat` |

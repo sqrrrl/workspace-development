@@ -15,7 +15,7 @@ an array), `fields=items(...)` (v3 uses `files(...)`).
 
 - **Verify against the Discovery document / API Explorer before using anything.** Every API
   publishes a machine schema; the Explorer runs a real call and shows the actual shape.
-  `developers.google.com/apis-explorer`.
+  `https://developers.google.com/apis-explorer`.
 - A field on one resource or API version doesn't imply it here — **v2→v3 renamed a lot**
   (`title`→`name`, `items`→`files`, `insert`→`create`). Don't carry names across versions.
 - `fields=` mask paths are validated server-side: a wrong path is a **400**, not a silent ignore.
@@ -60,7 +60,7 @@ retry/backoff, and — the real time-saver — **resumable media upload** (corre
 interruption-safe; hard to reproduce by hand). Learn the wire model here; reach for the library
 by default. Two generations, pick by API:
 
-- **New — `github.com/googleapis/google-cloud-<lang>`**, per-API packages under an `apps`
+- **New — `https://github.com/googleapis/google-cloud-<lang>`**, per-API packages under an `apps`
   namespace (`google-apps-chat`, `google-apps-meet`). **Only Chat, Meet, and Events** live here.
 - **Established — the classic per-language clients** (`google-api-python-client`, Node
   `googleapis`, …). Current and correct for **everything else** (Drive, Gmail, Calendar, …).
@@ -143,9 +143,9 @@ this doc on method/field details.
 
 | Need | URL |
 |---|---|
-| **API Explorer** (run a real call) | `developers.google.com/apis-explorer` |
-| **Discovery** (machine schema) | `developers.google.com/discovery/v1/getting_started` |
-| Project setup | `developers.google.com/workspace/guides/get-started` |
+| **API Explorer** (run a real call) | `https://developers.google.com/apis-explorer` |
+| **Discovery** (machine schema) | `https://developers.google.com/discovery/v1/getting_started` |
+| Project setup | `https://developers.google.com/workspace/guides/get-started` |
 | Per-API reference, quotas, client libs | `rest/api-index` |
 | Auth | → `auth/model` |
 

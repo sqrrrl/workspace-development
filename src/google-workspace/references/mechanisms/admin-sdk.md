@@ -16,9 +16,9 @@ administration and IT/security tooling — distinct from the end-user data APIs.
 
 | API | Does | Reference |
 |---|---|---|
-| **Directory** | users, groups, group members, org units, roles, devices | `developers.google.com/admin-sdk/directory/reference/rest` |
-| **Reports** | audit activity + usage reports | `developers.google.com/admin-sdk/reports/reference/rest` |
-| **Cloud Identity** (adjacent) | groups/memberships, devices, identity features — a **Cloud** API, where some newer capability lives | `cloud.google.com/identity/docs/reference/rest` |
+| **Directory** | users, groups, group members, org units, roles, devices | `https://developers.google.com/admin-sdk/directory/reference/rest` |
+| **Reports** | audit activity + usage reports | `https://developers.google.com/admin-sdk/reports/reference/rest` |
+| **Cloud Identity** (adjacent) | groups/memberships, devices, identity features — a **Cloud** API, where some newer capability lives | `https://cloud.google.com/identity/docs/reference/rest` |
 
 **Directory vs. Cloud Identity:** they overlap (groups especially), and some newer identity
 capability is in **Cloud Identity**, not Directory. If a Directory feature seems missing, check
@@ -64,9 +64,9 @@ delegation:
 
 | Need | URL |
 |---|---|
-| Admin SDK overview / Directory reference | `developers.google.com/admin-sdk`, `.../admin-sdk/directory/reference/rest` |
-| Roles / custom admin roles (grant a role to the SA) | `developers.google.com/admin-sdk/directory/v1/guides/manage-roles` |
-| Reports | `developers.google.com/admin-sdk/reports` |
-| Cloud Identity reference | `cloud.google.com/identity/docs/reference/rest` |
+| Admin SDK overview / Directory reference | `https://developers.google.com/admin-sdk`, `.../admin-sdk/directory/reference/rest` |
+| Roles / custom admin roles (grant a role to the SA) | `https://developers.google.com/admin-sdk/directory/v1/guides/manage-roles` |
+| Reports | `https://developers.google.com/admin-sdk/reports` |
+| Cloud Identity reference | `https://cloud.google.com/identity/docs/reference/rest` |
 | REST mechanics (pagination, fields, errors, quotas, libs) | → the `rest/getting-started` doc |
 | Auth | → `auth/model` |

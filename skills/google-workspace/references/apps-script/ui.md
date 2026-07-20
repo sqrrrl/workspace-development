@@ -2,7 +2,7 @@
 
 For a **bound** script (attached to a Sheet/Doc/Form/Slides). Adds interface to the container
 for the people using it. Not for distributable add-ons — see SKILL.md. Docs:
-`developers.google.com/apps-script/guides/menus` and `.../guides/html`.
+`https://developers.google.com/apps-script/guides/menus` and `.../guides/html`.
 
 ## Custom menus
 

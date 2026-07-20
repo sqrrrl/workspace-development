@@ -1,10 +1,12 @@
 # Calendar add-ons
 
-Docs: `developers.google.com/workspace/add-ons/calendar`
-Conferencing: `developers.google.com/workspace/add-ons/calendar/conferencing/build-conference-addons`
-Conferencing settings: `developers.google.com/workspace/add-ons/calendar/conferencing/add-settings`
+Docs: `https://developers.google.com/workspace/add-ons/calendar`
+Conferencing: `https://developers.google.com/workspace/add-ons/calendar/conferencing/build-conference-addons`
+Conferencing settings: `https://developers.google.com/workspace/add-ons/calendar/conferencing/add-settings`
 
 ## Manifest
+
+The host-specific keys (illustrative — the full field set is in the add-on manifest schema, see `addons/model`):
 
 ```json
 "calendar": {
@@ -130,4 +132,4 @@ Error types: `AUTHENTICATION`, `TEMPORARY`, `PERMANENT`, `PERMISSION_DENIED`,
 `ConferenceDataService`.
 
 Conferencing needs the `calendar.addons.current.event.write` scope. Docs:
-`developers.google.com/workspace/add-ons/calendar/conferencing/create-conference`
+`https://developers.google.com/workspace/add-ons/calendar/conferencing/create-conference`

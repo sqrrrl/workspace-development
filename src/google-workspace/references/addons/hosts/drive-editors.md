@@ -7,9 +7,9 @@ requests, link previews). For wiring an **external** app into Drive's UI — the
 "New" menus and the file **Picker** widget — see `mechanisms/drive-ui`; it shares
 the same `drive.file` model.
 
-Drive: `developers.google.com/workspace/add-ons/drive`
-Link previews: `developers.google.com/workspace/add-ons/guides/preview-links-smart-chips`
-Insert resources from @ menu: `developers.google.com/workspace/add-ons/guides/create-insert-resource-smart-chip`
+Drive: `https://developers.google.com/workspace/add-ons/drive`
+Link previews: `https://developers.google.com/workspace/add-ons/guides/preview-links-smart-chips`
+Insert resources from @ menu: `https://developers.google.com/workspace/add-ons/guides/create-insert-resource-smart-chip`
 
 ## File scope: the thing people skip
 

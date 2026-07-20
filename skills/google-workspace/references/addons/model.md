@@ -86,10 +86,10 @@ are usually one being stale, not a runtime difference.
 
 | Need | URL |
 |---|---|
-| **Card + widget schema** (source of truth) | `developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1` |
-| **Manifest schema** (source of truth) | `developers.google.com/workspace/add-ons/reference/rpc/google.apps.script.type` |
+| **Card + widget schema** (source of truth) | `https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1` |
+| **Manifest schema** (source of truth) | `https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.script.type` |
 | Manifest guide / event objects | `.../concepts/workspace-manifests`, `.../concepts/event-objects` |
-| HTTP runtime, token verification, deploy | `developers.google.com/workspace/add-ons/guides/alternate-runtimes` |
+| HTTP runtime, token verification, deploy | `https://developers.google.com/workspace/add-ons/guides/alternate-runtimes` |
 | Scopes / third-party auth | `.../concepts/workspace-scopes`, `.../how-tos/non-google-services` |
 | Studio / samples / release notes | `.../studio`, `.../samples`, `.../release-notes` |
 

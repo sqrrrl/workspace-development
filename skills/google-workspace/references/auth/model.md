@@ -54,7 +54,7 @@ there's a Workspace-specific reason:
 - Prefer a narrow scope over a broad one even when both work: `drive.file` over `drive`,
   `gmail.readonly` over `gmail.modify`, a `.readonly` variant whenever you only read.
 
-Scope list: `developers.google.com/identity/protocols/oauth2/scopes`.
+Scope list: `https://developers.google.com/identity/protocols/oauth2/scopes`.
 
 ## Incremental authorization: ask at the moment of use
 
@@ -91,14 +91,14 @@ The flows are industry-standard; do them right rather than inventively.
 
 ## Where to look things up
 
-| Need | URL (`developers.google.com/…`) |
+| Need | URL |
 |---|---|
-| OAuth2 overview & flows | `identity/protocols/oauth2` |
-| Web-server flow (confidential client) | `identity/protocols/oauth2/web-server` |
-| Native / mobile flow (PKCE) | `identity/protocols/oauth2/native-app` |
-| Service accounts (incl. DWD setup) | `identity/protocols/oauth2/service-account` |
-| Scope list + sensitive/restricted | `identity/protocols/oauth2/scopes` |
-| OAuth consent screen config | `workspace/guides/configure-oauth-consent` |
+| OAuth2 overview & flows | `https://developers.google.com/identity/protocols/oauth2` |
+| Web-server flow (confidential client) | `https://developers.google.com/identity/protocols/oauth2/web-server` |
+| Native / mobile flow (PKCE) | `https://developers.google.com/identity/protocols/oauth2/native-app` |
+| Service accounts (incl. DWD setup) | `https://developers.google.com/identity/protocols/oauth2/service-account` |
+| Scope list + sensitive/restricted | `https://developers.google.com/identity/protocols/oauth2/scopes` |
+| OAuth consent screen config | `https://developers.google.com/workspace/guides/configure-oauth-consent` |
 
 ## Reference files
 

@@ -25,7 +25,7 @@ the rest of this doc is that runtime.
 
 # Self-hosted (HTTP) add-ons
 
-Docs: `developers.google.com/workspace/add-ons/guides/alternate-runtimes` — includes
+Docs: `https://developers.google.com/workspace/add-ons/guides/alternate-runtimes` — includes
 verification samples in Java, Node.js, and Python. Use the official library for your
 language; don't hand-roll JWT parsing.
 
@@ -59,7 +59,7 @@ wrong:
   `email` check is what pins it to *your* deployment.
 
 Google's own sample is the reference implementation —
-`github.com/googleworkspace/add-ons-samples/blob/main/node/chat/secured-app/index.js`:
+`https://github.com/googleworkspace/add-ons-samples/blob/main/node/chat/secured-app/index.js`:
 
 ```javascript
 const ticket = await new OAuth2Client().verifyIdToken({idToken, audience: HTTP_ENDPOINT});

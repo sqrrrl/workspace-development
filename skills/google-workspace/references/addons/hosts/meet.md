@@ -1,12 +1,12 @@
 # Google Meet add-ons
 
-Docs: `developers.google.com/workspace/meet/add-ons` — **good, and you should use them.**
+Docs: `https://developers.google.com/workspace/meet/add-ons` — **good, and you should use them.**
 This file exists mainly to stop you applying the rest of this doc to Meet.
 
 ## Meet is not card-based. Almost nothing else here applies.
 
 > *"Add-ons for Meet are loaded in an iframe and must reference web pages rather than
-> Card-based interfaces."* — `/workspace/meet/add-ons/guides/concepts`
+> Card-based interfaces."* — `https://developers.google.com/workspace/meet/add-ons/guides/concepts`
 
 Meet shares the `appsscript.json` manifest with every other host and **almost nothing else**.
 It is a web app in an iframe, not a server returning JSON.
@@ -69,20 +69,20 @@ Ask **`getFrameType()`** which context you're in. Requesting the wrong client **
 that's the first thing to check when the SDK blows up on load.
 
 Collaboration (**Co-Doing** / **Co-Watching**) lets participants share activity state. See
-`/guides/collaborate-in-the-add-on`.
+`https://developers.google.com/workspace/meet/add-ons/guides/collaborate-in-the-add-on`.
 
 ## Where to look
 
-| Need | URL (`developers.google.com/…`) |
+| Need | URL |
 |---|---|
-| Overview | `/workspace/meet/add-ons/guides/overview` |
-| Concepts (side panel, main stage) | `/workspace/meet/add-ons/guides/concepts` |
-| Quickstart | `/workspace/meet/add-ons/guides/quickstart` |
-| Clients & frame type | `/workspace/meet/add-ons/guides/get-client` |
-| Co-Doing / Co-Watching | `/workspace/meet/add-ons/guides/collaborate-in-the-add-on` |
-| Deploy | `/workspace/meet/add-ons/guides/deploy-add-on` |
-| Web SDK reference | `/workspace/meet/add-ons/reference/websdk/addon_sdk.meetsidepanelclient` |
-| Manifest | `/apps-script/manifest/meet-addons` |
+| Overview | `https://developers.google.com/workspace/meet/add-ons/guides/overview` |
+| Concepts (side panel, main stage) | `https://developers.google.com/workspace/meet/add-ons/guides/concepts` |
+| Quickstart | `https://developers.google.com/workspace/meet/add-ons/guides/quickstart` |
+| Clients & frame type | `https://developers.google.com/workspace/meet/add-ons/guides/get-client` |
+| Co-Doing / Co-Watching | `https://developers.google.com/workspace/meet/add-ons/guides/collaborate-in-the-add-on` |
+| Deploy | `https://developers.google.com/workspace/meet/add-ons/guides/deploy-add-on` |
+| Web SDK reference | `https://developers.google.com/workspace/meet/add-ons/reference/websdk/addon_sdk.meetsidepanelclient` |
+| Manifest | `https://developers.google.com/apps-script/manifest/meet-addons` |
 
 These docs are thorough. Read them rather than guessing from the card-based habits in the
 rest of this doc.

@@ -1,7 +1,7 @@
 # Gmail add-ons
 
-Reference: `developers.google.com/workspace/add-ons/gmail`
-Event schema: `developers.google.com/workspace/add-ons/concepts/event-objects`
+Reference: `https://developers.google.com/workspace/add-ons/gmail`
+Event schema: `https://developers.google.com/workspace/add-ons/concepts/event-objects`
 
 ## The access token rule
 
@@ -66,6 +66,8 @@ Gmail scope).
 
 ## Manifest
 
+The host-specific keys (illustrative — the full field set is in the add-on manifest schema, see `addons/model`):
+
 ```json
 "gmail": {
   "contextualTriggers": [{
@@ -98,8 +100,8 @@ The manifest is the same across runtimes. The only thing that changes is the **v
 `logoUrl`).
 
 **`selectActions` (with `text` instead of `label`) is deprecated.** You will still see it in
-the Apps Script examples on `/apps-script/manifest/gmail-addons` and in the Apps Script
-example on `/workspace/add-ons/concepts/workspace-manifests` — **those pages are outdated**.
+the Apps Script examples on `https://developers.google.com/apps-script/manifest/gmail-addons` and in the Apps Script
+example on `https://developers.google.com/workspace/add-ons/concepts/workspace-manifests` — **those pages are outdated**.
 Don't copy them, and don't read the `selectActions`/`actions` split as a runtime difference:
 it's old vs. current, not Apps Script vs. HTTP.
 
@@ -108,8 +110,8 @@ Use `actions` in both runtimes.
 Compose actions are limited to **one per add-on**. The compose trigger function returns a
 `Card` or array of `Card`s, not the usual `RenderActions`.
 
-Current schema: `developers.google.com/workspace/add-ons/reference/rpc/google.apps.script.type/gmail`
-Guide: `developers.google.com/workspace/add-ons/gmail/extending-compose-ui`
+Current schema: `https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.script.type/gmail`
+Guide: `https://developers.google.com/workspace/add-ons/gmail/extending-compose-ui`
 
 ## Event object
 

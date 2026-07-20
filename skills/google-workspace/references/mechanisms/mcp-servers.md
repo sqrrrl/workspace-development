@@ -6,10 +6,8 @@ Google publishes **pre-built MCP (Model Context Protocol) servers** for Workspac
 the agent gets Workspace tools — no wrapping the REST APIs as custom MCP tools yourself.
 **Prefer these over hand-rolling tools around `rest/getting-started`** for agent use cases.
 
-**In developer preview** — access requires the **Google Workspace Developer Preview Program**.
-The server list and per-server docs live on the preview page
-(`developers.google.com/workspace/preview` — a preview page, so treat it as a discovery entry,
-not a stable link).
+The server list and per-server docs live on the Workspace developer site
+(`https://developers.google.com/workspace` — find the current MCP server list there).
 
 ## The servers
 

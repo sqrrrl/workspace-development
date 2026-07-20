@@ -1,7 +1,7 @@
 # Workspace Studio steps
 
-Docs: `developers.google.com/workspace/add-ons/studio`
-Quickstart: `developers.google.com/workspace/add-ons/studio/quickstart-calculator`
+Docs: `https://developers.google.com/workspace/add-ons/studio`
+Quickstart: `https://developers.google.com/workspace/add-ons/studio/quickstart-calculator`
 
 Studio is a distinct model: you don't render UI inside a host app. You contribute reusable
 **steps** that users assemble into automated **flows**.
@@ -116,3 +116,22 @@ function onExecuteCreateTask(event) {
 accept upstream variables** — without it the user can only type a literal. Supported on
 `TextInput`, `SelectionInput` (`MULTI_SELECT`), and `DateTimePicker` only.
 
+
+## Versioning
+
+Not optional once real flows depend on your step. Deploying a new version does **not** migrate
+existing flows — they keep running the version they were built against.
+
+```json
+"version": { "current_version": 3, "min_version": 1 }
+```
+
+Read the running version and branch:
+
+```javascript
+const versionId = event.workflow?.executionMetadata?.versionId;
+if (versionId < 2) { /* honor the old input contract */ }
+```
+
+Bump the version when you add a required field, deprecate a field, change a data type, or change
+core behavior. Raise `min_version` only when ready to break old flows. See `https://developers.google.com/workspace/add-ons/studio/versioning`.

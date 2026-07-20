@@ -35,7 +35,7 @@ other by these same paths.
 | **Read or write Workspace data** (files, emails, events, sheets, docs) from my app or backend | `auth/model`, `rest/getting-started`, then the mechanic docs your code hits (`rest/pagination`, `rest/fields`, `rest/errors`, `rest/scaling`); `rest/api-index` for the specific product |
 | **Put my app's UI inside a Workspace app** — a panel in Gmail, Calendar, Drive, or Docs/Sheets/Slides | `addons/model`, `addons/cards`, then the host doc (`addons/hosts/gmail`, `addons/hosts/calendar`, `addons/hosts/drive-editors`); `addons/confusables`, `addons/gotchas` as needed |
 | **Build for Google Meet** (in-meeting side panel / activity) | `addons/hosts/meet` **first** — it's an iframe web app; most add-on rules don't apply |
-| **Create a custom step/action in Workspace Studio** | `addons/model`, then `addons/hosts/studio-model`, `addons/hosts/studio-inputs`, `addons/hosts/studio-cards`, `addons/hosts/studio-resources` |
+| **Create a custom step/action in Workspace Studio** | `addons/model`, then `addons/hosts/studio-model`, `addons/hosts/studio-inputs`, `addons/hosts/studio-cards`, `addons/hosts/studio-design`, `addons/hosts/studio-resources` |
 | **Let users chat with my app or agent** in Google Chat | `mechanisms/chat` (reactive add-on UI → `addons/hosts/chat`; proactive posting → `rest/*`), `auth/model` |
 | **Give an AI agent access to a user's Workspace** | `mechanisms/mcp-servers`, `auth/model` — REST APIs (`rest/*`) as the fallback when the MCP tool subset falls short |
 | **Automate Sheets/Docs, or add spreadsheet custom functions** | `apps-script/runtime`, then `apps-script/performance`, `services`, `triggers`, `custom-functions`, `ui` as needed |
@@ -60,6 +60,6 @@ Everything under `references/`. Load on demand per the table above.
 - **`addons/`** — `model`, `runtime` (Apps Script vs HTTP), `cards` (JSON, encoding, response
   types), `confusables`, `gotchas`
 - **`addons/hosts/`** — `gmail`, `calendar`, `drive-editors`, `meet`, `chat`, and Studio as
-  `studio-model`, `studio-inputs`, `studio-cards`, `studio-resources`
+  `studio-model`, `studio-inputs`, `studio-cards`, `studio-design`, `studio-resources`
 - **`mechanisms/`** — `chat`, `drive-ui`, `editor-addons`, `admin-sdk`, `change-notifications`,
   `mcp-servers`, `publishing`

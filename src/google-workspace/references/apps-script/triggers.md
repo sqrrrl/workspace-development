@@ -1,7 +1,7 @@
 # Triggers
 
 Triggers are what make Apps Script useful for automation: your function runs when something
-happens, with no server to keep up. Docs: `developers.google.com/apps-script/guides/triggers`.
+happens, with no server to keep up. Docs: `https://developers.google.com/apps-script/guides/triggers`.
 
 ## Simple vs. installable — the distinction that trips people
 

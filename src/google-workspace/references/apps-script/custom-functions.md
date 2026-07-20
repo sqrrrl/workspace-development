@@ -2,7 +2,7 @@
 
 A custom function is a normal Apps Script function called from a cell like a built-in:
 `=MYFUNC(A1:A10)`. One of the highest-value uses of Apps Script, with rules that surprise
-people. Docs: `developers.google.com/apps-script/guides/sheets/functions`.
+people. Docs: `https://developers.google.com/apps-script/guides/sheets/functions`.
 
 ## The hard rules
 

@@ -48,6 +48,10 @@ so earlier edits don't invalidate later indices.
 
 ## `flush()`
 
+`flush()` applies **only to the built-in services** (`SpreadsheetApp` et al.), which buffer
+writes; it has **no effect on the advanced services** (they're thin REST wrappers with no local
+buffer — a `batchUpdate` is already applied when it returns).
+
 Apps Script buffers pending Spreadsheet writes. Usually fine — they flush when the script
 ends. But if you **write and then immediately read back** (or run a search/filter that depends
 on the write), call `SpreadsheetApp.flush()` in between to force the pending changes out first.

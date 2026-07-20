@@ -28,7 +28,7 @@ Concretely, always prefer the tighter variant:
 | `gmail.modify` | `gmail.readonly` | you only read |
 | a full-access scope | its `.readonly` / metadata-only variant | you don't write |
 
-Scope list and classifications: `developers.google.com/identity/protocols/oauth2/scopes`.
+Scope list and classifications: `https://developers.google.com/identity/protocols/oauth2/scopes`.
 
 ## Incremental authorization — request at the point of use
 

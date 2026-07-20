@@ -49,9 +49,9 @@ Once you've decided to build one, it's well-trodden ground; lean on the samples.
 
 | Need | URL |
 |---|---|
-| Add-on types (editor vs Workspace) | `developers.google.com/workspace/add-ons/concepts/types` |
+| Add-on types (editor vs Workspace) | `https://developers.google.com/workspace/add-ons/concepts/types` |
 | Building editor interfaces / actions | `.../add-ons/editors/gsao/building-editor-interfaces`, `.../editor-actions` |
-| Menus (`Ui`) / dialogs & sidebars (`HtmlService`) | `developers.google.com/apps-script/guides/menus`, `.../guides/dialogs` |
-| Editor context (cursor/selection) | `developers.google.com/apps-script/reference/document/document-app` |
+| Menus (`Ui`) / dialogs & sidebars (`HtmlService`) | `https://developers.google.com/apps-script/guides/menus`, `.../guides/dialogs` |
+| Editor context (cursor/selection) | `https://developers.google.com/apps-script/reference/document/document-app` |
 | The Apps Script platform | → `apps-script/runtime` |
 | The modern alternative | the `addons/model` doc |

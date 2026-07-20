@@ -1,7 +1,7 @@
 # Web apps
 
 Apps Script can publish an HTTP endpoint that returns a web page. **Read this section mostly to
-talk someone out of it.** Docs: `developers.google.com/apps-script/guides/web`.
+talk someone out of it.** Docs: `https://developers.google.com/apps-script/guides/web`.
 
 ## Usually: don't
 

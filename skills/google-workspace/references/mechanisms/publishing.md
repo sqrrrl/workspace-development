@@ -54,10 +54,10 @@ You can't pass the reviews, but you can de-risk them:
 
 | Need | URL |
 |---|---|
-| Marketplace overview / how to publish | `developers.google.com/workspace/marketplace/overview`, `.../how-to-publish` |
-| App review (what's checked) | `developers.google.com/workspace/marketplace/about-app-review` |
-| Configure the Marketplace SDK / listing | `developers.google.com/workspace/marketplace/enable-configure-sdk` |
-| OAuth app verification | `support.google.com/cloud/answer/9110914` |
-| OAuth brand verification | `developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification` |
-| CASA (security assessment) | `appdefensealliance.dev/casa` |
+| Marketplace overview / how to publish | `https://developers.google.com/workspace/marketplace/overview`, `.../how-to-publish` |
+| App review (what's checked) | `https://developers.google.com/workspace/marketplace/about-app-review` |
+| Configure the Marketplace SDK / listing | `https://developers.google.com/workspace/marketplace/enable-configure-sdk` |
+| OAuth app verification | `https://support.google.com/cloud/answer/9110914` |
+| OAuth brand verification | `https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification` |
+| CASA (security assessment) | `https://appdefensealliance.dev/casa` |
 | Scopes & the least-scope lever | → `auth/model` |

@@ -22,6 +22,10 @@ it** — as a collaborator, not an owner:
 - Read/update a **Doc, Sheet, or Calendar it's been granted access to** (add the SA's email as
   an editor/viewer, same as any collaborator).
 - In **Admin SDK**, a service account can be **granted an admin role** and act administratively.
+- In the **Chat API**, an app authenticates **as itself** (app authentication) to post messages
+  and manage spaces it's a member of. This is a collaborator case, not ownership — the app owns
+  nothing durable; messages and spaces belong to the customer/space it acts in. (See
+  `mechanisms/chat` for app-vs-user auth.)
 
 This is fine and needs **no domain-wide delegation.** You grant the SA access to the specific
 resources like any other collaborator, and it authenticates as itself.
@@ -50,7 +54,7 @@ Not legitimate as a shortcut to avoid building a consent flow, or for developer 
   — don't request broad ones "to be safe").
 - Prefer per-user OAuth2 unless the acting-as-user requirement is genuinely unavoidable.
 
-Setup and the exact assertion mechanics: `developers.google.com/identity/protocols/oauth2/
+Setup and the exact assertion mechanics: `https://developers.google.com/identity/protocols/oauth2/
 service-account` — and verify against current docs; the console path and details shift.
 
 ## The other direction: Google's service account calling *you*

@@ -1,4 +1,4 @@
-# Workspace Studio: resources, patterns, versioning
+# Workspace Studio: resources & patterns
 
 ## Variables vs. resources
 
@@ -8,17 +8,17 @@
 | Resource | Structured objects, lists | Declared in `workflowResourceDefinitions` |
 | Dynamic resource | Schema depends on user config | Schema discovered at config time |
 
-Resources load two ways:
+Resources load two ways — choose by **cost**, not preference:
 
-- **Eager (prefer this)** — return data inline via `resourceDataValues`. Simplest and fastest
-  when the data is at hand.
+- **Eager** — return data inline via `resourceDataValues`. Best for **small/cheap** resources:
+  one round trip, no extra wiring, and the data's already at hand.
 - **Lazy** — return `resourceReferences` (e.g. a URN) from `onExecuteFunction` and implement the
-  manifest's `providerFunction` to fetch on demand. Only when data is large/expensive and may go
-  unused.
+  manifest's `providerFunction` to fetch on demand. Best for **large or expensive** resources,
+  especially ones a downstream step may never consume — you avoid paying for data nobody uses.
 
 Dynamic resources add a `dynamicResourceDefinitionProvider` returning the field schema (the
 "pills" users map downstream) based on config input, plus `"resourceType": "DYNAMIC"`. See
-`/studio/custom-resources`, `/studio/dynamic-variables`.
+`https://developers.google.com/workspace/add-ons/studio/custom-resources`, `https://developers.google.com/workspace/add-ons/studio/dynamic-variables`.
 
 ## Patterns worth following
 
@@ -66,22 +66,3 @@ function searchProjects(event) {
 The query arrives at `event.workflow.elementUiAutocomplete.query`. **`DateTimePicker` needs
 `TIMESTAMP`** — declare `dataType.basicType: TIMESTAMP`, then read the ISO 8601 string from
 `timestampValues[0]` and `new Date(...)` it.
-
-## Versioning
-
-Not optional once real flows depend on your step. Deploying a new version does **not** migrate
-existing flows — they keep running the version they were built against.
-
-```json
-"version": { "current_version": 3, "min_version": 1 }
-```
-
-Read the running version and branch:
-
-```javascript
-const versionId = event.workflow?.executionMetadata?.versionId;
-if (versionId < 2) { /* honor the old input contract */ }
-```
-
-Bump the version when you add a required field, deprecate a field, change a data type, or change
-core behavior. Raise `min_version` only when ready to break old flows. See `/studio/versioning`.

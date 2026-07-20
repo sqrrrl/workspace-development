@@ -1,6 +1,6 @@
 # Chat add-ons (host detail)
 
-Docs: `developers.google.com/workspace/chat`
+Docs: `https://developers.google.com/workspace/chat`
 
 Chat **within the add-on model** — configuration, event payloads, cards, dialogs, and
 in-place updates. For the surrounding picture (reactive vs. proactive, app-vs-user auth,
@@ -67,9 +67,6 @@ Two mechanisms, for two different jobs:
 - **`updateMessageAction`** (under `hostAppDataAction.chatDataAction`) — replaces the whole
   card of a message the app posted. The bigger hammer; use it when you're genuinely swapping
   the content rather than mutating part of it.
-
-`modifyOperations` is not Chat-only: **Workspace Studio config cards use it too**, and there
-it's the *only* update path, since Studio has no card navigation. See `addons/hosts/studio-model`.
 
 **Dialogs** — Chat-only. A two-step modal flow:
 
