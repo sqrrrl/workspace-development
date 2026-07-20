@@ -140,6 +140,21 @@ back. A control validated `aud` against the OAuth **client ID** — a different 
 entirely — producing a service that is both broken and, if it worked, insecure.
 *Fix:* one comment in the sample.
 
+**13. Workspace Studio error semantics — the useful taxonomy and the missing category.**
+The Studio docs describe the `returnElementErrorAction` fields (`retryability`,
+`errorActionability`) but not how to *choose* them, and omit an entire class of failure.
+(a) Practitioners map failures to a taxonomy the docs don't: **transient** (rate-limit/5xx/
+network → retryable, not actionable — common), **configuration** (→ not-retryable, actionable —
+user-fixable, ideally caught at config time), **permanent** (→ neither — rare). (b) **Application
+outcomes** ("not found", "already exists", a business result) are not covered at all — and they
+are *not* errors: returning them via `returnElementErrorAction` halts the flow, when the right
+design is to **succeed and emit a `status` output** the flow branches on. That requires
+`cardinality: MULTIPLE` for outputs that may be absent (since `SINGLE` means always-present) —
+also unstated. (c) Related design guidance the docs don't give: prefer **find-or-create / upsert**
+step semantics to spare flow-builders conditional wiring.
+*Fix:* a "designing step errors" guide covering the taxonomy, application-outcomes-as-outputs
+(+ the MULTIPLE-cardinality implication), and idempotent step design.
+
 ---
 
 ## E. Auth / OAuth
