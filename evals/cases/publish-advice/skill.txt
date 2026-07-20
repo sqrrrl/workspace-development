@@ -1,2 +1,1 @@
-marketplace-publishing
-auth
+google-workspace

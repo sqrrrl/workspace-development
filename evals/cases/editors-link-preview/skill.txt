@@ -1,1 +1,1 @@
-workspace-add-ons
+google-workspace
