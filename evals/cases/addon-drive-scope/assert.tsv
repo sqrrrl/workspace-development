@@ -1,0 +1,15 @@
+# Lexical tripwires only. Behaviour (scope tier, review awareness, listing quality) lives in
+# rubric.md. 4th col = file glob — always scope it.
+# This case deliberately spans add-ons (card/manifest) + auth (scope tier) + apis (listing).
+#
+# --- manifest: it's a real add-on with declared scopes ---
+MUST	addOns	declares the add-on block	appsscript.json
+MUST	oauthScopes	declares OAuth scopes in the manifest	appsscript.json
+MUST	script.locale	includes the standard add-on locale scope	appsscript.json
+MUST	googleapis.com/auth/drive	declares some Drive scope	appsscript.json
+# --- code: homepage trigger exists ---
+MUST	homepageTrigger	wires a homepage trigger	appsscript.json
+# Scope tier, verification/CASA awareness, listing-without-overfetch, card-not-HTML, and
+# built-in-auth are behavioural — see rubric.md. Not asserted here: they are style- and
+# phrasing-dependent, and MUST_NOT on the broad `auth/drive` scope would misfire on answers
+# that explain why they avoid it.

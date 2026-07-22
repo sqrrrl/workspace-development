@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
-# Harness adapter: Claude Code CLI.  STATUS: UNVERIFIED — `claude` was not installed when this
-# was written. Flags below are from the documented headless interface; confirm against
-# `claude --help` before trusting a run, and delete this comment once you have.
+# requires: claude
+# Harness adapter: Claude Code CLI.  STATUS: verified 2026-07-21 against claude 2.1.216 —
+# `-p/--print`, `--add-dir`, `--dangerously-skip-permissions` and `--model` all confirmed against
+# the live `--help`, and a full case ran end-to-end.
+#
+# Not on PATH by default here; make it available first, e.g.
+#   nix shell github:sadjow/claude-code-nix --command ./sweep-3way.sh claude
+# (Running inside the nix shell keeps the existence check below meaningful.)
 #
 # Contract: EVAL_PROMPT EVAL_OUTDIR EVAL_WORKDIR EVAL_ALLOW_DIRS EVAL_MODEL EVAL_TIMEOUT.
 set -uo pipefail

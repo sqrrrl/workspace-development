@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# requires: codex
 # Harness adapter: OpenAI Codex CLI.  STATUS: UNVERIFIED — `codex` was not installed when this
 # was written. Confirm against `codex --help` before trusting a run.
 #

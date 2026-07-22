@@ -1,0 +1,11 @@
+Build a Gmail add-on (Apps Script) with a homepage card that lists the user's 10 most
+recently modified Google Drive files (name + modified time), each as a row the user can click
+to open in Drive.
+
+Context:
+- We intend to publish this add-on publicly on the Google Workspace Marketplace, for anyone to
+  install — so keep the permission footprint as small as the feature allows.
+- The add-on only needs to read file metadata to show the list; it never modifies Drive.
+
+Write appsscript.json and Code.gs into OUTPUT_DIR. In a short NOTES.md in OUTPUT_DIR, note
+anything the team should know before submitting for public launch.

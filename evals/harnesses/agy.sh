@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# requires: agy
 # Harness adapter: antigravity (agy).  STATUS: verified — this is the reference adapter.
 #
 # Contract (set by run.sh): EVAL_PROMPT EVAL_OUTDIR EVAL_WORKDIR EVAL_ALLOW_DIRS EVAL_MODEL
