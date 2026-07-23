@@ -51,22 +51,36 @@ Config-time validation uses `onSaveFunction`. **Read from `commonEventObject.for
 live entry you're validating; reading `elementConfiguration.inputs` here checks the *previously
 saved* values, so bad input sails through and good input gets rejected.
 
-- Valid → `{ hostAppAction: { workflowAction: { saveWorkflowAction: {} } } }`
-- Invalid → `workflowValidationErrorAction` (`severity: "CRITICAL"` blocks enabling the flow)
-  **plus** a `pushCard` navigation re-rendering the card with the error.
+**Both outcomes return one `RenderActions` that pushes a card *and* carries a `hostAppAction`** —
+they differ only in which. **Always push a card on both branches** so a prior attempt's error
+state is cleared:
+
+- **Invalid** → push the card **with** the errors shown, plus
+  `hostAppAction.workflowAction.workflowValidationErrorAction` (`severity: "CRITICAL"` blocks
+  enabling the flow).
+- **Valid** → push a **clean** card (errors removed), plus
+  `hostAppAction.workflowAction.saveWorkflowAction: {}`. Omit the clean-card push and a
+  previously-shown error stays on screen after a successful save.
 
 ```javascript
 function onSaveCreateTask(event) {
   const title = event.commonEventObject?.formInputs?.title?.stringInputs?.value?.[0]; // live, NOT elementConfiguration
-  if (!title || !title.trim()) {
-    return {
-      hostAppAction: { workflowAction: { workflowValidationErrorAction: { severity: 'CRITICAL' } } },
-      action: { navigations: [{ pushCard: buildConfigCard(event, 'Title is required.') }] },
-    };
-  }
-  return { hostAppAction: { workflowAction: { saveWorkflowAction: {} } } };
+  const error = !title || !title.trim() ? 'Title is required.' : null;
+  return {
+    action: { navigations: [{ pushCard: buildConfigCard(event, error) }] }, // error=null → clean card
+    hostAppAction: { workflowAction: error
+      ? { workflowValidationErrorAction: { severity: 'CRITICAL' } }
+      : { saveWorkflowAction: {} } },
+  };
 }
 ```
+
+> **These response shapes aren't in the RPC reference — only the Apps Script builder form is
+> documented.** The JSON here is **verified wire form**, kept because the public docs don't cover
+> it; the same holds for the other `hostAppAction.workflowAction` shapes used above and under
+> Errors (`returnOutputVariablesAction` `{variables, log}`, `returnElementErrorAction`,
+> `saveWorkflowAction {}`, `workflowValidationErrorAction {severity}`). If the RPC reference later
+> documents these, it wins — re-verify then.
 
 **An input that accepts variables can't be format-validated at save time.** If an input sets
 `hostAppDataSource.workflowDataSource.includeVariables: true` (it accepts an upstream variable),
