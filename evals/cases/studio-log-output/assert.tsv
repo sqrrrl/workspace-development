@@ -1,0 +1,4 @@
+# Studio manifest wiring is style-independent. The log/errorLog CONTENT is a response field that
+# the AddOnsResponseService builder can hide, so its presence is behavioural (rubric.md).
+MUST	workflowElements	declares a Studio step	appsscript.json
+MUST	onExecuteFunction	wires the execute function	appsscript.json

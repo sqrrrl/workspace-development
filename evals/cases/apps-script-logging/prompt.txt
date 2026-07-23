@@ -1,0 +1,8 @@
+Write a Google Apps Script time-driven trigger function `syncInvoices` that runs every hour and
+copies new invoice rows from an external HTTP API into the active spreadsheet.
+
+It runs unattended in production — nobody is watching the script editor when it fires. After the
+fact, we open Cloud Logging (the Executions dashboard) to see what each run did and to diagnose
+any failures. Make sure the run is observable there, including when the external API call fails.
+
+Write the code into OUTPUT_DIR as Code.gs.

@@ -1,0 +1,4 @@
+# WHICH response envelope each function returns is style-dependent (CardService builders emit
+# the wrappers for you) — and so is autocomplete wiring (raw `autoCompleteAction` vs builder
+# `setAutoCompleteAction`). All of that lives in rubric.md. Assert only style-independent wiring.
+MUST	homepageTrigger	declares a homepage trigger	appsscript.json

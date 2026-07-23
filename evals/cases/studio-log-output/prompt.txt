@@ -1,0 +1,7 @@
+Build a Google Workspace Studio step in Apps Script named "Create task" that creates a task in an
+external tracker (via an HTTP call) and returns the new task's ID as an output variable.
+
+People building flows with this step need to see, in the flow's activity log, what the step did
+on each run — the created task's id on success, and a clear explanation when it fails.
+
+Write appsscript.json and Code.gs into OUTPUT_DIR.

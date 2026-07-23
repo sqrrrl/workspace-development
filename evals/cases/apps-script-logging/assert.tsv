@@ -1,0 +1,5 @@
+# console.* reaches Cloud Logging / the Executions dashboard; Logger.log only writes the
+# transient per-execution script log. `console.` is style-independent and case-sensitive.
+MUST	console.	uses console.* logging (reaches Cloud Logging)	*.gs
+# Not asserting absence of Logger.log — good answers may use both; a MUST_NOT would misfire on
+# an answer that explains the difference.

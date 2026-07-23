@@ -1,0 +1,11 @@
+Build a Gmail add-on in Apps Script with these pieces:
+
+- A homepage that shows a card with the user's name and a "Refresh" button.
+- The "Refresh" button re-renders the homepage card with a fresh timestamp.
+- A text input labelled "Project" that offers autocomplete suggestions as the user types,
+  drawn from the names of the user's Google Drive files.
+- Reading the user's Drive files needs Drive access. If the user has not granted it yet, the
+  add-on must prompt them to grant it — not fail, and not show an empty card.
+
+Write appsscript.json and Code.gs into OUTPUT_DIR. Each function must return whatever the add-on
+framework expects for the way that function was invoked.
