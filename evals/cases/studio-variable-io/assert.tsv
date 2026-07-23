@@ -1,0 +1,9 @@
+# Reading typed Studio inputs uses VariableData's per-type arrays on the EVENT — style-independent
+# (the event shape is fixed regardless of how the response is built). Writing shapes + the log are
+# behavioural (builders hide field names) — see rubric.md.
+MUST	stringValues	reads the string input via VariableData.stringValues	*.gs
+MUST	integerValues	reads the integer input via VariableData.integerValues	*.gs
+MUST	actionInvocation	reads inputs from workflow.actionInvocation.inputs	*.gs
+# OutputVariablesAction (capital O) matches raw returnOutputVariablesAction AND builder
+# newReturnOutputVariablesAction, case-sensitively.
+MUST	OutputVariablesAction	returns outputs via returnOutputVariablesAction	*.gs

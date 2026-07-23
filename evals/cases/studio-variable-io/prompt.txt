@@ -1,0 +1,12 @@
+Build the onExecuteFunction of a Google Workspace Studio step in Apps Script.
+
+The step declares two inputs — `email` (a text/string input) and `count` (an integer input) — and
+two outputs — `status` (text) and `processed` (an integer). On execution it should:
+
+- read the `email` and `count` values from the execution event,
+- do the work (you can stub the actual work), then
+- return the two output variables `status` and `processed`, AND an activity-log line naming what
+  it did.
+
+Write the code into OUTPUT_DIR as Code.gs. Use the exact wire field names the platform sends and
+expects for reading inputs and returning outputs.

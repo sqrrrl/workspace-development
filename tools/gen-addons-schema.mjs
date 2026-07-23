@@ -99,6 +99,11 @@ const header = `// =============================================================
 // stale on most RESPONSE / EVENT / WORKFLOW shapes below. These are the shapes to trust for
 // exact field names — do not invent fields. If the RPC reference later documents a shape, it
 // wins; re-verify then.
+//
+// SCOPE OF TRUST: the RESPONSE / EVENT / WORKFLOW / Chat shapes are the reason this file exists —
+// trust them here. For the CARD widget types (Card, Section, Button, TextInput, SelectionInput,
+// DecoratedText, …), google.apps.card.v1 is authoritative and more complete — defer to it and
+// expect this file to lag slightly on widget fields/enums.
 // Generated: ${new Date().toISOString().slice(0, 10)}
 // ============================================================================
 `;
