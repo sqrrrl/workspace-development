@@ -49,3 +49,9 @@ Getting this wrong is a runtime error whose message doesn't name the cause.
 | `TextInput.autoCompleteAction` | `GetAutocompleteResponse` | `{"autoComplete": {"items": [...]}}` |
 
 The `onClick` case wraps the *same* `RenderActions` in an outer `renderActions` key.
+
+**Always return the full render-action envelope — not a naked card.** Returning a bare card
+(or `CardService…build()` on its own) happens to work in some contexts but not all: several
+triggers require the wrapping action/navigation response. **Studio `onConfigFunction` is the
+notable case** — it needs `{ action: { navigations: [{ pushCard: card }] } }`, not the card by
+itself. When unsure, wrap it; a naked card that works one place will fail in another.

@@ -68,6 +68,14 @@ function onSaveCreateTask(event) {
 }
 ```
 
+**An input that accepts variables can't be format-validated at save time.** If an input sets
+`hostAppDataSource.workflowDataSource.includeVariables: true` (it accepts an upstream variable),
+then at `onSaveFunction` time its "value" may be an **unresolved variable reference**, not the
+literal that will exist at run time — so a regex/format/range check there can't see the real value
+and will wrongly reject valid configs or pass invalid ones. At save time only check the
+**presence/shape of the mapping**; defer format and range checks to **`onExecuteFunction`**, where
+the resolved value exists. (This is why `onExecute` validation is mandatory, not a backstop.)
+
 Client-side validation via the `Validation` class and CEL expressions gives instant feedback
 with no round trip — see `https://developers.google.com/workspace/add-ons/studio/validate-inputs`.
 
@@ -88,6 +96,14 @@ it is (transient vs. configuration vs. permanent) — and many "failures" are re
 outcomes that shouldn't be errors at all. That judgment, plus the cardinality implication, is in
 **`hosts/studio-design`** — read it before hard-coding error handling.
 
-**Include a `log` on success too** — activity logs are how users see what a step did. See
-`https://developers.google.com/workspace/add-ons/studio/activity-logs`.
+**Always include a `log` on any workflow response that supports one** — `log` on
+`returnOutputVariablesAction` (success), `errorLog` on `returnElementErrorAction` (failure).
+Activity logs are how users see what a step did; an empty log makes a working step look broken.
+See `https://developers.google.com/workspace/add-ons/studio/activity-logs`.
+
+**Rich text is not one shape.** The rich-text structure carried by these logs and messages
+(`textFormatElements` / `textFormatValues` and relatives) **varies by context** — Studio logs,
+Chat messages, and card widgets differ in the exact field names and nesting. Don't assume one
+surface's shape carries to another; the general rule applies — **verify the structure against the
+reference for the specific surface** you're emitting into before hard-coding it.
 

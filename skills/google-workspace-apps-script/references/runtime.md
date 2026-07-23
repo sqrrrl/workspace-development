@@ -85,6 +85,12 @@ const r = UrlFetchApp.fetch(url);    // RIGHT — blocks, returns the response
 const data = JSON.parse(r.getContentText());
 ```
 
+**Log liberally with `console.*`.** `console.log/info/warn/error` stream to Cloud Logging and
+show in the execution log and the **Executions** dashboard — prefer them over `Logger.log`, which
+only reaches the transient script log. It's cheap observability you can't get any other way in a
+serverless runtime with no debugger attached to triggers/add-ons; leave the statements in for
+anything that runs unattended.
+
 ## Two rules that decide whether your script is usable
 
 **1. Batch everything — the #1 real-world performance problem.** Every service call crosses into
