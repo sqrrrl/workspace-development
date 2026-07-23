@@ -78,7 +78,9 @@ Always include the `script.locale` scope — needed for correct locale/date hand
 Public docs are authoritative; defer to them over this doc when they disagree. For **schema**
 questions the precedence is: (1) `/workspace/add-ons/reference/rpc/*` — the generated reference,
 trust this; (2) guides/concept pages under `/workspace/add-ons/`; (3) `/apps-script/manifest/*`
-and `/apps-script/reference/*` — these **lag and still show deprecated fields**. Live example:
+and `/apps-script/reference/*` — these **lag and still show deprecated fields**. **Where the RPC
+reference is silent — most response, event, and workflow shapes — use the bundled `schema.d.ts`
+(the wire format as TypeScript types); it's the stop-gap for what Google hasn't documented.** Live example:
 `composeTrigger.actions` is current, `selectActions` is deprecated but still in the Apps Script
 docs. Apps Script and HTTP share the same manifest/cards/events — only `runFunction`'s value
 differs (function name vs. URL) — so seeming key differences between an Apps Script and HTTP page

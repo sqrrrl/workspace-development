@@ -34,6 +34,10 @@ user's browser — **except Meet**. Read `model` first.
 
 Docs live under `references/` — load on demand (e.g. `references/model.md`, `references/hosts/gmail.md`).
 
+- **`schema.d.ts`** — the full add-on **wire schema** as neutral TypeScript types (events,
+  responses, workflow/host actions, cards). **Exact field names live here — look them up, don't
+  invent.** The RPC reference documents card widgets but is silent/stale on most response, event,
+  and workflow shapes; this fills that gap (stop-gap — prefer the RPC ref where it exists).
 - `model` — the mental model + mandates; read first.
 - `cards` — card JSON, encoding (Color float 0–1; int64 as string), the response-type table.
 - `runtime` — Apps Script vs HTTP, token validation, the not-Node rules on the Apps Script runtime.

@@ -67,4 +67,6 @@ Two responses cut across the table:
   **Chat only, for now**: create or update a *message* rather than render a card. → `hosts/chat`.
 
 Type names follow the RPC reference; casing matters — verify against
-`https://developers.google.com/workspace/add-ons/reference/rpc` if unsure.
+`https://developers.google.com/workspace/add-ons/reference/rpc` if unsure. **For the exact fields
+of every response and event shape (many undocumented in the RPC ref), see `schema.d.ts`** — the
+bundled wire schema. Look up fields there rather than guessing.
