@@ -40,18 +40,31 @@ Workspace Studio response objects (`AddOnsResponseService` — see `hosts/studio
 
 ## Return the right response type
 
-Getting this wrong is a runtime error whose message doesn't name the cause.
+Add-ons have **several response envelopes**, and the one you must return depends on **what
+invoked the function**. Getting it wrong is a runtime error whose message doesn't name the
+cause. Worse, Apps Script **auto-wraps a bare card in some paths but not others**, so a naked
+`CardService…build()` (or a plain card object) works in one place and silently fails in another.
+**Return the explicit response object; never rely on returning a naked card.**
 
-| Function invoked by | Return | Shape |
+Drive it by the *caller*:
+
+| Invoked by | Return one of | Card envelope |
 |---|---|---|
-| Manifest trigger (`homepageTrigger`, `contextualTriggers`, `onItemsSelectedTrigger`, …) | `RenderActions` | `{"action": {"navigations": [...]}}` |
-| A widget's `onClick` action | `SubmitFormResponse` | `{"renderActions": {"action": {...}}}` |
-| `TextInput.autoCompleteAction` | `GetAutocompleteResponse` | `{"autoComplete": {"items": [...]}}` |
+| **Main entry point** — any manifest-declared trigger (`homepageTrigger`, `contextualTriggers`, `onItemsSelectedTrigger`, Studio `onConfigFunction`, …) | `RenderActions` · `AuthorizationError` · *(Chat only)* `hostAppDataAction` | `{"action": {"navigations": [...]}}` |
+| **Widget callback/action** (`onClick`, form submit, `onChangeAction`) — *except* text autocomplete | `SubmitFormResponse` · `AuthorizationError` · *(Chat only)* `hostAppDataAction` | `{"renderActions": {"action": {...}}}` |
+| **`TextInput.autoCompleteAction`** (text autocomplete) | `GetAutocompleteResponse` | `{"autoComplete": {"items": [...]}}` |
+| **`SelectionInput` `remoteDataSource`** (multi-select suggestions) | `SubmitFormResponse` (suggestions via `modifyOperations`) | `{"renderActions": {"action": {"modifyOperations": [...]}}}` |
 
-The `onClick` case wraps the *same* `RenderActions` in an outer `renderActions` key.
+`SubmitFormResponse` is **mostly just a wrapper around the same `RenderActions`** an entry point
+returns — the outer `renderActions` key is the only difference between rows 1 and 2.
 
-**Always return the full render-action envelope — not a naked card.** Returning a bare card
-(or `CardService…build()` on its own) happens to work in some contexts but not all: several
-triggers require the wrapping action/navigation response. **Studio `onConfigFunction` is the
-notable case** — it needs `{ action: { navigations: [{ pushCard: card }] } }`, not the card by
-itself. When unsure, wrap it; a naked card that works one place will fail in another.
+Two responses cut across the table:
+
+- **`AuthorizationError`** — returnable from almost any function to signal missing permissions
+  instead of a card: `requestingGoogleScopes` (more Google scopes), `basicAuthorizationPrompt` /
+  `customAuthorizationPrompt` (third-party sign-in). → `authorization`.
+- **`hostAppDataAction`** (`chatDataAction` → `createMessageAction`, `updateMessageAction`) —
+  **Chat only, for now**: create or update a *message* rather than render a card. → `hosts/chat`.
+
+Type names follow the RPC reference; casing matters — verify against
+`https://developers.google.com/workspace/add-ons/reference/rpc` if unsure.
