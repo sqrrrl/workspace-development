@@ -19,4 +19,3 @@ right in its own context.
 | Studio inputs | `elementConfiguration.inputs` — **config** | `actionInvocation.inputs` — **execute** |
 | "hostApp…" markup | `hostAppAction` — host **actions** (gmailAction…) | `hostAppDataSource` — widget **data** (workflowDataSource…) |
 | Action parameters | **array** `[{key,value}]` — raw-JSON *write* only | **record** `{key: value}` — the event *read* AND builder's `setParameters` |
-| Casing | `current_version`, `min_version` — **snake_case** | everything else — **camelCase** |
